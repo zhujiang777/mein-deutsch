@@ -50,7 +50,7 @@ export const RENDER = {};
 RENDER.who = ({ lesson, step, body, foot, next }) => {
   const c = STORY_CAST[step.who], parts = c.zh.split(' · ')[1].split('，'), d2 = parts.pop();
   const all = [...(lesson.cast || []), lesson.role];
-  body.innerHTML = `<div class="md-who hf-who">${avatar(step.who)}<h2>${step.who === lesson.role ? `你 · ${step.who}` : NAME[step.who]}</h2>
+  body.innerHTML = `<div class="md-who hf-who">${avatar(step.who)}<h2>${step.who === 'Lin' ? `你 · ${step.who}` : NAME[step.who]}</h2>
     <p class="d">${esc(parts.join(' · '))}</p><p class="d2">${esc(d2)}</p>
     <div class="md-hi">${key('a-spk', { act: 'hi', aria: '听他的声音', r: -4 })}<p class="md-ctx">${q(esc(c.hi))}</p></div></div>
     <div class="md-cast hf-castdots">${all.map(w => avatar(w, w === step.who ? 'on' : '')).join('')}</div>`;
@@ -660,7 +660,7 @@ RENDER.retell = ctx => {
 };
 
 RENDER.speak = ctx => {
-  const { step, body, lesson } = ctx, it = step.item, role = lesson?.role || 'Lin';
+  const { step, body } = ctx, it = step.item, role = 'Lin'; // 开口的永远是学的人（Lin）；独白课的 role 是说话人，不是“你”
   body.innerHTML = `<p class="hf-task">${esc(it.prompt)}</p>
     <div class="hf-rt">${it.cue ? `<div class="md-hi hf-cue">${avatar(it.cue.who)}${key('a-spk', { act: 'cue', label: '播放', r: -4 })}${key('a-slow', { act: 'cueslow', label: '慢速', r: 4 })}</div>` : ''}</div>
     <div class="md-cur hf-mine2"><div class="md-ln">${avatar(role)}<div><span class="md-name">你</span><p class="hf-blank"></p></div></div></div>`;

@@ -304,6 +304,163 @@ const sl07 = svg('0 0 300 220', `
     <path d="M228 168H268V174H228Z"/>`)}
   ${lead('M36 42C40 52 46 60 54 66', 'M150 86C156 98 162 110 165 124', 'M232 36C232 42 232 48 232 56')}`);
 
+// ===== 第 32 轮 · 第 3 单元：sl-08 冰箱、sl-09 全家福、sl-10 旧自行车 =====
+
+// 人物半身像：和 sprites.js 的头像同一套几何（48×48 格子，脸、肩、脖子三条路径照抄），不带底色。
+// 全家福（sl-09 场景）和第 9 课的人物贴纸共用。lw = 缩放之后想要的墨线粗细。
+const FACE = 'M16 23C16 17 19.5 14 24 14S32 17 32 23 28.5 32.5 24 32.5 16 29 16 23Z';
+const SHLD = 'M7.5 48C8.5 39.5 15 35.6 24 35.6S39.5 39.5 40.5 48';
+const NECK = 'M20.6 30.6 20.9 35.7M27.4 30.6 27.1 35.7';
+const SMILE = '<path d="M21.6 27.6C23 28.8 25 28.8 26.4 27.6"/>';
+const FOLK = {
+  // Lena 的妈妈：一头卷发（和 Lena 同一路发色往深一档），珍珠耳钉，薄荷色衣服跟 Lena 一样
+  mutter: { hc: BREAD, shirt: K.mint, extra: `${SMILE}<circle cx="16" cy="27.6" r="1.1"/><circle cx="32" cy="27.6" r="1.1"/>`,
+    hair: 'M14.6 25C12 22 13 17 15.5 15.5 15.5 12 19 10 21.5 10.8 23 8.8 26.8 9 28 10.8 31 10.6 33.6 13.4 32.8 16 35 18 35 22.4 33.4 25 32 21 29 17.6 24 17.6S16 21 14.6 25Z' },
+  // 爸爸：头顶稀了，两鬓 + 一圈胡子
+  vater: { hc: BREAD, shirt: K.ochre, ey: 23,
+    hair: 'M15.6 22C15 17 17 14 19.5 13.4 19.4 15.6 18.6 18 17.8 21.6ZM32.4 22C33 17 31 14 28.5 13.4 28.6 15.6 29.4 18 30.2 21.6ZM16.4 25C17 30.5 20 33.4 24 33.4S31 30.5 31.6 25C30 27.6 27.6 28.6 24 28.6S18 27.6 16.4 25Z' },
+  // 弟弟：短刺头，深色连帽衫（两根白帽绳）
+  bruder: { hc: K.ochre, shirt: K.ink2, extra: SMILE, after: '<path d="M21.4 38.6V44M26.6 38.6V44" style="fill:none;stroke:#fff;stroke-width:1.1;stroke-linecap:round"/>',
+    hair: 'M16 21.5C15.4 15.5 18 12.4 21 12.6L21.8 10 24.4 12 26.8 9.8 27.8 12.6C31 13.2 33 16.2 32 21.5 30 18.4 27 17 24 17.4 20.6 17.8 18 19 16 21.5Z' },
+  // 妹妹 Mia（16 岁）：马尾甩在一边
+  schwester: { hc: K.ochre, shirt: K.coral, extra: SMILE,
+    hair: 'M15.4 24C14.4 15 18.5 11.6 24 11.6S33.6 15 32.6 24C31 19 28 16.9 24 16.9S17 19 15.4 24ZM31.4 14.4C36.8 13.4 39 19 36.8 25.6 35.8 22.2 34.2 19.8 32.2 18.8Z' },
+  // Tom：和 sprites.js 的 Tom 头像同一个人（珊瑚色头发、圆眼镜、天蓝衣服）
+  tom: { hc: K.coral, shirt: K.sky,
+    hair: 'M15.8 21.5C15 14 18.5 11 23 11 24 9.4 27 9.4 28.1 11.2 31.6 12.2 33.1 15.6 32.1 21.5 30.6 17.6 27.6 16.6 24.5 17.3 21 18.1 18 18.8 15.8 21.5Z',
+    extra: '<circle cx="20.6" cy="23.8" r="2.9"/><circle cx="27.4" cy="23.8" r="2.9"/><path d="M23.5 23.6h1"/><path d="M22 28.4C23.3 29.3 24.7 29.3 26 28.4"/><path d="M21 35.8 24 39 27 35.8"/>',
+    eyes: [[20.8, 24, .8], [27.2, 24, .8]] },
+};
+const bust = (who, x, y, s, lw = 1.25, rot = 0) => {
+  const F = FOLK[who], ey = F.ey || 23.6;
+  const eyes = F.eyes || [[21, ey, .95], [27, ey, .95]];
+  return `<g transform="translate(${x} ${y}) scale(${s})${rot ? ` rotate(${rot} 24 30)` : ''}">
+    <path d="${SHLD}Z" transform="translate(1.2 1)" style="fill:${F.shirt}"/>
+    <path d="${FACE}" style="fill:${K.card}"/>
+    <path d="${F.hair}" transform="translate(1 .8)" style="fill:${F.hc}"/>
+    ${F.after || ''}
+    ${ink(lw / s, `<path d="${SHLD}"/><path d="${NECK}"/><path d="${FACE}"/><path d="${F.hair}"/>${F.extra || ''}`, 'rough-s')}
+    ${eyes.map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:${K.ink}"/>`).join('')}</g>`;
+};
+
+// 冰箱格子前沿的名签：sl-08 场景和贴纸 fach 共用
+const nameTag = (x, y, name, size = 9.5) => `<path d="M${x - 15} ${y - 5}H${x + 15}V${y + 7}H${x - 15}Z" style="fill:${K.card}"/>
+  ${txt(x, y + 4.6, name, size, K.ink, 650)}${ink(1.1, `<path d="M${x - 15} ${y - 5}H${x + 15}V${y + 7}H${x - 15}Z"/>`, 'rough-s')}`;
+// 牛奶盒：sl-08 场景和贴纸 fach、weg 共用（底边中点 x,y；k = 大小）
+const milk = (x, y, k = 1, lw = 1.7) => `<g transform="translate(${x} ${y}) scale(${k})">
+  ${off(`<path d="M-14 0V-26L-10 -36H10L14 -26V0Z" style="fill:${K.wash}"/>`, 1.4 / k, 1.2 / k)}
+  <path d="M-14 0V-26L-10 -36H10L14 -26V0Z" style="fill:${K.card}"/><path d="M-14 -17H14V-10H-14Z" style="fill:${K.sky}"/>
+  ${ink(lw / k, '<path d="M-14 0V-26L-10 -36H10L14 -26V0Z"/><path d="M-14 -26H14"/><path d="M-4 -40H4V-36H-4Z"/>')}</g>`;
+
+// sl-08 冰箱：门往左开着；三层格子贴着 Lena / Tom / Lin 的名签（Tom 那层空着，Lin 那层只剩牛奶和酸奶留下的虚线印子）；
+// 右边台面上躺着一只空酸奶杯和一把勺子
+const FR8 = 'M40 40H150V206H40Z';
+const DOOR8 = 'M40 40L16 34V212L40 206Z';
+const sl08 = svg('0 0 300 220', `
+  ${off(`<path d="${FR8}" style="fill:${K.sky}"/><path d="${DOOR8}" style="fill:${K.sky}"/>`)}
+  <path d="${FR8}" style="fill:${K.card}"/><path d="${DOOR8}" style="fill:${K.card}"/>
+  <path d="M48 48H142V200H48Z" style="fill:${K.wash}"/>
+  ${dots('M122 48H142V200H122Z', 0.12)}
+  <path d="M18 92L38 96V104L18 100ZM18 152L38 154V162L18 160Z" style="fill:${K.sky}"/>
+  <path d="M48 86H142V91H48ZM48 126H142V131H48ZM48 166H142V171H48Z" style="fill:${K.sky}"/>
+  ${off(`<path d="M58 86V74L84 64V86Z" style="fill:${K.ochre}"/><path d="M102 86V68C102 66 104 64 106 64H122C124 64 126 66 126 68V86Z" style="fill:${K.mint}"/><path d="M104 58H124V64H104Z" style="fill:${K.coral}"/>`, 1.4, 1.2)}
+  <g style="fill:${K.card}"><circle cx="66" cy="78" r="2.2"/><circle cx="75" cy="73" r="1.6"/><circle cx="76" cy="81" r="1.4"/></g>
+  ${milk(70, 166)}
+  <path d="M100 142H126L122 166H104Z" style="fill:none;stroke:${K.ink2};stroke-width:1.4;stroke-dasharray:3.5 3.5;stroke-linecap:round"/>
+  ${ink(1.7, `
+    <path d="M10 206C90 205 210 206.5 292 206"/>
+    <path d="${FR8}"/><path d="${DOOR8}"/><path d="M48 48H142V200H48Z"/>
+    <path d="M48 86H142V91H48ZM48 126H142V131H48ZM48 166H142V171H48Z"/>
+    <path d="M18 92L38 96V104L18 100ZM18 152L38 154V162L18 160Z"/>
+    <path d="M54 176H136V196H54Z"/><path d="M84 182H106"/>
+    <path d="M58 86V74L84 64V86"/>
+    <path d="M102 86V68C102 66 104 64 106 64H122C124 64 126 66 126 68V86"/><path d="M104 58H124V64H104Z"/>`)}
+  ${nameTag(95, 88, 'Lena')}${nameTag(95, 128, 'Tom')}${nameTag(118, 168, 'Lin')}
+  ${off(`<path d="M166 170H296V177H166Z" style="fill:${K.ochre}"/>`)}
+  ${dots('M262 177H292V206H262Z', 0.14)}
+  ${off(`<path d="M192 146L226 151V165L192 170Z" style="fill:${K.wash}"/>`, 1.4, 1.2)}
+  <path d="M192 146L226 151V165L192 170Z" style="fill:${K.card}"/>
+  <path d="M202 147.5L214 149.3V166.7L202 168.5Z" style="fill:${K.coral}"/>
+  <path d="M192 146C186 146 186 170 192 170C198 170 198 146 192 146Z" style="fill:${K.ink2}"/>
+  ${off(`<path d="M244 166C254 165 260 164 266 163" style="fill:none;stroke:${K.sky};stroke-width:4;stroke-linecap:round"/><path d="M266 160C274 157 290 159 290 164S274 170 266 167Z" style="fill:${K.sky}"/>`, 1.2, 1)}
+  ${ink(1.7, `
+    <path d="M166 170H296V177H166Z"/><path d="M170 177V206M292 177V206M231 181V203"/><path d="M222 190H226M236 190H240"/>
+    <path d="M192 146L226 151M192 170L226 165"/><path d="M192 146C186 146 186 170 192 170C198 170 198 146 192 146Z"/><path d="M226 151C230 151 230 165 226 165"/>
+    <path d="M266 160C274 157 290 159 290 164S274 170 266 167Z"/>`)}
+  ${ink(1.2, '<path d="M244 166C254 165 260 164 266 163"/><path d="M202 147.5V168.5M214 149.3V166.7"/>', 'rough-s')}
+  ${lead('M150 28C146 32 140 36 134 40', 'M180 78C164 96 150 130 142 160', 'M202 135C202 139 201 142 200 146')}`);
+
+// sl-09 全家福：桌上一部手机靠着杯子，屏幕里是 Lena 一家四口（爸爸、妈妈后排，弟弟、妹妹 Mia 前排），
+// 右边 Tom 戴着眼镜歪着头挤进来，半个肩膀出了画
+const PH9 = 'M42 98H246C252 98 256 102 256 108V190C256 196 252 200 246 200H42C36 200 32 196 32 190V108C32 102 36 98 42 98Z';
+const SCR9 = 'M46 106H240V192H46Z';
+const MUG9 = 'M238 150H284L281 200C280.6 203 241.4 203 241 200Z';
+const sl09 = svg('0 0 300 220', `
+  <defs><clipPath id="al-sl09-scr"><path d="${SCR9}"/></clipPath></defs>
+  ${off(`<path d="${MUG9}" style="fill:${K.ochre}"/>`)}
+  ${dots('M266 150H284L281 200C280.8 202 276 202.6 266 202.8Z', 0.16)}
+  ${ink(1.7, `<path d="${MUG9}"/><path d="M283.4 162C296 161 296 186 281.6 187"/>`)}
+  <g transform="rotate(-3 144 150)">
+    ${off(`<path d="${PH9}" style="fill:${K.sky}"/>`)}
+    <path d="${PH9}" style="fill:${K.ink2}"/>
+    <path d="${SCR9}" style="fill:${K.wash}"/>
+    <g clip-path="url(#al-sl09-scr)">
+      ${dots('M200 106H240V192H200Z', 0.1)}
+      ${bust('vater', 50, 104, 1.35, 1.3)}${bust('mutter', 100, 106, 1.35, 1.3)}
+      ${bust('bruder', 32, 130, 1.35, 1.3)}${bust('schwester', 84, 132, 1.35, 1.3)}
+      ${bust('tom', 166, 98, 1.5, 1.3, -12)}
+    </g>
+    <circle cx="39" cy="149" r="1.8" style="fill:${K.card}"/>
+    ${ink(1.7, `<path d="${PH9}"/>`)}
+    ${hi('M50 110l14 0')}
+  </g>
+  ${ink(1.7, '<path d="M10 206C90 205 210 206.5 292 206"/>')}
+  ${lead('M40 82C42 86 43 90 44 96', 'M132 28C133 60 133 90 132 116', 'M236 28C230 58 220 88 210 112')}`);
+
+// 自行车：sl-10 场景和贴纸 fahrrad 共用。tw = 车架管子的墨线宽，lw = 其余墨线宽，full = 画车铃、刹车线、价签这些细节
+const spokes = (cx, cy, r, n) => Array.from({ length: n }, (_, i) => {
+  const a = i * Math.PI / n, dx = (r * Math.cos(a)).toFixed(1), dy = (r * Math.sin(a)).toFixed(1);
+  return `<path d="M${cx - dx} ${cy - dy}L${cx + +dx} ${cy + +dy}"/>`;
+}).join('');
+// 轮子：粗墨线垫的轮胎（滤镜按路径范围裁，组里垫一个透明框撑大）+ 车圈 + 辐条
+const wheel = (cx, cy, r, lw, n = 8) => `
+  <g filter="url(#rough)"><rect x="${cx - r - lw * 3}" y="${cy - r - lw * 3}" width="${2 * r + lw * 6}" height="${2 * r + lw * 6}" style="fill:none"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:${K.ink2};stroke-width:${lw * 2.6}"/></g>
+  ${ink(lw * .5, spokes(cx, cy, r - lw * 2, n), 'rough-s')}
+  ${ink(lw, `<circle cx="${cx}" cy="${cy}" r="${r - lw * 2.4}"/><circle cx="${cx}" cy="${cy}" r="${lw * 1.8}"/>`)}`;
+const FRAME10 = 'M70 166L116 110L130 170ZM116 110L186 106M130 170L192 124M186 102L192 124C196 140 200 152 206 166';
+const bike = (tw, lw, full = true, wl = lw) => `
+  ${wheel(70, 166, 38, wl)}${wheel(206, 166, 38, wl)}
+  <g filter="url(#rough)"><rect x="60" y="96" width="160" height="84" style="fill:none"/>
+    <path d="${FRAME10}" style="fill:none;stroke:${K.ink};stroke-width:${tw};stroke-linecap:round;stroke-linejoin:round"/></g>
+  <path d="${FRAME10}" transform="translate(1.2 1)" style="fill:none;stroke:${K.coral};stroke-width:${tw - lw * 1.7};stroke-linecap:round;stroke-linejoin:round"/>
+  ${dots('M70 166L116 110L122 112L80 164Z', 0.2)}
+  ${ink(lw, `<path d="M115 110L112 94"/><path d="M186 104L184 90C180 84 172 84 164 86"/><circle cx="130" cy="170" r="${full ? 9 : 10}"/>${full ? '<path d="M130 170L138 186M133 187H144"/><path d="M130 161C108 160 88 160 70 161M130 179C108 176 88 173 70 171"/>' : ''}`)}
+  <path d="M94 88C100 82 120 82 130 86C128 91 122 92 112 92C104 92 98 92 94 88Z" style="fill:${K.ink2}"/>
+  ${ink(lw, '<path d="M94 88C100 82 120 82 130 86C128 91 122 92 112 92C104 92 98 92 94 88Z"/>')}
+  <path d="M164 86L154 88" style="fill:none;stroke:${K.ink2};stroke-width:${lw * 3.2};stroke-linecap:round"/>
+  ${full ? `
+  <g transform="rotate(-20 108 87)"><path d="M100 84H116V90H100Z" style="fill:${K.ochre};opacity:.9"/></g>
+  <g transform="rotate(20 110 87)"><path d="M102 84H118V90H102Z" style="fill:${K.ochre};opacity:.9"/></g>
+  ${off(`<circle cx="176" cy="82" r="5" style="fill:${K.ochre}"/>`, 1, .8)}
+  ${ink(lw, '<circle cx="176" cy="82" r="5"/><path d="M176 77V75"/><path d="M164 92C160 96 156 98 152 98"/>')}
+  ${hi('M173.4 80.4c.8-1 1.8-1.4 2.8-1.4')}
+  ${off(`<path d="M164 92C160 112 164 132 178 134C188 135 192 130 194 124" style="fill:none;stroke:${K.sky};stroke-width:2.6;stroke-linecap:round"/>`, 1, .8)}
+  ${ink(lw * .8, '<path d="M164 92C160 112 164 132 178 134C188 135 192 130 194 124"/><path d="M196 126C200 132 198 138 202 142"/>', 'rough-s')}
+  <g transform="rotate(8 142 128)">
+    ${off(`<path d="M134 120H162V136H134L126 128Z" style="fill:${K.ochre}"/>`, 1.4, 1.2)}
+    <path d="M134 120H162V136H134L126 128Z" style="fill:${K.card}"/>
+    ${txt(146, 132.4, '20 €', 10.5, K.ink, 700)}
+    ${ink(lw * .8, '<path d="M134 120H162V136H134L126 128Z"/><circle cx="131" cy="128" r="1.6"/>', 'rough-s')}
+  </g>
+  ${ink(lw * .6, '<path d="M131 127C126 120 128 114 132 111"/>', 'rough-s')}` : ''}`;
+
+// sl-10 旧自行车：红色旧车（车座上贴着交叉胶布），车铃，刹车线松着垂下来，车架上挂一张二手价签 20 €
+const sl10 = svg('0 0 300 220', `
+  ${bike(6.4, 1.7)}
+  ${ink(1.7, '<path d="M10 206C90 205 210 206.5 292 206"/>')}
+  ${lead('M40 82C44 100 50 116 58 128', 'M170 28C172 46 174 62 176 76', 'M222 82C214 98 204 112 196 122')}`);
+
 export const SCENES = {
   'sl-00': { svg: sl00, labels: [] },
   'sl-01': { svg: sl01, labels: [
@@ -334,6 +491,21 @@ export const SCENES = {
     { de: 'die Flasche', art: 'die', x: 0.02, y: 0.06 },
     { de: 'das Pfand', art: 'das', x: 0.27, y: 0.30 },
     { de: 'der Automat', art: 'der', x: 0.62, y: 0.04 },
+  ] },
+  'sl-08': { svg: sl08, labels: [
+    { de: 'der Kühlschrank', art: 'der', x: 0.46, y: 0.02 },
+    { de: 'das Fach', art: 'das', x: 0.60, y: 0.30 },
+    { de: 'der Joghurt', art: 'der', x: 0.60, y: 0.58 },
+  ] },
+  'sl-09': { svg: sl09, labels: [
+    { de: 'das Foto', art: 'das', x: 0.02, y: 0.30 },
+    { de: 'die Mutter', art: 'die', x: 0.26, y: 0.02 },
+    { de: 'der Freund', art: 'der', x: 0.64, y: 0.02 },
+  ] },
+  'sl-10': { svg: sl10, labels: [
+    { de: 'das Fahrrad', art: 'das', x: 0.02, y: 0.30 },
+    { de: 'die Klingel', art: 'die', x: 0.38, y: 0.02 },
+    { de: 'die Bremse', art: 'die', x: 0.64, y: 0.30 },
   ] },
 };
 
@@ -619,5 +791,152 @@ const zurueck = pic(`<g transform="translate(2 8)">
   ${dots('M56 20A25 25 0 0 1 56 70V58A13 13 0 0 0 56 32Z', 0.18)}
   ${ink(W, `<path d="${BACK7}"/>`)}</g>`);
 
-export const PICS = { kaffee, bus, buch, topf, tuer, haus, uni, kalender, schluessel, hand, daumen, land, brot, brezel, kuchen, preis, euro, kasse, bestellen, zahlen, wasser, tasse, geldbeutel, getrennt, frage, flasche, fehler, geld, zurueck };
-// 不画（用无图版式）：neu、frage、raus、woher、pfeil、ort、person、leer —— 画出来只会是抽象符号。
+/* ---------- 第 8 课 ---------- */
+
+// der Joghurt：一杯没开封的酸奶，金色锡纸盖，左边翘起一个拉片，杯身一圈珊瑚色标签
+const JOG8 = 'M22 36H74L67 82C66.6 85 29.4 85 29 82Z';
+const LID8 = 'M20 36C20 30 76 30 76 36S20 42 20 36Z';
+const joghurt = pic(`
+  ${off(`<path d="${JOG8}" style="fill:${K.sky}"/>`)}
+  <path d="${JOG8}" style="fill:${K.card}"/>
+  <path d="M23.6 50H72.4L70.8 63H25.2Z" style="fill:${K.coral}"/>
+  <g style="fill:${K.card}"><circle cx="38" cy="56.5" r="2"/><circle cx="48" cy="56.5" r="2"/><circle cx="58" cy="56.5" r="2"/></g>
+  ${dots('M60 36H74L67 82C66.8 83.6 64 84.6 60 85Z', 0.16)}
+  ${off(`<path d="${LID8}" style="fill:${K.ochre}"/><path d="M22 35C17 34 14 32 12.5 28.5C16 27.6 19.6 29 23 31.5Z" style="fill:${K.ochre}"/>`, 1.2, 1)}
+  ${ink(W, `<path d="${JOG8}"/><path d="${LID8}"/><path d="M22 35C17 34 14 32 12.5 28.5C16 27.6 19.6 29 23 31.5"/>`)}
+  ${ink(1.3, '<path d="M23.6 50H72.4M25.2 63H70.8"/>', 'rough-s')}`);
+
+// weg：冰箱格子里，牛奶还在，旁边酸奶的位置只剩一圈虚线
+const weg = pic(`
+  ${off(`<path d="M8 70H88V78H8Z" style="fill:${K.sky}"/>`)}
+  ${milk(28, 70, 1.05, W)}
+  <path d="M50 68C50 66 80 66 80 68S50 70 50 68Z" style="fill:${K.ink};opacity:.14"/>
+  <path d="M50 36H80L76 68H54Z" style="fill:none;stroke:${K.ink2};stroke-width:2;stroke-dasharray:4 4;stroke-linecap:round"/>
+  ${ink(W, '<path d="M8 70H88V78H8Z"/>')}`);
+
+// der Löffel：一把勺子，勺里还沾着一点酸奶
+const loeffel = pic(`<g transform="rotate(-38 48 48)">
+  ${off(`<path d="M44 48C44 43 52 45 86 45.5V50.5C52 51 44 53 44 48Z" style="fill:${K.sky}"/><path d="M10 48C10 38 22 34 32 36C40 38 44 43 44 48S40 58 32 60C22 62 10 58 10 48Z" style="fill:${K.sky}"/>`)}
+  <path d="M18 46C20 41 28 40 33 43C36 46 32 50 27 50C22 50 17 50 18 46Z" style="fill:${K.card}"/>
+  ${ink(W, '<path d="M44 48C44 43 52 45 86 45.5V50.5C52 51 44 53 44 48Z"/><path d="M10 48C10 38 22 34 32 36C40 38 44 43 44 48S40 58 32 60C22 62 10 58 10 48Z"/>')}
+  ${hi('M56 47.4H78')}</g>`);
+
+// das Fach：冰箱里的一格，前沿贴着名签 Lin，里面一盒牛奶、一罐果酱
+const fach = pic(`
+  ${off(`<path d="M10 16H86V80H10Z" style="fill:${K.sky}"/>`)}
+  <path d="M10 16H86V80H10Z" style="fill:${K.card}"/>
+  <path d="M16 22H80V70H16Z" style="fill:${K.wash}"/>
+  ${dots('M66 22H80V70H66Z', 0.14)}
+  ${milk(32, 70, .9, W)}
+  ${off(`<path d="M54 70V54C54 52 56 50 58 50H70C72 50 74 52 74 54V70Z" style="fill:${K.coral}"/><path d="M55 44H73V50H55Z" style="fill:${K.ochre}"/>`, 1.2, 1)}
+  <path d="M10 70H86V78H10Z" style="fill:${K.sky}"/>
+  ${ink(W, '<path d="M10 16H86V80H10Z"/><path d="M16 22H80V70H16Z"/><path d="M10 70H86"/><path d="M54 70V54C54 52 56 50 58 50H70C72 50 74 52 74 54V70"/><path d="M55 44H73V50H55Z"/>')}
+  ${nameTag(48, 74, 'Lin', 11)}`);
+
+// der Kühlschrank：一台关着门的冰箱，冷冻室在上，门上一张便利贴
+const FR8S = 'M28 8H68C71 8 72 10 72 12V82C72 84 71 86 68 86H28C25 86 24 84 24 82V12C24 10 25 8 28 8Z';
+const kuehlschrank = pic(`
+  ${off(`<path d="${FR8S}" style="fill:${K.sky}"/>`)}
+  <path d="${FR8S}" style="fill:${K.card}"/>
+  ${dots('M60 8H68C71 8 72 10 72 12V82C72 84 71 86 68 86H60Z', 0.14)}
+  <g transform="rotate(6 52 55)">${off(`<path d="M42 46H60V64H42Z" style="fill:${K.ochre}"/>`, 1, .8)}
+    ${ink(1.4, '<path d="M42 46H60V64H42Z"/><path d="M45 52H56M45 57H54"/>', 'rough-s')}</g>
+  ${off(`<circle cx="51" cy="45" r="2.6" style="fill:${K.coral}"/>`, .6, .6)}
+  ${ink(W, `<path d="${FR8S}"/><path d="M24 32H72"/><path d="M30 16V26M30 40V60"/><path d="M30 86V90M66 86V90"/>`)}`);
+
+// leer：一只吃空了的酸奶杯倒在桌上，杯口朝外，里面什么都没有
+const leer = pic(`
+  ${off(`<path d="M30 24L78 34V62L30 72Z" style="fill:${K.sky}"/>`)}
+  <path d="M30 24L78 34V62L30 72Z" style="fill:${K.card}"/>
+  <path d="M46 27.3L60 30.3V65.7L46 68.7Z" style="fill:${K.coral}"/>
+  ${dots('M30 60L78 56V62L30 72Z', 0.16)}
+  <path d="M30 24C20 24 20 72 30 72C40 72 40 24 30 24Z" style="fill:${K.ink2}"/>
+  ${dots('M30 24C40 24 40 72 30 72C34 60 34 36 30 24Z', 0.3)}
+  ${ink(W, '<path d="M30 24L78 34M30 72L78 62"/><path d="M30 24C20 24 20 72 30 72C40 72 40 24 30 24Z"/><path d="M78 34C84 34 84 62 78 62"/><path d="M10 76C34 75 62 74 88 73"/>')}
+  ${ink(1.3, '<path d="M46 27.3V68.7M60 30.3V65.7"/>', 'rough-s')}`);
+
+/* ---------- 第 9 课 ---------- */
+
+// die Familie：一家四口挤在一起——爸爸妈妈在后，弟弟和妹妹 Mia 在前（和 sl-09 屏幕里是同一家人）
+const familie = pic(`${bust('vater', 4, 2, 1, 1.7)}${bust('mutter', 40, 4, 1, 1.7)}${bust('bruder', 12, 36, .98, 1.7)}${bust('schwester', 44, 38, .98, 1.7)}`);
+
+// das Foto：一张拍立得，上沿贴一截纸胶带，照片里是小山和太阳
+const POL9 = 'M18 16H78V86H18Z';
+const foto = pic(`<g transform="rotate(5 48 50)">
+  ${off(`<path d="${POL9}" style="fill:${K.wash}"/>`, 2.4, 2)}
+  <path d="${POL9}" style="fill:${K.card}"/>
+  <path d="M24 22H72V68H24Z" style="fill:${K.sky}"/>
+  ${off(`<circle cx="60" cy="34" r="5.5" style="fill:${K.ochre}"/>`, .8, .8)}
+  <path d="M24 60C32 48 40 48 48 56C54 50 64 48 72 56V68H24Z" style="fill:${K.mint}"/>
+  ${dots('M56 22H72V68H56Z', 0.12)}
+  ${ink(W, `<path d="${POL9}"/><path d="M24 22H72V68H24Z"/><circle cx="60" cy="34" r="5.5"/><path d="M24 60C32 48 40 48 48 56C54 50 64 48 72 56"/>`)}
+  <g transform="rotate(-10 48 14)"><path d="M34 9H62V19H34Z" style="fill:${K.coral};opacity:.75"/></g></g>`);
+
+const mutter = pic(bust('mutter', 8, 2, 1.65, W));
+const bruder = pic(bust('bruder', 8, 4, 1.65, W));
+const schwester = pic(bust('schwester', 6, 4, 1.65, W));
+
+// der Freund：Tom（和他的头像同一个人），头顶飘一颗心——Lena 的妈妈以为他是男朋友
+const HEART9 = 'M74 34C67 29 62 24 62 19A5.5 5.5 0 0 1 74 16A5.5 5.5 0 0 1 86 19C86 24 81 29 74 34Z';
+const freund = pic(`${bust('tom', 2, 12, 1.55, W)}
+  ${off(`<path d="${HEART9}" style="fill:${K.coral}"/>`, 1.2, 1)}${ink(W, `<path d="${HEART9}"/>`)}`);
+
+/* ---------- 第 10 课 ---------- */
+
+// das Fahrrad：和 sl-10 同一辆车，去掉价签、刹车线这些细节，线条按贴纸加粗
+const fahrrad = pic(`<g transform="translate(48 50) scale(.36) translate(-138 -134)">${bike(16, 6.4, false, 3.6)}</g>`);
+
+// verkaufen：墙上贴的二手告示——纸胶带、一辆小车、Fahrrad，下面一排撕条（已经被撕走一条）
+const verkaufen = pic(`
+  ${off(`<path d="M16 10H80V60H16Z" style="fill:${K.wash}"/>`, 2.2, 1.8)}
+  <path d="M16 10H80V60H16Z" style="fill:${K.card}"/>
+  ${txt(48, 26, 'Fahrrad', 11, K.ink, 700)}
+  ${ink(1.5, '<circle cx="36" cy="44" r="7"/><circle cx="60" cy="44" r="7"/><path d="M36 44L43 35L47 44L60 44L56 34M43 35H55M40 33H46M54 33L58 32"/>', 'rough-s')}
+  <g style="fill:${K.card}">${[16, 27, 49, 60, 71].map(x => `<path d="M${x} 60H${x + 9}V86H${x}Z"/>`).join('')}</g>
+  ${ink(W, '<path d="M16 10H80V60H16Z"/>')}
+  ${ink(1.3, [16, 27, 49, 60, 71].map(x => `<path d="M${x} 60H${x + 9}V86H${x}Z"/><path d="M${x + 4.5} 64V82"/>`).join('') + '<path d="M38 60V63M47 60V62"/>', 'rough-s')}
+  <g transform="rotate(-6 48 10)"><path d="M34 5H62V15H34Z" style="fill:${K.ochre};opacity:.8"/></g>`);
+
+// alt：一只老式车座（侧面看，底下两根弹簧），皮面裂了，用两条胶布打了个叉，座杆上有锈点
+const SADDLE10 = 'M10 42C24 35 50 32 70 32C82 32 88 36 86 44C84 50 74 52 62 50C46 48 26 47 10 45Z';
+const alt = pic(`
+  ${off(`<path d="${SADDLE10}" style="fill:${K.sky}"/>`)}
+  <path d="${SADDLE10}" style="fill:${K.ink2}"/>
+  <g transform="rotate(-24 64 41)"><path d="M52 37.5H76V44.5H52Z" style="fill:${K.ochre}"/></g>
+  <g transform="rotate(22 64 41)"><path d="M52 37.5H76V44.5H52Z" style="fill:${K.ochre}"/></g>
+  ${ink(W, `<path d="${SADDLE10}"/><path d="M14 46C30 54 44 56 58 54"/><path d="M40 55L36 86M48 55L45 86"/><path d="M28 86H54"/>`)}
+  ${ink(1.6, '<path d="M66 51L72 53L64 55L72 57L64 59L72 61L66 63M78 50L84 52L76 54L84 56L76 58L84 60L78 62"/><path d="M58 64H86"/>', 'rough-s')}
+  ${ink(1.2, '<g transform="rotate(-24 64 41)"><path d="M52 37.5H76V44.5H52Z"/></g><g transform="rotate(22 64 41)"><path d="M52 37.5H76V44.5H52Z"/></g>', 'rough-s')}
+  <g style="fill:${K.coral}"><circle cx="40" cy="66" r="1.6"/><circle cx="43" cy="74" r="1.2"/><circle cx="38.6" cy="79" r="1.4"/></g>`);
+
+// schnell：一只轮子飞快地转，后面拖着速度线和一小团灰
+const schnell = pic(`
+  ${wheel(56, 50, 28, 2.4, 6)}
+  ${ink(W, '<path d="M10 34H24M6 48H20M12 62H24"/>')}
+  ${ink(1.6, '<path d="M44 26C50 22 60 22 66 25M82 44C84 50 83 56 80 61"/>', 'rough-s')}
+  ${off(`<path d="M18 80C18 74 26 72 30 76C32 72 40 72 40 78C40 82 18 84 18 80Z" style="fill:${K.wash}"/>`, 1, .8)}
+  ${ink(1.6, '<path d="M18 80C18 74 26 72 30 76C32 72 40 72 40 78C40 82 18 84 18 80Z"/>', 'rough-s')}`);
+
+// kaputt：车把上的刹车把手，刹车线断成两截，断口的钢丝散开
+const kaputt = pic(`
+  <path d="M10 30L44 24" style="fill:none;stroke:${K.ink2};stroke-width:9;stroke-linecap:round"/>
+  ${ink(W, '<path d="M44 24L84 18"/><path d="M42 30C34 40 26 46 16 48"/><circle cx="44" cy="28" r="3"/>')}
+  ${off(`<path d="M44 28C60 34 66 44 64 54" style="fill:none;stroke:${K.sky};stroke-width:4;stroke-linecap:round"/>`, 1, .8)}
+  ${off(`<path d="M70 68C70 76 76 82 86 84" style="fill:none;stroke:${K.sky};stroke-width:4;stroke-linecap:round"/>`, 1, .8)}
+  ${ink(1.5, '<path d="M44 28C60 34 66 44 64 54"/><path d="M70 68C70 76 76 82 86 84"/><path d="M64 54L60 60M64 54L64 61M64 54L67 60"/><path d="M70 68L66 63M70 68L71 62M70 68L74 63"/>', 'rough-s')}
+  <path d="M74 52L80 56L76 58L82 62" style="fill:none;stroke:${RED};stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round" filter="url(#rough-s)"/>`);
+
+// billig：价签上的旧价被红笔划掉，下面写着 20 €
+const billig = pic(`<g transform="rotate(-14 48 48)">
+  ${off(`<path d="${TAG}" style="fill:${K.mint}"/>`, 2.4, 2)}
+  <path d="${TAG}" style="fill:${K.card}"/>
+  ${txt(57, 42, '50 €', 12, K.ink2, 600)}
+  ${txt(56, 63, '20 €', 19, K.ink, 700)}
+  ${ink(W, `<path d="${TAG}"/><circle cx="30" cy="48" r="3.6"/>`)}
+  ${ink(1.6, '<path d="M27 46C20 40 16 32 14 22"/>', 'rough-s')}
+  <path d="M43 39L71 35" style="fill:none;stroke:${RED};stroke-width:2.4;stroke-linecap:round" filter="url(#rough-s)"/></g>`);
+
+export const PICS = { kaffee, bus, buch, topf, tuer, haus, uni, kalender, schluessel, hand, daumen, land, brot, brezel, kuchen, preis, euro, kasse, bestellen, zahlen, wasser, tasse, geldbeutel, getrennt, frage, flasche, fehler, geld, zurueck,
+  joghurt, weg, loeffel, fach, kuehlschrank, leer, familie, foto, mutter, bruder, schwester, freund,
+  fahrrad, verkaufen, alt, schnell, kaputt, billig };
+// 不画（用无图版式）：neu、frage、raus、woher、pfeil、ort、person —— 画出来只会是抽象符号。

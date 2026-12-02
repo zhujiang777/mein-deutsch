@@ -1,7 +1,7 @@
 // 试学课入口：首页手帐本 → 一课一屏一屏走 → 完成页。产品规则见 docs/product.md，界面规范见设计系统 README。
-import { load, save, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js';
+import { load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=21';
 import { buildLesson, buildQuiz, buildReview, rulerOf } from './flow.js';
-import { hydrate, lessonRuler, artReady, sceneOf, seal, ico } from './art.js';
+import { hydrate, lessonRuler, artReady, sceneOf, seal, ico, avatar } from './art.js';
 import { RENDER } from './screens.js';
 import { STORY_LESSONS } from '../../data/story-lessons.js';
 import { albumPage, calendar } from './album.js';
@@ -40,6 +40,38 @@ function setTab(on) {
   if (first) blob.style.transition = 'none';
   blob.style.transform = `translateX(${tab.offsetLeft + tab.offsetWidth / 2 - 22}px)`;
   if (first) { blob.offsetWidth; blob.style.transition = ''; }
+}
+
+/* ================= 第一次打开 ================= */
+const INTRO_KEY = 'md.heft.intro';
+function introPage(first = true) {
+  const content = first ? `
+    <div class="al-book"><i class="edge e1"></i><div class="al-cover">
+      <i class="spine"></i><i class="dots"></i><i class="sl"></i>
+      <h1 class="lab hf-task" lang="de">Mein Deutsch</h1>
+      ${avatar('Lin')}
+    </div></div>
+    <p>跟 Lin 一起在德国合租，一篇课文学一课。</p>` : `
+    <div class="hf-intro-line" aria-hidden="true">
+      <svg viewBox="0 0 34 34"><use href="#cards"/></svg>${ico('arrow')}
+      <svg class="ico" viewBox="0 0 28 28"><use href="#t-heft"/></svg>${ico('arrow')}
+      ${seal('', 'md-mini-seal')}
+    </div>
+    <h1 class="hf-h1" tabindex="-1">每天约 20 分钟</h1>
+    <p>先复习，再学今天的课。<br>第 1 单元一天一课，之后一课分两天。</p>`;
+  app.innerHTML = `<div class="md-page hf-page hf-intro"><div class="hf-body">${content}</div>
+    <div class="hf-foot"><button type="button" class="md-btn wide">${first ? '往后翻' : '开始第 0 课'}</button></div></div>`;
+  hydrate(app);
+  app.querySelector('button').addEventListener('click', () => {
+    if (first) {
+      introPage(false);
+      app.querySelector('h1').focus({ preventScroll: true });
+      return;
+    }
+    localStorage.setItem(INTRO_KEY, '1');
+    if (location.hash === '#/lesson/sl-00') route();
+    else location.hash = '#/lesson/sl-00';
+  }, { once: true });
 }
 
 /* ================= 首页：画出来的一整本手帐 ================= */
@@ -177,7 +209,7 @@ const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周�
 function logPage() {
   const days = Object.keys(state.log).sort().reverse(), todayK = dayKey(now());
   const entry = e => {
-    if (e.type === 'review') return `<div class="e"><span class="ic"><svg viewBox="0 0 34 34"><use href="#cards"/></svg></span><div>${e.n ? `复习 ${e.n} 张卡` : '复习'}</div></div>`;
+    if (e.type === 'review') return `<div class="e"><span class="ic"><svg viewBox="0 0 34 34"><use href="#cards"/></svg></span><div>${e.n ? `复习 ${esc(e.n)} 张卡` : '复习'}</div></div>`;
     const it = findItem(e.id); if (!it) return '';
     return `<div class="e"><span class="ic">${seal(numOf(it), 'md-mini-seal')}</span><div>${it.kind === 'quiz' ? esc(titleOf(it)) : `${shortOf(it)} · ${esc(it.lesson.title)}`}</div></div>`;
   };
@@ -201,11 +233,55 @@ function mePage() {
     <div class="hf-dev"><button type="button" class="md-btn sec" data-act="test">测试评分</button><button type="button" class="md-btn sec" data-act="set">设置</button></div>
     <form class="hf-set" hidden><label>服务地址<input name="endpoint" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(sec.endpoint)}"></label>
       <label>访问码<input name="code" type="password" autocomplete="off" placeholder="${sec.accessCode ? '已保存，不改就留空' : ''}"></label><button type="submit" class="md-btn">保存</button></form>
+    <h1 class="hf-h1 sub">换手机</h1>
+    <div class="hf-dev"><button type="button" class="md-btn sec" data-act="copy">复制进度口令</button><button type="button" class="md-btn sec" data-act="paste">粘贴口令</button></div>
+    <div class="hf-set" id="progress-export" hidden><textarea readonly aria-label="复制进度口令"></textarea></div>
+    <form class="hf-set" id="progress-import" hidden><textarea aria-label="粘贴口令" autocapitalize="off" spellcheck="false"></textarea><button type="submit" class="md-btn">用这段口令</button></form>
+    <p class="md-cap hf-devcap" id="progress-status" aria-live="polite"></p>
     <h1 class="hf-h1 sub">试学</h1>
     <div class="hf-dev"><button type="button" class="md-btn sec" data-act="day">进入下一天</button><button type="button" class="md-btn sec" data-act="reset">清空试学进度</button></div>
-    <p class="md-cap hf-devcap">${state.shift ? `已往后拨 ${state.shift} 天` : ''}</p>
+    <p class="md-cap hf-devcap">${state.shift ? `已往后拨 ${esc(state.shift)} 天` : ''}</p>
+    <section class="hf-privacy"><h1 class="hf-h1 sub">隐私</h1>
+    <p class="md-cap">学习进度只存在这台手机的浏览器里，清除浏览器数据就没了；换手机前先复制进度口令。</p>
+    <p class="md-cap">跟读录音只在打分时发到评分服务，打完不保存。</p></section>
     </div>`;
   const status = app.querySelector('.hf-as'), form = app.querySelector('.hf-set');
+  const exportBox = app.querySelector('#progress-export'), importForm = app.querySelector('#progress-import');
+  const progressStatus = app.querySelector('#progress-status'), input = importForm.querySelector('textarea');
+  app.querySelector('[data-act=copy]').addEventListener('click', async () => {
+    importForm.hidden = true;
+    exportBox.hidden = true;
+    progressStatus.textContent = '';
+    const code = exportCode(state);
+    try {
+      await navigator.clipboard.writeText(code);
+      if (importForm.hidden) progressStatus.textContent = '已复制';
+    } catch {
+      if (!importForm.hidden) return;
+      exportBox.hidden = false;
+      const output = exportBox.querySelector('textarea');
+      output.value = code;
+      output.focus();
+      output.select();
+      progressStatus.textContent = '长按复制';
+    }
+  });
+  app.querySelector('[data-act=paste]').addEventListener('click', () => {
+    exportBox.hidden = true;
+    progressStatus.textContent = '';
+    importForm.hidden = false;
+    input.focus();
+  });
+  importForm.addEventListener('submit', e => {
+    e.preventDefault();
+    let imported;
+    try { imported = importCode(input.value); }
+    catch { progressStatus.textContent = '口令不对'; return; }
+    progressStatus.textContent = '';
+    if (!confirm('用这段口令替换本机进度？')) return;
+    state = save(imported);
+    location.hash = '#/';
+  });
   app.querySelector('[data-act=day]').addEventListener('click', () => { state.shift = (state.shift || 0) + 1; commit(); location.hash = '#/'; });
   app.querySelector('[data-act=reset]').addEventListener('click', () => { if (confirm('清空试学课的全部进度？')) { localStorage.removeItem(KEY); state = blank(); location.hash = '#/'; } });
   app.querySelector('[data-act=set]').addEventListener('click', () => { form.hidden = !form.hidden; });
@@ -249,6 +325,11 @@ function route() {
   stop();
   const [, name, id, at] = location.hash.split('/');
   app.onclick = null;
+  if (needsIntro(state, localStorage.getItem(INTRO_KEY) === '1')) {
+    setTab('');
+    introPage();
+    return;
+  }
   setTab(!name ? 'today' : name === 'heft' ? 'heft' : name === 'log' || (name === 'me' && id !== 'score') ? 'me' : '');
   if (name === 'lesson') lessonPage(id, at);
   else if (name === 'quiz') quizPage(id, at);

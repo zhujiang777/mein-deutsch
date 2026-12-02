@@ -3,7 +3,7 @@
  "voices": {
   "Lin": {
    "voice": "Jonas Falk",
-   "chars": 1898,
+   "chars": 2733,
    "items": [
     {
      "id": "34be9a178f61",
@@ -468,6 +468,156 @@
      "text": "Das ist nicht richtig."
     },
     {
+     "id": "aa8412903f36",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Lin? Das ist mein Fach! Da ist meine Milch."
+    },
+    {
+     "id": "59dd482ebcaf",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Tom, das ist nicht dein Joghurt. Das ist mein Joghurt!"
+    },
+    {
+     "id": "f9f959a03722",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Aber mein Joghurt ist leer. Tom!"
+    },
+    {
+     "id": "3617e4f37c3a",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Das sagst du immer!"
+    },
+    {
+     "id": "6eef6e281848",
+     "lesson": "sl-08",
+     "kind": "model",
+     "text": "Ja, das ist mein Löffel."
+    },
+    {
+     "id": "fbf43e567413",
+     "lesson": "sl-08",
+     "kind": "model",
+     "text": "Das ist nicht dein Joghurt!"
+    },
+    {
+     "id": "518ef032d16b",
+     "lesson": "sl-08",
+     "kind": "model",
+     "text": "Mein Joghurt ist weg!"
+    },
+    {
+     "id": "4ca81ff318b0",
+     "lesson": "sl-08",
+     "kind": "model",
+     "text": "Ist das dein Fach?"
+    },
+    {
+     "id": "e1781eb9026d",
+     "lesson": "sl-08",
+     "kind": "model",
+     "text": "Der Kühlschrank ist leer."
+    },
+    {
+     "id": "53f9785409db",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Zeig mal! Wer ist das?"
+    },
+    {
+     "id": "a22ef0b90233",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Hast du Geschwister?"
+    },
+    {
+     "id": "0af56921ee94",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Und wer ist das? Dein Bruder?"
+    },
+    {
+     "id": "6b828ade5a2e",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Tom? Wirklich?"
+    },
+    {
+     "id": "5a68d3cb3abb",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Und? Hast du einen Freund?"
+    },
+    {
+     "id": "571ace831298",
+     "lesson": "sl-09",
+     "kind": "model",
+     "text": "Ja, ich habe einen Bruder."
+    },
+    {
+     "id": "6b34d944eae3",
+     "lesson": "sl-09",
+     "kind": "model",
+     "text": "Das ist meine Mutter."
+    },
+    {
+     "id": "7c534c74aa4e",
+     "lesson": "sl-09",
+     "kind": "model",
+     "text": "Zeig mal!"
+    },
+    {
+     "id": "2f93d8198d2c",
+     "lesson": "sl-09",
+     "kind": "model",
+     "text": "Ich habe eine Schwester."
+    },
+    {
+     "id": "20dc48720b36",
+     "lesson": "sl-09",
+     "kind": "model",
+     "text": "Das ist nur Tom."
+    },
+    {
+     "id": "ec33310cb524",
+     "lesson": "sl-10",
+     "kind": "model",
+     "text": "Nein, es ist alt, aber es ist schnell."
+    },
+    {
+     "id": "e7ed748669b8",
+     "lesson": "sl-10",
+     "kind": "model",
+     "text": "Nein, das ist billig."
+    },
+    {
+     "id": "231ebf327bca",
+     "lesson": "sl-10",
+     "kind": "model",
+     "text": "Nein, das ist nicht mein Fahrrad."
+    },
+    {
+     "id": "c16a1faeffd7",
+     "lesson": "sl-10",
+     "kind": "model",
+     "text": "Die Bremsen sind kaputt."
+    },
+    {
+     "id": "fa4e12cb36df",
+     "lesson": "sl-10",
+     "kind": "model",
+     "text": "Das Fahrrad ist billig."
+    },
+    {
+     "id": "2e54afe24155",
+     "lesson": "sl-10",
+     "kind": "model",
+     "text": "Es hat zwei Räder."
+    },
+    {
      "id": "ea673f5c4147",
      "lesson": "unit-1",
      "kind": "line",
@@ -508,12 +658,48 @@
      "lesson": "unit-2",
      "kind": "model",
      "text": "Ich möchte ein Wasser, bitte."
+    },
+    {
+     "id": "0ffeda2726af",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Nein, das ist nicht mein Fahrrad. Tom verkauft das Fahrrad."
+    },
+    {
+     "id": "348ce96929b8",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Tom ist nicht da."
+    },
+    {
+     "id": "8683a0e376d9",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Ja, aber es ist schnell. Und es kostet nur zwanzig Euro!"
+    },
+    {
+     "id": "835804b1a2ff",
+     "lesson": "unit-3",
+     "kind": "model",
+     "text": "Nein, das ist nicht mein Löffel."
+    },
+    {
+     "id": "933441562ce6",
+     "lesson": "unit-3",
+     "kind": "model",
+     "text": "Nein, es ist alt."
+    },
+    {
+     "id": "b38e2ce86e6b",
+     "lesson": "unit-3",
+     "kind": "model",
+     "text": "Das Fahrrad hat zwei Räder."
     }
    ]
   },
   "Lena": {
    "voice": "Lea",
-   "chars": 8193,
+   "chars": 12093,
    "items": [
     {
      "id": "062616307468",
@@ -3894,6 +4080,1392 @@
      "text": "bringen"
     },
     {
+     "id": "8e3de293dcf8",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Oh nein! Mein Joghurt ist weg!"
+    },
+    {
+     "id": "e3c35caf3ac0",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Tom! Ist das dein Löffel?"
+    },
+    {
+     "id": "72e1726c5f0a",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Dein Joghurt? Wirklich?"
+    },
+    {
+     "id": "034885f88be5",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Moment mal. Hier steht: Lin."
+    },
+    {
+     "id": "622638b9afea",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Und mein Joghurt? … Ach so, hier!"
+    },
+    {
+     "id": "860ab05f3ad4",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "der Joghurt"
+    },
+    {
+     "id": "a16cb30aa497",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "weg"
+    },
+    {
+     "id": "981ae61c2005",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "der Löffel"
+    },
+    {
+     "id": "431b59029319",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "das Fach"
+    },
+    {
+     "id": "eef7c8cd74d0",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "leer"
+    },
+    {
+     "id": "adfccb89234a",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "dein"
+    },
+    {
+     "id": "93ef4113ccd9",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "lecker"
+    },
+    {
+     "id": "7e2fbde32bf1",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "dein Name"
+    },
+    {
+     "id": "0d07192f1a6b",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "dein Zimmer"
+    },
+    {
+     "id": "99ed09329dd1",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Ist das dein Schlüssel?"
+    },
+    {
+     "id": "b0de7db3d0ce",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "ein Joghurt"
+    },
+    {
+     "id": "fa03d551198f",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "der Joghurt hier"
+    },
+    {
+     "id": "14755ececb32",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Der Joghurt ist lecker."
+    },
+    {
+     "id": "0f57fe7a0156",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Wo ist mein Joghurt?"
+    },
+    {
+     "id": "8967df5c90e8",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "schon weg"
+    },
+    {
+     "id": "636dd5c956d6",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Mein Geld ist weg."
+    },
+    {
+     "id": "ac55df2cb205",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Lena ist schon weg."
+    },
+    {
+     "id": "a06337b231ab",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Mein Schlüssel ist weg!"
+    },
+    {
+     "id": "c08c1a3a614c",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "ein Löffel"
+    },
+    {
+     "id": "8ddba224e20d",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "mein Löffel"
+    },
+    {
+     "id": "7635771aef78",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Wo ist der Löffel?"
+    },
+    {
+     "id": "2e1d114376e1",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Der Löffel ist nicht sauber."
+    },
+    {
+     "id": "5b25f161f003",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "mein Fach"
+    },
+    {
+     "id": "fbae51788363",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "das Fach im Kühlschrank"
+    },
+    {
+     "id": "af9b33c533d7",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Das ist dein Fach."
+    },
+    {
+     "id": "83c5fa1318b6",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Mein Fach ist leer."
+    },
+    {
+     "id": "3c9eb9b18b56",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "im Kühlschrank"
+    },
+    {
+     "id": "3ed68eb31fdb",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "der Kühlschrank in der WG"
+    },
+    {
+     "id": "4b1a4f5d9611",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Der Kühlschrank ist leer."
+    },
+    {
+     "id": "24c6083c0fd0",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Mein Joghurt ist im Kühlschrank."
+    },
+    {
+     "id": "d2402de1f5d8",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "ganz leer"
+    },
+    {
+     "id": "e7b9e411d29c",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "leer und sauber"
+    },
+    {
+     "id": "a54ed0c801e0",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Die Flasche ist leer."
+    },
+    {
+     "id": "8f082612f1af",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Mein Geldbeutel ist leer."
+    },
+    {
+     "id": "1400826dbe67",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "sehr lecker"
+    },
+    {
+     "id": "60ee77947279",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Lecker!"
+    },
+    {
+     "id": "737d8159862b",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Der Kuchen ist lecker."
+    },
+    {
+     "id": "9e7a81e1ac1a",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Ist der Joghurt lecker?"
+    },
+    {
+     "id": "a4aa178bfcc7",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Moment mal!"
+    },
+    {
+     "id": "b830a1ff1ca6",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "Das sagst du immer!"
+    },
+    {
+     "id": "acd0776574bb",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "Hier ist mein Joghurt."
+    },
+    {
+     "id": "2a9cd8e42449",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "mein"
+    },
+    {
+     "id": "03c93201a7ea",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "die"
+    },
+    {
+     "id": "6f9f2c5eca3b",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "Bier"
+    },
+    {
+     "id": "725d21cc94b6",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "mein Joghurt"
+    },
+    {
+     "id": "b19e5a123539",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "dein Joghurt"
+    },
+    {
+     "id": "be1f91753c3d",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "meine Milch"
+    },
+    {
+     "id": "85e46d5955f1",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "deine Milch"
+    },
+    {
+     "id": "0dc74f0a8bff",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "dein Fach"
+    },
+    {
+     "id": "83a5396fe106",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "Ist das dein Löffel? – Ja, das ist mein Löffel."
+    },
+    {
+     "id": "6671e6bcb4c8",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "die Butter"
+    },
+    {
+     "id": "cfeaf9fe59a0",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "das Ei"
+    },
+    {
+     "id": "44e87ec68ec8",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "die Wurst"
+    },
+    {
+     "id": "34b822c6fcfa",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "die Tomate"
+    },
+    {
+     "id": "3270e17c70da",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "der Apfel"
+    },
+    {
+     "id": "7df25c415fe9",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "die Banane"
+    },
+    {
+     "id": "615dd2266e47",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "die Gurke"
+    },
+    {
+     "id": "688c56f1f746",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "das Gemüse"
+    },
+    {
+     "id": "0fce74210ced",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "das Obst"
+    },
+    {
+     "id": "0380b3f56735",
+     "lesson": "sl-08",
+     "kind": "exercise",
+     "text": "Mein Joghurt ist weg!"
+    },
+    {
+     "id": "de6ab425ea13",
+     "lesson": "sl-08",
+     "kind": "exercise",
+     "text": "Das ist nicht dein Fach!"
+    },
+    {
+     "id": "842e0976bf48",
+     "lesson": "sl-08",
+     "kind": "exercise",
+     "text": "Hier steht: Lin."
+    },
+    {
+     "id": "357d2542ce46",
+     "lesson": "sl-08",
+     "kind": "cue",
+     "text": "Lin, ist das dein Löffel?"
+    },
+    {
+     "id": "f56c3952b7cb",
+     "lesson": "sl-08",
+     "kind": "reading",
+     "text": "Fach eins: Lena"
+    },
+    {
+     "id": "ecd0807b1965",
+     "lesson": "sl-08",
+     "kind": "reading",
+     "text": "Fach zwei: Tom"
+    },
+    {
+     "id": "9806adf657df",
+     "lesson": "sl-08",
+     "kind": "reading",
+     "text": "Fach drei: Lin"
+    },
+    {
+     "id": "e4f285f2e66c",
+     "lesson": "sl-08",
+     "kind": "reading",
+     "text": "Tom, mein Fach ist nicht dein Fach!"
+    },
+    {
+     "id": "b53020001f74",
+     "lesson": "sl-08",
+     "kind": "reading",
+     "text": "Mein Käse ist weg. Meine Butter ist weg."
+    },
+    {
+     "id": "fe1cc206047f",
+     "lesson": "sl-08",
+     "kind": "reading",
+     "text": "Dein Fach ist voll. Mein Fach ist leer."
+    },
+    {
+     "id": "ed2c911939fa",
+     "lesson": "sl-08",
+     "kind": "reading",
+     "text": "Lena"
+    },
+    {
+     "id": "37c67b6cdc45",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "voll"
+    },
+    {
+     "id": "62d0da5122c0",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Lin, ich habe ein Foto. Das ist meine Familie."
+    },
+    {
+     "id": "b90848596d49",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Das ist meine Mutter, und das ist mein Vater."
+    },
+    {
+     "id": "fc5cf080b4cf",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Ja, ich habe einen Bruder und eine Schwester."
+    },
+    {
+     "id": "f10306614c04",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Das ist Mia, meine Schwester. Sie ist sechzehn."
+    },
+    {
+     "id": "192ef7c379af",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Äh … Nein. Das ist Tom."
+    },
+    {
+     "id": "4ad620048324",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Ja. Meine Mutter sagt: Lena hat einen Freund!"
+    },
+    {
+     "id": "50a0d9c34a50",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Nein! Das ist nur Tom!"
+    },
+    {
+     "id": "d2dd5255cb15",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "die Familie"
+    },
+    {
+     "id": "82a6b112635d",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "das Foto"
+    },
+    {
+     "id": "53549078caa8",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "die Mutter"
+    },
+    {
+     "id": "da8b74fe6a00",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "der Bruder"
+    },
+    {
+     "id": "f83e44c93905",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "die Schwester"
+    },
+    {
+     "id": "66e10844ddf6",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "der Freund"
+    },
+    {
+     "id": "485e527e4619",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "haben"
+    },
+    {
+     "id": "40568c0bd47e",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "der Vater"
+    },
+    {
+     "id": "4451c65a9c4d",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "wer"
+    },
+    {
+     "id": "77a0b50f79a9",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Zeit haben"
+    },
+    {
+     "id": "86088ed903d5",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "ein Zimmer haben"
+    },
+    {
+     "id": "585300ab51cf",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Ich habe einen Bruder."
+    },
+    {
+     "id": "5aace702ad1b",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Hast du ein Foto?"
+    },
+    {
+     "id": "ff34df7ebbb3",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "meine Familie"
+    },
+    {
+     "id": "7e66efa6c364",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Familie Vogel"
+    },
+    {
+     "id": "2e35256c1c2d",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Meine Familie wohnt in Singapur."
+    },
+    {
+     "id": "ed90e5453506",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Das ist meine Familie."
+    },
+    {
+     "id": "94b497aad403",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "das Foto hier"
+    },
+    {
+     "id": "a2779e3f317f",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "ein Foto von Mia"
+    },
+    {
+     "id": "504d0c6b8a1c",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Das Foto ist schön."
+    },
+    {
+     "id": "0b4833b8ffee",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Ist das ein Foto von Mia?"
+    },
+    {
+     "id": "cd77f56372e0",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "meine Mutter"
+    },
+    {
+     "id": "63228e942ead",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "die Mutter von Tom"
+    },
+    {
+     "id": "8ee8f4f694bc",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Meine Mutter kocht sehr gut."
+    },
+    {
+     "id": "9a6f6f416b95",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Wo wohnt deine Mutter?"
+    },
+    {
+     "id": "0ac6a7438e35",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "mein Vater"
+    },
+    {
+     "id": "8dd449266877",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Vater und Mutter"
+    },
+    {
+     "id": "42e16673644d",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Mein Vater kommt aus Leipzig."
+    },
+    {
+     "id": "7f32c08760a6",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Wo wohnt dein Vater?"
+    },
+    {
+     "id": "ff30f69dbae9",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "mein Bruder"
+    },
+    {
+     "id": "ebf5bba1a92e",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "der Bruder von Lena"
+    },
+    {
+     "id": "ee0438d421fe",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Mein Bruder wohnt in Köln."
+    },
+    {
+     "id": "edaa2ce94dde",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Hast du einen Bruder?"
+    },
+    {
+     "id": "f36bd4ef6aec",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "meine Schwester"
+    },
+    {
+     "id": "01df345f5cb9",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "die Schwester von Lena"
+    },
+    {
+     "id": "0e3485acfd01",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Meine Schwester ist sechzehn."
+    },
+    {
+     "id": "0291004843f6",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Ich habe eine Schwester."
+    },
+    {
+     "id": "c9ed139adad1",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "mein Freund"
+    },
+    {
+     "id": "f8c02dbd092a",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "ein Freund von Tom"
+    },
+    {
+     "id": "f8852ac7a978",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Hast du einen Freund?"
+    },
+    {
+     "id": "775cbafa46e2",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Das ist Tom, ein Freund."
+    },
+    {
+     "id": "cfaa2893bee7",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Wer ist das?"
+    },
+    {
+     "id": "eaea33ae1495",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Wer kommt?"
+    },
+    {
+     "id": "23e1781e4b88",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Wer ist dein Vater?"
+    },
+    {
+     "id": "6aaa65243927",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Wer hat einen Löffel?"
+    },
+    {
+     "id": "b6497f4f03dc",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "nur zwei Euro"
+    },
+    {
+     "id": "1661e9975131",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "nur heute"
+    },
+    {
+     "id": "ca864c923049",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Das ist nur Tom."
+    },
+    {
+     "id": "8a195db4a185",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Ich habe nur eine Schwester."
+    },
+    {
+     "id": "1b40f94ef20f",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Zeig mal!"
+    },
+    {
+     "id": "b3580b85a333",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Hast du Geschwister?"
+    },
+    {
+     "id": "8b7f10b6d926",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "Bruder"
+    },
+    {
+     "id": "494646f750be",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "Schwester"
+    },
+    {
+     "id": "814c93458297",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "Mutter"
+    },
+    {
+     "id": "b6126d4b06b8",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "Vater"
+    },
+    {
+     "id": "3c892b28d4a9",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "ein Bruder"
+    },
+    {
+     "id": "831b94dc2be4",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "einen Bruder"
+    },
+    {
+     "id": "10b4e2dc2113",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "eine Schwester"
+    },
+    {
+     "id": "8e93d00b7cfd",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "ein Foto"
+    },
+    {
+     "id": "2691942442ea",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "Ich habe einen Bruder und eine Schwester."
+    },
+    {
+     "id": "23bbe2d8233a",
+     "lesson": "sl-09",
+     "kind": "pack",
+     "text": "die Eltern"
+    },
+    {
+     "id": "0607364a6f9b",
+     "lesson": "sl-09",
+     "kind": "pack",
+     "text": "der Sohn"
+    },
+    {
+     "id": "4384e6931413",
+     "lesson": "sl-09",
+     "kind": "pack",
+     "text": "die Tochter"
+    },
+    {
+     "id": "3e29721bdbbf",
+     "lesson": "sl-09",
+     "kind": "pack",
+     "text": "das Kind"
+    },
+    {
+     "id": "1b2fda06cab7",
+     "lesson": "sl-09",
+     "kind": "pack",
+     "text": "die Geschwister"
+    },
+    {
+     "id": "61047499e67d",
+     "lesson": "sl-09",
+     "kind": "pack",
+     "text": "der Opa"
+    },
+    {
+     "id": "098a4cf47047",
+     "lesson": "sl-09",
+     "kind": "pack",
+     "text": "die Oma"
+    },
+    {
+     "id": "023099ea9f07",
+     "lesson": "sl-09",
+     "kind": "exercise",
+     "text": "Ich habe einen Sohn."
+    },
+    {
+     "id": "13d6510a2448",
+     "lesson": "sl-09",
+     "kind": "exercise",
+     "text": "Ich habe eine Tochter."
+    },
+    {
+     "id": "39cb55516b67",
+     "lesson": "sl-09",
+     "kind": "exercise",
+     "text": "Das ist meine Mutter."
+    },
+    {
+     "id": "2e20d7722b02",
+     "lesson": "sl-09",
+     "kind": "cue",
+     "text": "Lin, ich habe ein Foto."
+    },
+    {
+     "id": "ebd04d555af9",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "der Mann"
+    },
+    {
+     "id": "6834a86671b3",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "nett"
+    },
+    {
+     "id": "6dbd8e64041a",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Liebe Grüße"
+    },
+    {
+     "id": "9187ea17ef8c",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "die Mama"
+    },
+    {
+     "id": "73daa72ffb5c",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "das Fahrrad"
+    },
+    {
+     "id": "89bb358c77dc",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "verkaufen"
+    },
+    {
+     "id": "88b0ce827885",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "alt"
+    },
+    {
+     "id": "eda5762fc8c3",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "schnell"
+    },
+    {
+     "id": "9e295b9f6fac",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "kaputt"
+    },
+    {
+     "id": "e0b08fc2cc18",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "billig"
+    },
+    {
+     "id": "825c273ab1bb",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "das Rad"
+    },
+    {
+     "id": "a65595f4853d",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "die Bremse"
+    },
+    {
+     "id": "9fdaf6c3ef8a",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "die Klingel"
+    },
+    {
+     "id": "a635f84105d7",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "der Fuß"
+    },
+    {
+     "id": "0fc5abccfc72",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Fahrrad fahren"
+    },
+    {
+     "id": "629d57ae6715",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "das Fahrrad von Tom"
+    },
+    {
+     "id": "47d2dc222db7",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Mein Fahrrad ist kaputt."
+    },
+    {
+     "id": "813d359183d2",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Das Fahrrad ist schnell."
+    },
+    {
+     "id": "4b092472f44a",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "zwei Räder"
+    },
+    {
+     "id": "917b4c1f3fe4",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "mein Rad"
+    },
+    {
+     "id": "0300730953ec",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Das Fahrrad hat zwei Räder."
+    },
+    {
+     "id": "bb9df0539210",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Mein Rad ist neu."
+    },
+    {
+     "id": "e95478b7c7da",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "die Bremsen"
+    },
+    {
+     "id": "b515783fa81c",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "die Bremse hier"
+    },
+    {
+     "id": "8403b53db268",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Die Bremsen sind kaputt."
+    },
+    {
+     "id": "58942cbf74f5",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Die Bremse ist neu."
+    },
+    {
+     "id": "ef150abb21cf",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "die Klingel hier"
+    },
+    {
+     "id": "e1306cdc4177",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "eine Klingel"
+    },
+    {
+     "id": "73570b9b292e",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Die Klingel ist kaputt."
+    },
+    {
+     "id": "e5c59862e005",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Wo ist die Klingel?"
+    },
+    {
+     "id": "7dd3667ac900",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "zu Fuß"
+    },
+    {
+     "id": "ef79bbfdc627",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "die Füße"
+    },
+    {
+     "id": "b910f8134b2a",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Ich komme zu Fuß."
+    },
+    {
+     "id": "9d565493cf61",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Die Füße sind die Bremsen!"
+    },
+    {
+     "id": "6c591c78980c",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "sehr alt"
+    },
+    {
+     "id": "a8a0ce7e9818",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "zwanzig Jahre alt"
+    },
+    {
+     "id": "8ecc03ed7301",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Wie alt bist du?"
+    },
+    {
+     "id": "7055b3d5eb1f",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Das Fahrrad ist sehr alt."
+    },
+    {
+     "id": "95c08282df41",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "sehr schnell"
+    },
+    {
+     "id": "fb63ebddaee5",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Schnell!"
+    },
+    {
+     "id": "d1ad60e50613",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Komm schnell!"
+    },
+    {
+     "id": "4a15e1c0d280",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Der Bus ist schnell."
+    },
+    {
+     "id": "e37cd2bcb516",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "ganz kaputt"
+    },
+    {
+     "id": "5459583ea3f3",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Das ist kaputt."
+    },
+    {
+     "id": "1a67a5896d91",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "das Fahrrad verkaufen"
+    },
+    {
+     "id": "e427db030424",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "billig verkaufen"
+    },
+    {
+     "id": "d156aa758696",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Ich verkaufe mein Fahrrad."
+    },
+    {
+     "id": "114c98832678",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Tom verkauft das Fahrrad."
+    },
+    {
+     "id": "c31d68077a76",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "sehr billig"
+    },
+    {
+     "id": "65a8463c5145",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "billig und gut"
+    },
+    {
+     "id": "a10afb9d4c57",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Das Brot ist billig."
+    },
+    {
+     "id": "ec137a4434a5",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Ist das billig?"
+    },
+    {
+     "id": "a428507320a5",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "ein bisschen"
+    },
+    {
+     "id": "2236d8bb6d65",
+     "lesson": "sl-10",
+     "kind": "card",
+     "text": "Das Fahrrad ist rot und alt."
+    },
+    {
+     "id": "f84d59a33b03",
+     "lesson": "sl-10",
+     "kind": "card",
+     "text": "Rad"
+    },
+    {
+     "id": "c0e081930a8e",
+     "lesson": "sl-10",
+     "kind": "card",
+     "text": "rot"
+    },
+    {
+     "id": "3d140973afa1",
+     "lesson": "sl-10",
+     "kind": "card",
+     "text": "die Tage"
+    },
+    {
+     "id": "0e3b28e26411",
+     "lesson": "sl-10",
+     "kind": "card",
+     "text": "die Räder"
+    },
+    {
+     "id": "d48ca496c5b3",
+     "lesson": "sl-10",
+     "kind": "card",
+     "text": "die Kinder"
+    },
+    {
+     "id": "0587252bf196",
+     "lesson": "sl-10",
+     "kind": "card",
+     "text": "das Auto"
+    },
+    {
+     "id": "407745d81bf7",
+     "lesson": "sl-10",
+     "kind": "card",
+     "text": "die Autos"
+    },
+    {
+     "id": "e9d95d2ebe67",
+     "lesson": "sl-10",
+     "kind": "pack",
+     "text": "blau"
+    },
+    {
+     "id": "c43c7d7baaee",
+     "lesson": "sl-10",
+     "kind": "pack",
+     "text": "grün"
+    },
+    {
+     "id": "d2b926a84942",
+     "lesson": "sl-10",
+     "kind": "pack",
+     "text": "gelb"
+    },
+    {
+     "id": "276849098839",
+     "lesson": "sl-10",
+     "kind": "pack",
+     "text": "schwarz"
+    },
+    {
+     "id": "097597a5ccef",
+     "lesson": "sl-10",
+     "kind": "pack",
+     "text": "weiß"
+    },
+    {
+     "id": "dc19e1b94147",
+     "lesson": "sl-10",
+     "kind": "pack",
+     "text": "groß"
+    },
+    {
+     "id": "08aef50ff8bc",
+     "lesson": "sl-10",
+     "kind": "pack",
+     "text": "klein"
+    },
+    {
+     "id": "840779368693",
+     "lesson": "sl-10",
+     "kind": "pack",
+     "text": "langsam"
+    },
+    {
+     "id": "5e448099ae8b",
+     "lesson": "sl-10",
+     "kind": "pack",
+     "text": "teuer"
+    },
+    {
+     "id": "e3f4b91983ac",
+     "lesson": "sl-10",
+     "kind": "exercise",
+     "text": "Die Tasse ist klein."
+    },
+    {
+     "id": "f2adae76ba71",
+     "lesson": "sl-10",
+     "kind": "exercise",
+     "text": "Das Fahrrad ist alt, aber es ist schnell."
+    },
+    {
+     "id": "dc7fd5085e6e",
+     "lesson": "sl-10",
+     "kind": "exercise",
+     "text": "Die Bremsen sind ein bisschen kaputt."
+    },
+    {
+     "id": "794dbeae31d1",
+     "lesson": "sl-10",
+     "kind": "cue",
+     "text": "Ist das Fahrrad neu?"
+    },
+    {
+     "id": "36c90b5ecd65",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "der Flur"
+    },
+    {
+     "id": "74839d6f65b9",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "der Keller"
+    },
+    {
+     "id": "9fbda9348380",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "die Fahrräder"
+    },
+    {
      "id": "77a1886dbb8e",
      "lesson": "unit-1",
      "kind": "card",
@@ -3982,12 +5554,102 @@
      "lesson": "unit-2",
      "kind": "exercise",
      "text": "Das ist keine Cola."
+    },
+    {
+     "id": "3514e08fc527",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "Das sind meine Schlüssel."
+    },
+    {
+     "id": "00ffd81ccc05",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "Wir haben ein Fahrrad."
+    },
+    {
+     "id": "a6c1afa92a78",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "Tom und Lena haben ein Problem."
+    },
+    {
+     "id": "f446e750f6a0",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Wo sind meine Schlüssel? Habt ihr meine Schlüssel?"
+    },
+    {
+     "id": "76b7d589d2ad",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "ich habe"
+    },
+    {
+     "id": "6f0c21549b78",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "du hast"
+    },
+    {
+     "id": "e2efc7bc82a7",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "er hat"
+    },
+    {
+     "id": "49824d394c8c",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "wir haben"
+    },
+    {
+     "id": "9744af5c82f2",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "ihr habt"
+    },
+    {
+     "id": "20e8e3572479",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "sie haben"
+    },
+    {
+     "id": "f28e22771e7a",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "Sie haben"
+    },
+    {
+     "id": "9cf9fdd62ba3",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "meine Schlüssel"
+    },
+    {
+     "id": "17925a5b990c",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "deine Schlüssel"
+    },
+    {
+     "id": "4d5de9c2cbf0",
+     "lesson": "unit-3",
+     "kind": "exercise",
+     "text": "Wir haben einen Kühlschrank."
+    },
+    {
+     "id": "501fe24794fd",
+     "lesson": "unit-3",
+     "kind": "cue",
+     "text": "Ist das dein Löffel?"
     }
    ]
   },
   "Tom": {
    "voice": "Dylan Carter",
-   "chars": 1198,
+   "chars": 1946,
    "items": [
     {
      "id": "0a5fe7af989a",
@@ -4212,6 +5874,126 @@
      "text": "Ist das ein Fehler?"
     },
     {
+     "id": "59b344bb636b",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Ja. Mein Löffel, mein Joghurt."
+    },
+    {
+     "id": "f32320b98b6d",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Klar! Das ist mein Fach im Kühlschrank."
+    },
+    {
+     "id": "97f4fdd427b4",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Äh … Der Joghurt ist sehr lecker."
+    },
+    {
+     "id": "e8e15c3a6131",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Keine Panik! Morgen zahle ich."
+    },
+    {
+     "id": "d46d53bbaaed",
+     "lesson": "sl-08",
+     "kind": "cue",
+     "text": "Das ist mein Joghurt!"
+    },
+    {
+     "id": "e9c24a800853",
+     "lesson": "sl-08",
+     "kind": "cue",
+     "text": "Morgen zahle ich."
+    },
+    {
+     "id": "c4ab91e5e026",
+     "lesson": "sl-09",
+     "kind": "line",
+     "text": "Hallo! Wer hat einen Freund?"
+    },
+    {
+     "id": "f1ccdcef9372",
+     "lesson": "sl-10",
+     "kind": "line",
+     "text": "Hallo zusammen! Hier ist Tom."
+    },
+    {
+     "id": "a36841cad08e",
+     "lesson": "sl-10",
+     "kind": "line",
+     "text": "Ich verkaufe mein Fahrrad."
+    },
+    {
+     "id": "a833ddc92a27",
+     "lesson": "sl-10",
+     "kind": "line",
+     "text": "Das Fahrrad ist rot und alt, aber es ist schnell. Sehr schnell!"
+    },
+    {
+     "id": "b033648ccae7",
+     "lesson": "sl-10",
+     "kind": "line",
+     "text": "Es hat zwei Räder und eine Klingel."
+    },
+    {
+     "id": "122a50099751",
+     "lesson": "sl-10",
+     "kind": "line",
+     "text": "Die Klingel ist sehr gut."
+    },
+    {
+     "id": "8902e76dbeea",
+     "lesson": "sl-10",
+     "kind": "line",
+     "text": "Die Bremsen sind ein bisschen kaputt."
+    },
+    {
+     "id": "931395c37d94",
+     "lesson": "sl-10",
+     "kind": "line",
+     "text": "Kein Problem! Die Füße sind die Bremsen."
+    },
+    {
+     "id": "d4e2d8d44620",
+     "lesson": "sl-10",
+     "kind": "line",
+     "text": "Das Fahrrad kostet nur zwanzig Euro. Das ist billig!"
+    },
+    {
+     "id": "5db01746b07a",
+     "lesson": "sl-10",
+     "kind": "line",
+     "text": "Und das Geld? Das ist für Lin."
+    },
+    {
+     "id": "01cead6c308f",
+     "lesson": "sl-10",
+     "kind": "line",
+     "text": "Lin, morgen zahle ich. Wirklich!"
+    },
+    {
+     "id": "2b06c45cf2c4",
+     "lesson": "sl-10",
+     "kind": "exercise",
+     "text": "Das Fahrrad kostet nur zwanzig Euro."
+    },
+    {
+     "id": "ac0e46d138b3",
+     "lesson": "sl-10",
+     "kind": "exercise",
+     "text": "Die Füße sind die Bremsen."
+    },
+    {
+     "id": "c2c98f81a3f3",
+     "lesson": "sl-10",
+     "kind": "cue",
+     "text": "Zwanzig Euro! Ist das teuer?"
+    },
+    {
      "id": "a5e4b74455ff",
      "lesson": "unit-1",
      "kind": "line",
@@ -4264,12 +6046,30 @@
      "lesson": "unit-2",
      "kind": "line",
      "text": "Acht? Oh. Hier sind fünf Euro. Lin …?"
+    },
+    {
+     "id": "8c3f3f3e5047",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Deine Schlüssel? Nein. Wir haben nur Joghurt."
+    },
+    {
+     "id": "c1b2b47c7293",
+     "lesson": "unit-3",
+     "kind": "cue",
+     "text": "Ist dein Fahrrad neu?"
+    },
+    {
+     "id": "79b765a89eea",
+     "lesson": "unit-3",
+     "kind": "exercise",
+     "text": "Hier sind drei Fahrräder."
     }
    ]
   },
   "Krause": {
    "voice": "Erich Steiner",
-   "chars": 580,
+   "chars": 994,
    "items": [
     {
      "id": "fbfce9554286",
@@ -4380,6 +6180,48 @@
      "text": "Das Pfand: fünf Euro."
     },
     {
+     "id": "9ddbaf652d58",
+     "lesson": "sl-10",
+     "kind": "cue",
+     "text": "Ist das Ihr Fahrrad?"
+    },
+    {
+     "id": "2e6b75c83113",
+     "lesson": "sl-10",
+     "kind": "reading",
+     "text": "Im Flur sind fünf Fahrräder."
+    },
+    {
+     "id": "04d2ddc88111",
+     "lesson": "sl-10",
+     "kind": "reading",
+     "text": "Das ist nicht in Ordnung!"
+    },
+    {
+     "id": "c2fcb0b82c8f",
+     "lesson": "sl-10",
+     "kind": "reading",
+     "text": "Fahrräder bitte im Keller!"
+    },
+    {
+     "id": "f9d03ad7e97a",
+     "lesson": "sl-10",
+     "kind": "reading",
+     "text": "Ein Fahrrad ist rot und sehr alt. Die Bremsen sind kaputt."
+    },
+    {
+     "id": "428d4a1f02bd",
+     "lesson": "sl-10",
+     "kind": "reading",
+     "text": "Herr Becker, das ist Ihr Fahrrad!"
+    },
+    {
+     "id": "989c058ab4aa",
+     "lesson": "sl-10",
+     "kind": "reading",
+     "text": "Krause"
+    },
+    {
      "id": "332abfbed38b",
      "lesson": "unit-1",
      "kind": "line",
@@ -4402,12 +6244,48 @@
      "lesson": "unit-1",
      "kind": "cue",
      "text": "Wie bitte? Tim?"
+    },
+    {
+     "id": "be9e83847fff",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Frau Vogel! Die Schlüssel sind im Kühlschrank."
+    },
+    {
+     "id": "531bb7cfee8a",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Sie haben ein Problem, Frau Vogel."
+    },
+    {
+     "id": "1f3b56507d94",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Guten Tag! Ist das Ihr Fahrrad?"
+    },
+    {
+     "id": "26ff8dd3502c",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Und wo ist Herr Becker?"
+    },
+    {
+     "id": "72488c928c74",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Das Fahrrad ist alt. Die Bremsen sind kaputt."
+    },
+    {
+     "id": "dad8e9c9470f",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Zwanzig Euro? … Hier sind zwanzig Euro."
     }
    ]
   },
   "Verk": {
    "voice": "Petra",
-   "chars": 734,
+   "chars": 859,
    "items": [
     {
      "id": "bf1fd8b83d7c",
@@ -4540,6 +6418,36 @@
      "lesson": "sl-06",
      "kind": "exercise",
      "text": "Zusammen oder getrennt?"
+    },
+    {
+     "id": "c33994de0003",
+     "lesson": "sl-09",
+     "kind": "reading",
+     "text": "Lena, das Foto ist sehr schön!"
+    },
+    {
+     "id": "0843a6e1a023",
+     "lesson": "sl-09",
+     "kind": "reading",
+     "text": "Aber wer ist der Mann hier?"
+    },
+    {
+     "id": "20a0f3b91679",
+     "lesson": "sl-09",
+     "kind": "reading",
+     "text": "Hast du einen Freund?!"
+    },
+    {
+     "id": "07757cb1d980",
+     "lesson": "sl-09",
+     "kind": "reading",
+     "text": "Ist er nett? Was studiert er?"
+    },
+    {
+     "id": "2f035bf766eb",
+     "lesson": "sl-09",
+     "kind": "reading",
+     "text": "Liebe Grüße, Mama"
     },
     {
      "id": "18d1869f18e2",

@@ -1,14 +1,50 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STORY_LESSONS, STORY_UNIT_SUMMARIES } from '../data/story-lessons.js';
-import { blank, course, today, reviewQueue, findItem, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, dayNum, CARD_GAPS } from '../heft/js/store.js';
+import { blank, needsIntro, exportCode, importCode, course, today, reviewQueue, findItem, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, dayNum, CARD_GAPS } from '../heft/js/store.js';
 import { buildLesson, buildQuiz, buildReview, rulerOf, correct, closest, pieces, entry, sameText, clozeAt, quizOutcome, albumOf } from '../heft/js/flow.js';
 
 const DAY = 86400000, T0 = new Date(2026, 10, 12, 9).getTime();
 const L1 = STORY_LESSONS[1];
 
-test('课程顺序：第 0 课 → 第 1–4 课 → 第 1 单元总表与小测 → 第 5–7 课 → 第 2 单元总表与小测', () => {
-  assert.deepEqual(course().map(i => i.id), ['sl-00', 'sl-01', 'sl-02', 'sl-03', 'sl-04', 'unit-1', 'sl-05', 'sl-06', 'sl-07', 'unit-2']);
+test('首次引导：新用户要显示，看完后不再显示', () => {
+  assert.equal(needsIntro(blank(), false), true);
+  assert.equal(needsIntro(blank(), true), false);
+});
+
+test('首次引导：已有课程或小测进度就不显示', () => {
+  const lesson = blank();
+  lesson.lessons['sl-00'] = { at: 1 };
+  assert.equal(needsIntro(lesson, false), false);
+  const quiz = blank();
+  quiz.quiz['unit-1'] = { done: 0 };
+  assert.equal(needsIntro(quiz, false), false);
+});
+
+test('换手机：进度按 UTF-8 原样往返，含中文字段', () => {
+  const s = blank();
+  completeLesson(s, L1, T0);
+  s.lessons[L1.id].笔记 = '复习 Grüß dich 👋';
+  const code = exportCode(s);
+  assert.equal(code, 'MD1.' + Buffer.from(JSON.stringify(s)).toString('base64url'));
+  assert.deepEqual(importCode(` \n${code}\t`), s);
+});
+
+test('换手机：缺少的进度字段补上默认值', () => {
+  assert.deepEqual(importCode(exportCode({ shift: 2 })), { ...blank(), shift: 2 });
+});
+
+test('换手机：拒绝无效口令和进度格式', () => {
+  for (const code of ['', 'MD2.e30', 'MD1.%', 'MD1.A', 'MD1.YQ', exportCode(null), exportCode([]), exportCode(3)]) {
+    assert.throws(() => importCode(code), Error);
+  }
+  for (const key of ['lessons', 'cards', 'checks', 'quiz', 'log']) {
+    for (const value of [[], null, '']) assert.throws(() => importCode(exportCode({ [key]: value })), Error);
+  }
+});
+
+test('课程顺序：第 0 课 → 第 1–4 课 → 第 1 单元总表与小测 → 第 5–7 课 → 第 2 单元 → 第 8–10 课 → 第 3 单元总表与小测', () => {
+  assert.deepEqual(course().map(i => i.id), ['sl-00', 'sl-01', 'sl-02', 'sl-03', 'sl-04', 'unit-1', 'sl-05', 'sl-06', 'sl-07', 'unit-2', 'sl-08', 'sl-09', 'sl-10', 'unit-3']);
 });
 
 test('一天一课：学完今天这课就休息，明天才给下一课', () => {
@@ -65,7 +101,7 @@ test('全部学完后首页是休息态、没有下一课', () => {
   assert.equal(today(s, T0 + 5 * DAY).item.id, 'unit-1');
   completeQuiz(s, STORY_UNIT_SUMMARIES[0], [], T0 + 5 * DAY);
   STORY_LESSONS.slice(5).forEach((l, i) => completeLesson(s, l, T0 + (6 + i) * DAY));
-  completeQuiz(s, STORY_UNIT_SUMMARIES[1], [], T0 + 30 * DAY);
+  STORY_UNIT_SUMMARIES.slice(1).forEach(u => completeQuiz(s, u, [], T0 + 30 * DAY));
   const t = today(s, T0 + 60 * DAY);
   assert.equal(t.kind, 'rest'); assert.equal(t.next, null);
 });

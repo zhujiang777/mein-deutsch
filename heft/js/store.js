@@ -8,10 +8,34 @@ export const CARD_GAPS = [1, 3, 7, 16]; // 复习卡：记住一次往后推一�
 export const CHECK_GAPS = [1, 4]; // 隔天检查：学完第 2 天一次，过了再隔 4 天一次
 
 export const blank = () => ({ lessons: {}, cards: {}, checks: {}, quiz: {}, log: {}, shift: 0 });
+export function needsIntro(state, seen) {
+  return !seen && Object.keys(state.lessons).length === 0 && Object.keys(state.quiz).length === 0;
+}
 export function load(storage = globalThis.localStorage) {
   try { return { ...blank(), ...JSON.parse(storage.getItem(KEY) || '{}') }; } catch { return blank(); }
 }
 export function save(s, storage = globalThis.localStorage) { storage.setItem(KEY, JSON.stringify(s)); return s; }
+
+export function exportCode(s) {
+  const bytes = new TextEncoder().encode(JSON.stringify(s));
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return 'MD1.' + btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+}
+
+export function importCode(text) {
+  const code = text.trim();
+  if (!/^MD1\.[A-Za-z0-9_-]+$/.test(code)) throw new Error('口令不对');
+  const binary = atob(code.slice(4).replaceAll('-', '+').replaceAll('_', '/'));
+  const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+  const parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  if (!isObject(parsed)) throw new Error('口令不对');
+  for (const key of ['lessons', 'cards', 'checks', 'quiz', 'log']) {
+    if (Object.hasOwn(parsed, key) && !isObject(parsed[key])) throw new Error('口令不对');
+  }
+  return { ...blank(), ...parsed };
+}
 
 /** 试学用的“进入下一天”：把时钟往后拨 shift 天。 */
 export const clock = (s, real = Date.now()) => real + (s.shift || 0) * DAY;
