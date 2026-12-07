@@ -461,6 +461,152 @@ const sl10 = svg('0 0 300 220', `
   ${ink(1.7, '<path d="M10 206C90 205 210 206.5 292 206"/>')}
   ${lead('M40 82C44 100 50 116 58 128', 'M170 28C172 46 174 62 176 76', 'M222 82C214 98 204 112 196 122')}`);
 
+// ===== 第 33 轮 · 第 4 单元：sl-11 八点半、sl-12 Tom 的一天、sl-13 安静时间 =====
+
+// 再添几个人：Lena、Herr Krause、Lin 和 sprites.js 的头像同一套画法；Tom 另有睡衣版、犯困版
+// Krause 的灰鬓发、小胡子、灰绿衬衫照抄 sprites.js 的头像色（tokens 里没有这三个色）
+const K_HAIR = '#c9c6bd', K_SHIRT = '#b9c7a4', K_MOUS = '#a9a59b';
+const TOM_GLASSES = '<circle cx="20.6" cy="23.8" r="2.9"/><circle cx="27.4" cy="23.8" r="2.9"/><path d="M23.5 23.6h1"/>';
+Object.assign(FOLK, {
+  lena: { hc: K.ochre, shirt: K.mint, extra: SMILE,
+    hair: 'M28.3 9.6A4.3 4.3 0 1 1 19.7 9.6A4.3 4.3 0 1 1 28.3 9.6ZM15.4 24C14.4 15 18.5 11.6 24 11.6S33.6 15 32.6 24C31 19 28 16.9 24 16.9S17 19 15.4 24Z' },
+  krause: { hc: K_HAIR, shirt: K_SHIRT, eyes: [[21, 23.8, .9], [27, 23.8, .9]],
+    after: `<path d="M20.3 27.4C22 26.2 26 26.2 27.7 27.4 26 28.4 22 28.4 20.3 27.4Z" style="fill:${K_MOUS}"/>`,
+    extra: '<path d="M20.3 27.4C22 26.2 26 26.2 27.7 27.4"/><path d="M19 35.8 24 40.5 29 35.8"/><path d="M19.4 21.6h3.2M25.4 21.6h3.2"/>',
+    hair: 'M15.6 22.5C15 17.5 16.5 15.4 18.4 15.2 18.6 17.5 18.2 19.5 17.6 22.4ZM32.4 22.5C33 17.5 31.5 15.4 29.6 15.2 29.4 17.5 29.8 19.5 30.4 22.4Z' },
+  // Lin 闭着眼（贴纸 leise 用，嘴被手指挡着）
+  linSh: { hc: K.ink2, shirt: K.ochre, eyes: [],
+    extra: '<path d="M19.6 24C20.4 24.8 21.6 24.8 22.4 24M25.6 24C26.4 24.8 27.6 24.8 28.4 24"/>',
+    hair: 'M15 28.5C13.6 18 17 11.2 24 11.2S34.4 18 33 28.5C32 28.6 31.4 28.6 30.6 28.4 31.4 23 31 19.5 29.6 17.6 27 19.6 21.5 19.8 18.2 17.9 17 20.5 16.8 24.5 17.4 28.4 16.6 28.6 15.8 28.6 15 28.5Z' },
+});
+// 睡衣 Tom：天蓝衣服上几道白竖条
+FOLK.tomPj = { ...FOLK.tom, after: '<path d="M13 40.5V48M18.5 37.8V48M29.5 37.8V48M35 40.5V48" style="fill:none;stroke:#fff;stroke-width:1.2;opacity:.85"/>' };
+// 犯困的 Tom：眼镜后面闭着眼，嘴张成圆的在打哈欠
+FOLK.tomTired = { ...FOLK.tom, eyes: [],
+  after: `<path d="M24 26.8C25.6 26.8 26 28.4 26 29.4S25.1 31.4 24 31.4 22 30.4 22 29.4 22.4 26.8 24 26.8Z" style="fill:${K.ink2}"/>`,
+  extra: `${TOM_GLASSES}<path d="M19.3 23.6C20.1 24.6 21.1 24.6 21.9 23.6M26.1 23.6C26.9 24.6 27.9 24.6 28.7 23.6"/><path d="M21 35.8 24 39 27 35.8"/>` };
+
+// 钟：sl-11、sl-12 和贴纸 uhr、halb 共用。h:m 是指针时间；under = 画在钟面上、指针下面的东西
+const clockHand = (cx, cy, L, deg) => {
+  const a = deg * Math.PI / 180;
+  return `<path d="M${cx} ${cy}L${(cx + L * Math.sin(a)).toFixed(1)} ${(cy - L * Math.cos(a)).toFixed(1)}"/>`;
+};
+const clock = (cx, cy, r, lw, h, m, under = '') => `
+  ${off(`<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:${K.ochre}"/>`)}
+  <circle cx="${cx}" cy="${cy}" r="${r}" style="fill:${K.card}"/>${under}
+  ${ink(lw * .6, Array.from({ length: 12 }, (_, i) => {
+    const a = i * Math.PI / 6, r1 = r * (i % 3 ? .8 : .7), r2 = r * .88;
+    return `<path d="M${(cx + r1 * Math.sin(a)).toFixed(1)} ${(cy - r1 * Math.cos(a)).toFixed(1)}L${(cx + r2 * Math.sin(a)).toFixed(1)} ${(cy - r2 * Math.cos(a)).toFixed(1)}"/>`;
+  }).join(''), 'rough-s')}
+  ${ink(lw, `<circle cx="${cx}" cy="${cy}" r="${r}"/>`)}
+  ${ink(lw * 1.15, clockHand(cx, cy, r * .5, (h % 12) * 30 + m * .5) + clockHand(cx, cy, r * .74, m * 6))}
+  <circle cx="${cx}" cy="${cy}" r="${lw * 1.1}" style="fill:${K.ink}"/>`;
+// 月牙：sl-13 窗外和贴纸 ruhezeit 共用（中心 x,y，k = 大小）
+const moon = (x, y, k = 1, lw = 1.6) => `<g transform="translate(${x} ${y}) scale(${k})">
+  ${off(`<path d="M-1.3 -8.9A9 9 0 1 0 8.4 3.3A8 8 0 0 1 -1.3 -8.9Z" style="fill:${K.ochre}"/>`, 1 / k, .8 / k)}
+  ${ink(lw / k, '<path d="M-1.3 -8.9A9 9 0 1 0 8.4 3.3A8 8 0 0 1 -1.3 -8.9Z"/>', 'rough-s')}</g>`;
+// 粗胳膊：先垫一道粗墨线，再压一道衣服色（滤镜按路径范围裁，组里垫透明框）
+const arm = (d, box, c, w) => `<g filter="url(#rough)"><rect x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" style="fill:none"/>
+    <path d="${d}" style="fill:none;stroke:${K.ink};stroke-width:${w};stroke-linecap:round"/></g>
+  <path d="${d}" transform="translate(.8 .6)" style="fill:none;stroke:${c};stroke-width:${w - 3.4};stroke-linecap:round"/>`;
+
+// sl-11 早上八点半：墙上的钟指八点半，旁边小日历翻在 Sa；Lena 从左边门口冲进来；
+// Tom 穿条纹睡衣坐在桌子后面吃早饭；右边冰箱门没关严，门缝里夹着 Lena 的钱包
+const FRIDGE11 = 'M258 40H300V206H258Z';
+const sl11 = svg('0 0 300 220', `
+  <path d="M10 48H68V206H10Z" style="fill:${K.wash}"/>
+  ${ink(1.7, '<path d="M6 206V44H72V206"/>')}
+  ${clock(112, 58, 26, 1.7, 8, 30)}
+  ${off(`<path d="M188 42H222V84H188Z" style="fill:${K.wash}"/>`, 1.6, 1.3)}
+  <path d="M188 42H222V84H188Z" style="fill:${K.card}"/>
+  ${off(`<path d="M188 42H222V53H188Z" style="fill:${K.coral}"/>`, 1.2, 1)}
+  ${txt(205, 77, 'Sa', 18, K.ink, 700)}
+  ${ink(1.5, '<path d="M188 42H222V84H188Z"/><path d="M188 53H222"/><path d="M197 37V46M213 37V46"/>', 'rough-s')}
+  ${bust('lena', 2, 100, 2.2, 1.7, 8)}
+  ${ink(1.5, '<path d="M92 112L100 104M96 126L106 122M88 100L91 92"/>', 'rough-s')}
+  ${bust('tomPj', 126, 86, 1.85, 1.7)}
+  ${off(`<path d="M96 170H252V177H96Z" style="fill:${K.ochre}"/>`)}
+  ${dots('M226 177H248V206H226Z', 0.14)}
+  ${off(`<path d="M104 167C104 157 126 157 126 167Z" style="fill:${BREAD}"/>`, 1, .8)}
+  ${off(`<path d="M214 148H234L232 170H216Z" style="fill:${K.sky}"/>`, 1.2, 1)}
+  ${ink(1.7, `<path d="M96 170H252V177H96Z"/><path d="M100 177V206M248 177V206"/>
+    <path d="M104 167C104 157 126 157 126 167"/><path d="M98 169.5C104 168 128 168 134 169.5"/>
+    <path d="M214 148H234L232 170H216Z"/><path d="M234 153C241 153 241 163 233 164"/>`)}
+  ${ink(1.2, '<path d="M110 161C112 159 114 159 116 161"/><path d="M219 142C217 138 221 136 219 132M228 142C226 138 230 136 228 132"/>', 'rough-s')}
+  ${off(`<path d="${FRIDGE11}" style="fill:${K.sky}"/>`)}
+  <path d="${FRIDGE11}" style="fill:${K.card}"/>
+  <path d="M258 40H263V206H258Z" style="fill:${K.ink2}"/>
+  ${off(`<path d="M246 115L262 112V130L249 132Z" style="fill:${K.coral}"/>`, 1, .8)}
+  ${ink(1.7, `<path d="${FRIDGE11}"/><path d="M263 40V206"/><path d="M263 100H300"/><path d="M272 62V86M272 116V150"/>
+    <path d="M262 112L246 115L249 132L262 130"/><path d="M247.5 122L256 121"/>`)}
+  ${ink(1.7, '<path d="M4 206C90 205 210 206.5 296 206"/>')}
+  ${lead('M64 30C74 36 82 42 90 46', 'M205 28V36')}`);
+
+// sl-12 Tom 的一天：Tom 靠着左边门框，竖着一根手指一本正经地讲；墙上的钟指十点；
+// 右边贴着他的作息表，22:00 那一行用马克笔涂了（“一整个小时”）
+const PLAN12 = 'M186 50H278V180H186Z';
+const sl12 = svg('0 0 300 220', `
+  ${off(`<path d="M12 24H30V206H12Z" style="fill:${BREAD}"/>`, 1.4, 1.2)}
+  ${ink(1.7, '<path d="M12 206V24H30V206"/><path d="M30 24H70"/>')}
+  ${bust('tom', 8, 74, 2.75, 1.7, -6)}
+  ${arm('M108 200C116 180 126 160 134 140', [96, 128, 50, 84], K.sky, 13)}
+  <path d="M127 126V100C127 95.5 135 95.5 135 100V126Z" style="fill:${K.card}"/>
+  <path d="M123 128C123 121 145 121 145 128V136C145 143 123 143 123 136Z" style="fill:${K.card}"/>
+  ${ink(1.7, '<path d="M127 122V100C127 95.5 135 95.5 135 100V122"/><path d="M123 128C123 121 145 121 145 128V136C145 143 123 143 123 136Z"/><path d="M135 124V130M140 124V130"/>')}
+  ${clock(166, 54, 20, 1.6, 10, 0)}
+  ${off(`<path d="${PLAN12}" style="fill:${K.wash}"/>`, 2.2, 1.8)}
+  <path d="${PLAN12}" style="fill:${K.card}"/>
+  <path d="M190 121H274V137H190Z" style="fill:${K.ochre};opacity:.8"/>
+  ${txt(232, 72, 'Mein Tag', 11.5, K.ink, 700)}
+  ${[['11:00', 92], ['14:00', 112], ['22:00', 132], ['24:00', 152]].map(([t, y]) => txt(194, y, t, 10, K.ink2, 650, 'start')).join('')}
+  ${ink(1.1, '<path d="M228 88H266M228 108H258M228 128H270M228 148H262"/>', 'rough-s')}
+  ${ink(1.7, `<path d="${PLAN12}"/>`)}
+  <g transform="rotate(-6 232 48)"><path d="M218 43H246V53H218Z" style="fill:${K.ochre};opacity:.85"/></g>
+  ${ink(1.7, '<path d="M4 206C90 205 210 206.5 296 206"/>')}
+  ${lead('M150 26C154 28 156 31 158 35', 'M288 28C296 60 294 104 280 126')}`);
+
+// sl-13 夜里的厨房：窗外黑了、挂着月牙；Tom 在灶台后面煮东西（锅冒热气）；
+// 右边门口是黑的楼道，Herr Krause 一只手把 Ruhezeit 通知举到前面
+const WIN13 = 'M20 22H96V84H20Z';
+const POT13 = 'M98 138H152V156C152 162 148 166 142 166H108C102 166 98 162 98 156Z';
+const NOTE13 = 'M142 64H204V114H142Z';
+const sl13 = svg('0 0 300 220', `
+  <path d="${WIN13}" style="fill:${K.ink2}"/>
+  ${moon(78, 38, 1, 1.4)}
+  <g style="fill:${K.card}"><circle cx="34" cy="34" r="1.3"/><circle cx="46" cy="70" r="1.1"/><circle cx="84" cy="72" r="1.2"/><circle cx="30" cy="62" r=".9"/></g>
+  <path d="M58 22V84M20 53H96" style="fill:none;stroke:${K.card};stroke-width:2.6"/>
+  ${ink(1.7, `<path d="${WIN13}"/><path d="M14 88H102"/>`)}
+  ${ink(1.2, '<path d="M124 0V28"/>', 'rough-s')}
+  ${off(`<path d="M110 28H138L146 42H102Z" style="fill:${K.ochre}"/>`)}
+  <path d="M110 28H138L146 42H102Z" style="fill:${K.card}"/>
+  <path d="M116 42A8 6 0 0 0 132 42Z" style="fill:${K.ochre}"/>
+  ${ink(1.7, '<path d="M110 28H138L146 42H102Z"/><path d="M116 42A8 6 0 0 0 132 42"/>')}
+  ${bust('tom', 16, 92, 1.75, 1.7)}
+  ${off(`<path d="${POT13}" style="fill:${K.sky}"/>`)}
+  <path d="${POT13}" style="fill:${K.card}"/>
+  <path d="M98 138C98 134 152 134 152 138S98 142 98 138Z" style="fill:${K.ink2}"/>
+  ${arm('M118 138L96 110', [88, 102, 38, 44], BREAD, 6.4)}
+  ${ink(1.3, '<path d="M114 130C110 122 118 118 114 110M128 130C124 120 132 116 128 106M142 130C138 122 146 118 142 110"/>', 'rough-s')}
+  ${off(`<path d="M8 166H192V173H8Z" style="fill:${K.ochre}"/>`)}
+  ${dots('M160 173H188V206H160Z', 0.14)}
+  ${ink(1.7, `<path d="${POT13}"/><path d="M98 138C98 134 152 134 152 138S98 142 98 138Z"/><path d="M98 146H92M152 146H158"/>
+    <path d="M8 166H192V173H8Z"/><path d="M12 173V206M188 173V206M100 180V206"/>`)}
+  <path d="M204 46H300V206H204Z" style="fill:${K.ink2}"/>
+  ${ink(1.7, '<path d="M200 206V42H300"/>')}
+  ${bust('krause', 196, 76, 2.7, 1.7)}
+  ${arm('M226 190C220 160 214 138 206 116', [196, 104, 40, 96], K_SHIRT, 13)}
+  <g transform="rotate(-6 178 89)">
+    ${off(`<path d="${NOTE13}" style="fill:${K.wash}"/>`, 2, 1.6)}
+    <path d="${NOTE13}" style="fill:${K.card}"/>
+    ${txt(172, 85, 'Ruhezeit', 11, K.ink, 700)}
+    ${txt(171, 103, '22–7 Uhr', 10, K.ink2, 600)}
+    ${ink(1.6, `<path d="${NOTE13}"/>`)}
+  </g>
+  <path d="M198 104C198 99 212 99 212 104V116C212 121 198 121 198 116Z" style="fill:${K.card}"/>
+  ${ink(1.6, '<path d="M198 104C198 99 212 99 212 104V116C212 121 198 121 198 116Z"/><path d="M198 109H204"/>')}
+  ${ink(1.7, '<path d="M4 206C90 205 210 206.5 296 206"/>')}
+  ${lead('M177 28C178 40 178 50 178 60')}`);
+
 export const SCENES = {
   'sl-00': { svg: sl00, labels: [] },
   'sl-01': { svg: sl01, labels: [
@@ -506,6 +652,17 @@ export const SCENES = {
     { de: 'das Fahrrad', art: 'das', x: 0.02, y: 0.30 },
     { de: 'die Klingel', art: 'die', x: 0.38, y: 0.02 },
     { de: 'die Bremse', art: 'die', x: 0.64, y: 0.30 },
+  ] },
+  'sl-11': { svg: sl11, labels: [
+    { de: 'die Uhr', art: 'die', x: 0.02, y: 0.04 },
+    { de: 'der Samstag', art: 'der', x: 0.56, y: 0.02 },
+  ] },
+  'sl-12': { svg: sl12, labels: [
+    { de: 'die Uhr', art: 'die', x: 0.33, y: 0.02 },
+    { de: 'die Stunde', art: 'die', x: 0.64, y: 0.02 },
+  ] },
+  'sl-13': { svg: sl13, labels: [
+    { de: 'die Ruhezeit', art: 'die', x: 0.44, y: 0.02 },
   ] },
 };
 
@@ -936,7 +1093,161 @@ const billig = pic(`<g transform="rotate(-14 48 48)">
   ${ink(1.6, '<path d="M27 46C20 40 16 32 14 22"/>', 'rough-s')}
   <path d="M43 39L71 35" style="fill:none;stroke:${RED};stroke-width:2.4;stroke-linecap:round" filter="url(#rough-s)"/></g>`);
 
+/* ---------- 第 11 课 ---------- */
+
+// Wie spät ist es?：墙上的钟，旁边冒一个问号泡泡
+const uhr = pic(`${clock(44, 54, 30, W, 10, 10)}
+  ${off(`<circle cx="76" cy="22" r="11" style="fill:${K.coral}"/>`, 1.4, 1.2)}
+  <circle cx="76" cy="22" r="11" style="fill:${K.card}"/>
+  ${txt(76, 27.6, '?', 16, K.ink, 700)}
+  ${ink(1.8, '<circle cx="76" cy="22" r="11"/><path d="M68.6 30L65 35.6L71.6 32.4"/>', 'rough-s')}`);
+
+// halb：钟指八点半，分针扫过的右半边涂上颜色
+const halb = pic(clock(48, 50, 33, W, 8, 30, `<path d="M48 22A28 28 0 0 1 48 78Z" style="fill:${K.sky};opacity:.55"/>`));
+
+// die Prüfung：一张考卷，两题打了勾，一支铅笔斜压在上面
+const pruefung = pic(`<g transform="rotate(-5 46 48)">
+  ${off(`<path d="M18 12H70V86H18Z" style="fill:${K.wash}"/>`, 2.2, 1.8)}
+  <path d="M18 12H70V86H18Z" style="fill:${K.card}"/>
+  ${txt(44, 27, 'Prüfung', 11, K.ink, 700)}
+  ${ink(W, '<path d="M18 12H70V86H18Z"/>')}
+  ${ink(1.4, '<path d="M24 38H30V44H24ZM24 52H30V58H24ZM24 66H30V72H24Z"/><path d="M35 41H62M35 55H58M35 69H60"/>', 'rough-s')}
+  ${ink(1.8, '<path d="M24.6 40L27 43.4L32 35.6M24.6 54L27 57.4L32 49.6"/>', 'rough-s')}</g>
+  <g transform="rotate(-40 72 72)">
+    ${off(`<path d="M50 68H86V76H50Z" style="fill:${K.ochre}"/>`, 1.2, 1)}
+    <path d="M44 68H50V76H44Z" style="fill:${K.coral}"/><path d="M86 68L96 72L86 76Z" style="fill:${K.card}"/>
+    ${ink(1.8, '<path d="M44 68H86L96 72L86 76H44Z"/><path d="M50 68V76M86 68V76"/><path d="M93 70.8L96 72L93 73.2Z"/>', 'rough-s')}</g>`);
+
+// die Zeit：沙漏，上面的沙快漏完了
+const GLASS11 = 'M30 22C30 38 44 42 44 48C44 54 30 58 30 74H66C66 58 52 54 52 48C52 42 66 38 66 22Z';
+const zeit = pic(`
+  ${off(`<path d="${GLASS11}" style="fill:${K.sky}"/>`)}
+  <path d="${GLASS11}" style="fill:${K.card}"/>
+  <path d="M38 36C41 41 46 44 48 46C50 44 55 41 58 36Z" style="fill:${K.ochre}"/>
+  <path d="M33 74C36 63 44 59 48 59S60 63 63 74Z" style="fill:${K.ochre}"/>
+  <path d="M48 46V60" style="fill:none;stroke:${K.ochre};stroke-width:1.6"/>
+  ${off(`<path d="M20 14H76V22H20ZM20 74H76V82H20Z" style="fill:${BREAD}"/>`, 1.4, 1.2)}
+  ${ink(W, `<path d="${GLASS11}"/><path d="M20 14H76V22H20ZM20 74H76V82H20Z"/><path d="M25 22V74M71 22V74"/>`)}
+  ${hi('M35 27C36 32 39 36 42 39')}`);
+
+// der Samstag：日历页翻在 Sa
+const samstag = pic(`
+  ${off(`<path d="M16 20H80V84H16Z" style="fill:${K.wash}"/>`, 2.2, 1.8)}
+  <path d="M16 20H80V84H16Z" style="fill:${K.card}"/>
+  ${off(`<path d="M16 20H80V38H16Z" style="fill:${K.coral}"/>`, 1.6, 1.2)}
+  ${txt(48, 75, 'Sa', 30, K.ink, 700)}
+  ${ink(W, '<path d="M16 20H80V84H16Z"/><path d="M16 38H80"/><path d="M32 12V26M64 12V26"/>')}`);
+
+/* ---------- 第 12 课 ---------- */
+
+// aufstehen：Tom 穿着睡衣从床上坐起来，两只胳膊往上伸懒腰
+const BLANKET12 = 'M16 60C34 53 62 51 78 55C86 57 88 63 88 70H16Z';
+const aufstehen = pic(`
+  ${off(`<path d="M10 34H20V84H10Z" style="fill:${BREAD}"/>`, 1.2, 1)}
+  <path d="M18 42C18 36 34 36 34 42V60H18Z" style="fill:${K.card}"/>
+  ${ink(1.8, '<path d="M18 60V42C18 36 34 36 34 42V60"/>', 'rough-s')}
+  ${arm('M31 50L22 22M55 50L64 22', [12, 10, 64, 50], K.sky, 8.4)}
+  <g style="fill:${K.card}"><circle cx="21.4" cy="19.6" r="4.4"/><circle cx="64.6" cy="19.6" r="4.4"/></g>
+  ${ink(1.8, '<circle cx="21.4" cy="19.6" r="4.4"/><circle cx="64.6" cy="19.6" r="4.4"/>', 'rough-s')}
+  ${bust('tomPj', 17, 9, 1.1, 1.4)}
+  ${off(`<path d="${BLANKET12}" style="fill:${K.mint}"/>`)}
+  <path d="${BLANKET12}" style="fill:${K.card}"/>
+  ${dots('M60 51.6C72 52 80 53 84 56C87 59 88 63 88 70H60Z', 0.16)}
+  ${ink(W, `<path d="M10 34H20V84H10Z"/><path d="M20 70H88V78H20Z"/><path d="M84 78V86"/><path d="${BLANKET12}"/>`)}`);
+
+// einkaufen：布购物袋，口上露出长面包、一根葱和一个苹果
+const BAG12 = 'M18 44H78L72 86H24Z';
+const einkaufen = pic(`
+  ${ink(W, '<path d="M32 46C32 26 44 26 44 46M52 46C52 26 64 26 64 46"/>')}
+  ${off(`<path d="M54 48L70 13C73 8 79 10 77 15L63 50Z" style="fill:${BREAD}"/>`, 1.2, 1)}
+  ${ink(1.8, '<path d="M54 48L70 13C73 8 79 10 77 15L63 50Z"/><path d="M64 28L69 30M61 35L66 37M68 21L73 23"/>', 'rough-s')}
+  ${off(`<path d="M28 46C26 34 22 26 15 20M33 46C33 34 34 24 38 15" style="fill:none;stroke:${K.mint};stroke-width:5;stroke-linecap:round"/>`, 1, .8)}
+  ${ink(1.8, '<path d="M28 46C26 34 22 26 15 20M33 46C33 34 34 24 38 15"/>', 'rough-s')}
+  ${off(`<circle cx="45" cy="41" r="7" style="fill:${K.coral}"/>`, 1, .8)}
+  ${ink(1.8, '<circle cx="45" cy="41" r="7"/><path d="M45 34C45 31 47 29 49 29"/>', 'rough-s')}
+  ${off(`<path d="${BAG12}" style="fill:${K.mint}"/>`)}
+  <path d="${BAG12}" style="fill:${K.card}"/>
+  ${dots('M60 44H78L72 86H58Z', 0.14)}
+  ${ink(W, `<path d="${BAG12}"/>`)}`);
+
+// aufräumen：一只纸箱，书和袜子正往里放，旁边两颗闪光
+const BOX12 = 'M18 52H78V86H18Z';
+const sparkle = (x, y, k) => `<path d="M${x} ${y - 8 * k}L${x + 2 * k} ${y - 2 * k}L${x + 8 * k} ${y}L${x + 2 * k} ${y + 2 * k}L${x} ${y + 8 * k}L${x - 2 * k} ${y + 2 * k}L${x - 8 * k} ${y}L${x - 2 * k} ${y - 2 * k}Z"/>`;
+const aufraeumen = pic(`
+  <path d="M18 52L8 40H30L36 52ZM78 52L88 40H66L60 52Z" style="fill:${K.card}"/>
+  ${ink(1.8, '<path d="M18 52L8 40H30L36 52M78 52L88 40H66L60 52"/>', 'rough-s')}
+  <g transform="rotate(14 42 36)">${off(`<path d="M32 18H52V50H32Z" style="fill:${K.sky}"/>`, 1.2, 1)}
+    ${ink(1.8, '<path d="M32 18H52V50H32Z"/><path d="M36 18V50"/>', 'rough-s')}</g>
+  ${off(`<path d="M58 14V34C58 42 70 44 74 38L78 32L68 28V14Z" style="fill:${K.coral}"/>`, 1.2, 1)}
+  ${ink(1.8, '<path d="M58 14V34C58 42 70 44 74 38L78 32L68 28V14Z"/><path d="M58 19H68"/>', 'rough-s')}
+  ${off(`<path d="${BOX12}" style="fill:${K.ochre}"/>`)}
+  <path d="${BOX12}" style="fill:${K.card}"/>
+  <path d="M42 52H54V86H42Z" style="fill:${K.ochre};opacity:.75"/>
+  ${ink(W, `<path d="${BOX12}"/>`)}
+  <g style="fill:${K.ochre}">${sparkle(14, 22, .9)}${sparkle(86, 62, .7)}</g>
+  ${ink(1.4, sparkle(14, 22, .9) + sparkle(86, 62, .7), 'rough-s')}`);
+
+// anrufen：手机正在拨号（屏幕上一个头像、一个绿色通话键），两边冒出铃声弧线
+const PHONE12 = 'M32 10H64C68 10 70 12 70 16V80C70 84 68 86 64 86H32C28 86 26 84 26 80V16C26 12 28 10 32 10Z';
+const anrufen = pic(`<g transform="rotate(-8 48 48)">
+  ${off(`<path d="${PHONE12}" style="fill:${K.sky}"/>`)}
+  <path d="${PHONE12}" style="fill:${K.ink2}"/>
+  <path d="M30 18H66V76H30Z" style="fill:${K.wash}"/>
+  ${off(`<circle cx="48" cy="37" r="10" style="fill:${K.coral}"/>`, 1, .8)}
+  <circle cx="48" cy="34" r="3.6" style="fill:${K.card}"/><path d="M41.6 44C42 39.6 54 39.6 54.4 44Z" style="fill:${K.card}"/>
+  ${ink(1.6, '<circle cx="48" cy="37" r="10"/>', 'rough-s')}
+  <circle cx="48" cy="63" r="7.5" style="fill:${K.mint}"/>
+  <path d="M44.4 60.4C44.6 65 47.6 67.8 51.8 67.8L52.8 65.6 50.6 64.2 49.4 65C48.2 64.4 47.4 63.4 46.8 62.2L47.6 61 46.4 58.8Z" style="fill:#fff"/>
+  ${ink(1.6, '<circle cx="48" cy="63" r="7.5"/>', 'rough-s')}
+  ${ink(W, `<path d="${PHONE12}"/>`)}</g>
+  ${ink(W, '<path d="M78 36C82 42 82 50 78 56M85 28C92 38 92 54 85 64M17 40C14 44 14 50 17 54"/>')}`);
+
+// müde：Tom 打哈欠（眼镜后面闭着眼，嘴张成圆的），右上角一格电的电池
+const muede = pic(`${bust('tomTired', 7, 8, 1.7, 1.7)}
+  <path d="M68 11H86V23H68Z" style="fill:${K.card}"/><path d="M70.6 13.6H74.4V20.4H70.6Z" style="fill:${RED}"/>
+  ${ink(1.8, '<path d="M68 11H86V23H68Z"/><path d="M86 14.5H89V19.5H86"/>', 'rough-s')}`);
+
+/* ---------- 第 13 课 ---------- */
+
+// die Ruhezeit：楼道墙上贴的通知：月牙、Ruhezeit、22–7 Uhr
+const ruhezeit = pic(`<g transform="rotate(-3 48 48)">
+  ${off(`<path d="M16 14H80V82H16Z" style="fill:${K.wash}"/>`, 2.2, 1.8)}
+  <path d="M16 14H80V82H16Z" style="fill:${K.card}"/>
+  ${moon(47, 32, .95, 1.6)}
+  ${txt(48, 58, 'Ruhezeit', 12.5, K.ink, 700)}
+  ${txt(48, 74, '22–7 Uhr', 11.5, K.ink2, 600)}
+  ${ink(W, '<path d="M16 14H80V82H16Z"/>')}</g>
+  <g transform="rotate(-8 48 12)"><path d="M36 7H60V17H36Z" style="fill:${K.ochre};opacity:.8"/></g>`);
+
+// leise：Lin 闭着眼，一根手指竖在嘴前面
+const leise = pic(`${bust('linSh', 10, 8, 1.6, W)}
+  <path d="M45.4 68V53C45.4 49.6 51 49.6 51 53V68Z" style="fill:${K.card}"/>
+  <path d="M39 68C39 63.5 59 63.5 59 68V79C59 83.5 39 83.5 39 79Z" style="fill:${K.card}"/>
+  ${ink(1.9, '<path d="M45.4 65V53C45.4 49.6 51 49.6 51 53V65"/><path d="M39 68C39 63.5 59 63.5 59 68V79C59 83.5 39 83.5 39 79Z"/><path d="M51 66V72M55.2 66V72"/>')}`);
+
+// laut：喇叭开到最大，三道声波
+const SPK13 = 'M12 38H26L46 20V76L26 58H12Z';
+const WAVES13 = 'M56 36C62 42 62 54 56 60M64 28C74 38 74 58 64 68M72 20C86 34 86 62 72 76';
+const laut = pic(`
+  ${off(`<path d="${SPK13}" style="fill:${K.coral}"/>`)}
+  <path d="${SPK13}" style="fill:${K.ink2}"/>
+  ${ink(W, `<path d="${SPK13}"/><path d="M26 38V58"/>`)}
+  ${off(`<path d="${WAVES13}" style="fill:none;stroke:${K.coral};stroke-width:3.4;stroke-linecap:round"/>`, 1.2, 1)}
+  ${ink(W, `<path d="${WAVES13}"/>`)}`);
+
+// schlafen：一只枕头，上面飘着 z Z Z
+const PILLOW13 = 'M12 66C10 54 16 50 48 50S86 54 84 66C86 78 80 82 48 82S10 78 12 66Z';
+const schlafen = pic(`
+  ${off(`<path d="${PILLOW13}" style="fill:${K.sky}"/>`)}
+  <path d="${PILLOW13}" style="fill:${K.card}"/>
+  ${dots('M60 50.6C78 51.6 86 56 84 66C86 78 80 82 60 82Z', 0.14)}
+  ${ink(W, `<path d="${PILLOW13}"/>`)}
+  ${ink(1.5, '<path d="M30 64C40 70 56 70 66 64"/>', 'rough-s')}
+  ${txt(40, 44, 'z', 13, K.skyInk, 700)}${txt(54, 35, 'Z', 17, K.skyInk, 700)}${txt(70, 25, 'Z', 21, K.skyInk, 700)}`);
+
 export const PICS = { kaffee, bus, buch, topf, tuer, haus, uni, kalender, schluessel, hand, daumen, land, brot, brezel, kuchen, preis, euro, kasse, bestellen, zahlen, wasser, tasse, geldbeutel, getrennt, frage, flasche, fehler, geld, zurueck,
   joghurt, weg, loeffel, fach, kuehlschrank, leer, familie, foto, mutter, bruder, schwester, freund,
-  fahrrad, verkaufen, alt, schnell, kaputt, billig };
+  fahrrad, verkaufen, alt, schnell, kaputt, billig,
+  uhr, halb, pruefung, zeit, samstag, aufstehen, einkaufen, aufraeumen, anrufen, muede,
+  ruhezeit, leise, laut, schlafen, lesen: buch };
 // 不画（用无图版式）：neu、frage、raus、woher、pfeil、ort、person —— 画出来只会是抽象符号。

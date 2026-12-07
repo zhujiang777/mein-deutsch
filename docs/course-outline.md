@@ -51,10 +51,10 @@
 ### 第 8 课 冰箱里的酸奶 · Wo ist mein Joghurt?
 
 - **形式 / 出场**：对话。Lena、Tom、Lin。
-- **小事**：Lena 打开冰箱，酸奶不见了。她盯上 Tom；Tom 手里正拿着一个空杯子，嘴硬说“这是我的勺子”。最后发现冰箱每层有名字，Tom 吃的是 Lin 那一层的——Lin：“那是我的酸奶！”
+- **小事**：Lena 打开冰箱，酸奶不见了。她盯上 Tom；Tom 拿着勺子嘴硬说“我的勺子，我的酸奶”。格子上写着 Lin——Tom 吃的是 Lin 的酸奶。Tom：“明天我付。”Lin：“你老这么说！”
 - **语法**：mein / dein（只用第一格）。表：三行（阳性 / 阴性 / 中性）× 两列（mein、dein），词尾和 ein 一样：mein Joghurt、meine Milch、mein Ei。小空用 `Das ist … / Wo ist …?` 这类句子。
 - **样句**：Wo ist mein Joghurt? · Mein Joghurt ist weg! · Ist das deine Milch? – Nein, das ist meine Milch. · Das ist nicht dein Fach!
-- **词**：der Joghurt · weg（不见了）· das Fach（一层、格子）· der Löffel · leer（空的）· wer · der Kühlschrank（第 6 课小材料里见过）· essen 只出现不定式或 `ich esse`；短语 Moment mal! · Das war ich nicht.（按整体短语，只此一句）
+- **词**：dein · der Joghurt · weg（不见了）· das Fach（一层、格子）· der Löffel · leer（空的）· lecker · der Kühlschrank（第 6 课小材料里见过）；短语 Moment mal! · Das sagst du immer!
 - **词包**：冰箱里的食物，分两组——奶和肉蛋（der Käse、die Butter、die Milch、das Ei、die Wurst、der Joghurt）；蔬果（die Tomate、der Apfel、die Banane、die Gurke、das Gemüse、das Obst）。
 - **发音**：ei 和 ie。ei 读成“a 滑到 i”，ie 是长 i：mein、dein、Ei 对 die、hier、sieben。
 - **还不能用**：第四格（不能写 `Ich esse meinen Joghurt`）；过去时（“谁吃了”要用现在时绕开：`Wo ist …? Ist das dein …?`）；复数（meine Eier 不出现）。
@@ -67,7 +67,7 @@
 - **小事**：Lena 给 Lin 看手机里的全家福。Lin 一个个问。翻到一张 Tom 抢镜的照片，Lena 的妈妈以为 Tom 是她男朋友——Lena：“Nein! Das ist nur Tom.”
 - **语法**：haben + 第四格。表：第一格 → 第四格，只有阳性变（ein → einen；eine、ein 不变）。haben 的变位（ich habe、du hast、er / sie hat）放在一张语法小贴士里，整张变位表留到单元总表。小空：`Ich habe ___ Bruder.`（einen / ein）。
 - **样句**：Hast du Geschwister? · Ich habe einen Bruder und eine Schwester. · Das ist meine Mutter. Sie wohnt in Leipzig. · Hast du auch ein Foto?
-- **词**：die Familie · haben · das Foto · der Bruder · die Schwester · die Mutter · der Vater · die Eltern · der Freund（男朋友 / 朋友）· nur；短语 Zeig mal!（给我看看）
+- **词**：haben · die Familie · das Foto · die Mutter · der Vater · der Bruder · die Schwester · der Freund（男朋友 / 朋友）· wer · nur；短语 Zeig mal!（给我看看）· Hast du Geschwister?（die Eltern 只在词包里）
 - **词包**：家人称呼，分两组——父母和孩子（der Vater、die Mutter、die Eltern、der Sohn、die Tochter、das Kind）；兄弟姐妹和祖辈（der Bruder、die Schwester、die Geschwister、der Opa、die Oma）。
 - **发音**：词尾 -er。不卷舌，读成很轻的 a：Bruder、Schwester、Mutter、Vater。
 - **还不能用**：复数规则（Geschwister、Eltern 当成整体词给，不讲规则）；sein / ihr 这些物主词（“她的妈妈”用 `die Mutter von Lena` 或直接 `meine Mutter`）；第四格的定冠词 den。
@@ -76,11 +76,11 @@
 
 ### 第 10 课 Tom 的旧自行车 · Mein Fahrrad（独白）
 
-- **形式 / 出场**：独白，Tom 说（像在二手群里发语音卖车）。复述改成“转述他说了什么”（练 er / es）。
+- **形式 / 出场**：独白，Tom 说（像在二手群里发语音卖车）。复述是“替他说一遍”（第一人称）。
 - **小事**：Tom 把他那辆破车夸成宝贝——“旧，但是快”“刹车坏了，没问题”。最后一句露底：他卖车是为了还 Lin 那顿咖啡。
 - **语法**：复数。表：单数 → 复数，按词尾分四类各举一例（-e：der Tag → die Tage；-n：die Flasche → die Flaschen；-er：das Kind → die Kinder；-s：das Auto → die Autos），再加“变音”（der Apfel → die Äpfel）。复数的冠词都是 die。小空：选对复数形式。
 - **样句**：Das ist mein Fahrrad. Es ist alt, aber es ist schnell. · Es hat zwei Räder und eine Klingel. · Die Bremsen sind kaputt. Kein Problem! · Es kostet nur zwanzig Euro.
-- **词**：das Fahrrad · das Rad（复数 Räder）· die Bremse · die Klingel · alt · schnell · kaputt（第 7 课词卡里见过）· verkaufen · billig；`es` 指中性的东西，用一张小贴士交代（der → er、die → sie、das → es）。
+- **词**：das Fahrrad · das Rad（复数 Räder）· die Bremse · die Klingel · der Fuß（复数 Füße，“脚就是刹车”）· alt · schnell · kaputt（第 7 课词卡里见过）· verkaufen · billig；短语 Hallo zusammen! · ein bisschen；`es` 指中性的东西，用一张小贴士交代（der → er、die → sie、das → es）。
 - **词包**：颜色和常用形容词，分两组——颜色（rot、blau、grün、gelb、schwarz、weiß）；成对的（alt / neu、groß / klein、schnell / langsam、teuer / billig、schön、kaputt）。
 - **发音**：长元音和短元音。一个辅音前多是长的，两个辅音前多是短的：Rad、rot 对 alt、schnell、kaputt。
 - **还不能用**：形容词放在名词前（`ein altes Fahrrad` 不出现，只用 `ist alt`）；第三格（mit dem Fahrrad 留到第 16 课）。
