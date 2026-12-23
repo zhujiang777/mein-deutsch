@@ -1,13 +1,14 @@
 // 每一种步骤怎么画。样式和结构照设计系统（css/ds.css 的 md-* 组件）和 lab/ds-explore 里对应的原型。
 // 约定：render(ctx)。ctx = { lesson, step, body, foot(label, fn, opts), next(), result(ok) }。
 // 界面上只写“要做什么”，不写教学法说明、安慰或提示性废话。
-import { STORY_CAST, STORY_LESSONS, rowSay, drillSay } from '../../data/story-lessons.js';
+import { STORY_CAST, STORY_LESSONS, rowSay, drillSay, plainPoint } from '../../data/story-lessons.js';
 import { avatar, key, q, tick, seal, hydrate, NAME, picOf, ico } from './art.js';
 import { play, playLine, playWord, playUrl, stop, duration, sayOf, sfx } from './audio.js';
 import { player, timelineHtml, controlsHtml, mmss } from './player.js';
 import { canRecord, record, score, whyFailed } from './speech.js';
 import { correct, pieces, entry, sameText, keyGaps, keyLine } from './flow.js';
 
+export const artDe = de => { const e = entry(de); return `${e.art ? `<em class="md-art ${e.art}">${e.art}</em> ` : ''}${esc(e.lemma)}`; };
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const tilt = i => [-1.2, 1, -0.6, 1.4, -1, 0.7][i % 6];
@@ -52,7 +53,7 @@ RENDER.who = ({ lesson, step, body, foot, next }) => {
   const c = STORY_CAST[step.who], parts = c.zh.split(' · ')[1].split('，'), d2 = parts.pop();
   const all = [...(lesson.cast || []), lesson.role];
   body.innerHTML = `<div class="md-who hf-who">${avatar(step.who)}<h2>${step.who === 'Lin' ? `你 · ${step.who}` : NAME[step.who]}</h2>
-    <p class="d">${esc(parts.join(' · '))}</p><p class="d2">${esc(d2)}</p>
+    ${lesson.major?.[step.who] ? `<p class="mj"><b>${esc(lesson.major[step.who][0])}</b> ${esc(lesson.major[step.who][1])}</p>` : ''}<p class="d">${esc(parts.join(' · '))}</p><p class="d2">${esc(d2)}</p>
     <div class="md-hi">${key('a-spk', { act: 'hi', aria: '听他的声音', r: -4 })}<p class="md-ctx">${q(esc(c.hi))}</p></div></div>
     <div class="md-cast hf-castdots">${all.map(w => avatar(w, w === step.who ? 'on' : '')).join('')}</div>`;
   const hi = () => play(step.who, c.hi);
@@ -67,10 +68,11 @@ RENDER.word = ({ lesson, step, body, foot, next }) => {
   body.innerHTML = `<p class="hf-task">先认识这个词</p>
     <div class="hf-wd ${pic ? '' : 'noimg'}">${pic ? `<div class="hf-pic">${pic}</div>` : ''}${wordEntry(item.de, item.zh, 'l')}</div>
     <div class="hf-ex">${row(line, { html: mark(line.de, entry(item.de).lemma, hlClass(item.de)) })}</div>`;
+  if (item.pl) body.querySelector('.hf-wd').insertAdjacentHTML('beforeend', `<p class="hf-pl">复数 <em class="md-art pl">die</em> <b>${esc(item.pl)}</b></p>`);
   fitEntry(body);
-  acts(body, { word: () => playWord(item.de), say: () => playLine(line) });
+  acts(body, { word: () => playWord(item.say || item.de), say: () => playLine(line) });
   foot('继续', next, { arrow: true });
-  playWord(item.de);
+  playWord(item.say || item.de);
 };
 
 /* ---------- 带着一个问题听全文 ---------- */
@@ -170,6 +172,10 @@ RENDER.line = ({ lesson, step, body, foot, next }) => {
 };
 
 /* ---------- 语法点 / 发音点 / 小贴士 ---------- */
+/** 讲解：一条只讲一件事，例句单独一行、点了能听（2026-12-23）。没拆条的旧卡还是一段。 */
+const shine = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="md-hl word">$1</span>');
+export const pointsHtml = c => c.points ? `<ol class="hf-pts">${c.points.map(p => { const [t, de, zh] = [].concat(p);
+  return `<li><p class="k">${shine(t)}</p>${de ? `<button type="button" class="eg" data-act="pt" data-say="${esc(plainPoint(de))}"><span class="de">${shine(de)}${zh ? `<small>${esc(zh)}</small>` : ''}</span>${key('a-spk', { cls: 's', r: -4 }).replace('<button', '<span').replace('</button>', '</span>')}</button>` : ''}</li>`; }).join('')}</ol>` : '';
 function tableHtml(table, on) {
   return `<div class="md-tbl hf-tbl" style="--cols:${table.head.length - 1}">${table.rows.map((r, i) => {
     const lit = on.includes(i);
@@ -248,11 +254,12 @@ function drillCard({ lesson, step, body, foot, next, result }) {
   }
   // 规则：本课这几组大字 + 一句规则；想细看再拉出整张表
   const three = [...new Map(ds.map(d => [drillSay(d), d])).values()];
-  body.innerHTML = `<div class="hf-grule"><div class="md-three hf-three">${three.map((d, i) => `<p>${d.say ? `<span class="md-hl ${hlClass(d.say)}">${esc(lower(d.v))}</span> ${esc(d.sj)}` : `${esc(drillSay(d).split(' ')[0])} <span class="md-hl word">${esc(lower(d.v))}</span>`}${key('a-spk', { cls: 's', act: 'three', aria: '听', r: i % 2 ? 3 : -4 }).replace('data-act="three"', `data-act="three" data-n="${i}"`)}</p>`).join('')}</div>
-    <p class="hf-gsay">${esc(c.body)}</p>
+  body.innerHTML = `<div class="hf-grule">${c.points ? `<h2 class="hf-gname">${esc(c.title)}</h2>` : ''}<div class="md-three hf-three" ${c.points ? 'hidden' : ''}>${three.map((d, i) => `<p>${d.say ? `<span class="md-hl ${hlClass(d.say)}">${esc(lower(d.v))}</span> ${esc(d.sj)}` : `${esc(drillSay(d).split(' ')[0])} <span class="md-hl word">${esc(lower(d.v))}</span>`}${key('a-spk', { cls: 's', act: 'three', aria: '听', r: i % 2 ? 3 : -4 }).replace('data-act="three"', `data-act="three" data-n="${i}"`)}</p>`).join('')}</div>
+    ${c.points ? pointsHtml(c) : `<p class="hf-gsay">${esc(c.body)}</p>`}
     ${c.contrast ? `<div class="hf-contrast">${c.contrast.map(([a, b]) => `<div class="pr"><button type="button" class="md-paper" data-act="con">${esc(a)}</button><button type="button" class="md-paper" data-act="con">${esc(b)}</button></div>`).join('')}</div>` : ''}
     <button type="button" class="md-more" data-act="more"><u>看整张表</u>${ico('arrow')}</button></div>`;
   acts(body, {
+    pt: b => playWord(b.dataset.say),
     three: b => playWord(drillSay(three[+b.dataset.n])),
     con: b => playWord(b.textContent),
     more: () => {
@@ -266,17 +273,17 @@ function drillCard({ lesson, step, body, foot, next, result }) {
 RENDER.card = (ctx) => {
   if (ctx.step.part) return drillCard(ctx);
   const { lesson, step, body, foot, next } = ctx;
-  const c = step.card, src = lesson.lines[c.after];
+  const c = step.card, src = lesson.lines[c.after] || null;
   const exLine = c.example ? { who: 'Lena', de: c.example, zh: '' } : null;
   let html = '';
   if (c.kind === 'tip') {
-    html = `<div class="md-note hf-note"><span class="md-tape"></span><p>${esc(c.title)}</p><p class="b">${esc(c.body)}</p>${c.words ? `<p class="ws">${c.words.map(w => `<span><small>${{ der: '阳性', die: '阴性', das: '中性' }[hlClass(w)] || ''}</small><button type="button" class="md-hl ${hlClass(w)}" data-act="tw">${esc(w)}</button></span>`).join('')}</p>` : ''}</div>`;
+    html = `<div class="md-note hf-note"><span class="md-tape"></span><p>${esc(c.title)}</p>${c.points ? pointsHtml(c) : `<p class="b">${esc(c.body)}</p>`}${c.words ? `<p class="ws">${c.words.map(w => `<span><small>${{ der: '阳性', die: '阴性', das: '中性' }[hlClass(w)] || ''}</small><button type="button" class="md-hl ${hlClass(w)}" data-act="tw">${esc(w)}</button></span>`).join('')}</p>` : ''}</div>`;
   } else if (c.kind === 'grammar') {
     html = `<h2 class="hf-gname">${esc(c.title)}</h2><p class="md-rule">${esc(c.body)}</p>
       <div class="hf-src">${row(src, {})}</div>${tableHtml(c.table, c.on)}
       ${c.contrast ? `<div class="hf-contrast">${c.contrast.map(([a, b]) => `<div class="pr"><button type="button" class="md-paper" data-act="con">${esc(a)}</button><button type="button" class="md-paper" data-act="con">${esc(b)}</button></div>`).join('')}</div>` : ''}`;
   } else {
-    html = `<h2 class="hf-gname">${esc(c.title)}</h2><p class="md-rule">${esc(c.body)}</p>
+    html = `<h2 class="hf-gname">${esc(c.title)}</h2>${c.points ? pointsHtml(c) : `<p class="md-rule">${esc(c.body)}</p>`}
       ${c.pics ? `<div class="md-mouth hf-mouth"><svg viewBox="0 0 240 180"><use href="#${c.pics[0]}"/></svg></div>` : ''}
       <div class="md-pair hf-pair">${c.pairs.map(p => `<button type="button" class="md-paper c" data-act="pair"><p class="w">${esc(p)}</p>${key('a-spk', { cls: 's', aria: '听', r: -3 }).replace('<button', '<span').replace('</button>', '</span>')}</button>`).join('')}</div>
       <div class="hf-src">${exLine ? `<div class="md-ln say"><span></span><div><p class="md-ctx">${q(esc(c.example))}</p></div>${key('a-spk', { cls: 's', act: 'ex', aria: '听', r: -4 })}</div>` : ''}</div>`;
@@ -284,6 +291,7 @@ RENDER.card = (ctx) => {
   body.innerHTML = html;
   const lit = c.table ? c.on.map(i => c.table.rows[i]) : [];
   acts(body, {
+    pt: b => playWord(b.dataset.say),
     say: () => playLine(src),
     ex: () => playWord(c.example),
     row: b => { const r = lit[[...body.querySelectorAll('[data-act=row]')].indexOf(b)]; playWord(rowSay(r)); },
@@ -315,7 +323,9 @@ RENDER.pack = ({ lesson, step, body, foot, next }) => {
 /* ---------- 练习 ---------- */
 RENDER.ex = ctx => (EX[ctx.step.ex.type] || EX.choice)(ctx);
 export const EX = {};
-EX.choice = ctx => choiceUI(ctx, { ex: ctx.step.ex, head: `<p class="hf-task">${ctx.step.ex.prompt.includes('___') ? '空里填什么？' : '选一个'}</p>${promptHtml(ctx.step.ex.prompt)}` });
+/** 小材料的题：上面贴出相关的那一句原文（ex.quote = 第几句）。 */
+const quoteHtml = ({ lesson, step: { ex } }) => ex.quote == null ? '' : `<div class="hf-quote">${row(lesson.reading.lines[ex.quote], { zh: false, spk: false })}</div>`;
+EX.choice = ctx => choiceUI(ctx, { ex: ctx.step.ex, head: `<p class="hf-task">${ctx.step.ex.prompt.includes('___') ? '空里填什么？' : '选一个'}</p>${quoteHtml(ctx)}${promptHtml(ctx.step.ex.prompt)}` });
 EX.listenChoice = ctx => {
   const { ex } = ctx.step, say = slow => play(ex.voice, ex.say || ex.audioText, { slow });
   choiceUI(ctx, { ex, replay: () => say(false), head: `<p class="hf-task">${esc(ex.prompt)}</p><div class="hf-ctl top">${key('a-spk', { label: '播放', act: 'replay', r: -5 })}${key('a-slow', { label: '慢速', act: 'slowplay', r: 4 })}</div>` });
@@ -409,6 +419,7 @@ EX.assemble = ({ step, body, foot, next, result }) => {
     body.querySelector('.md-fixed').innerHTML = words.map((w, i) => ok || keepAns.has(i) ? esc(w) : `<u>${esc(w)}</u>`).join(' ');
     body.querySelector('.hf-fix').hidden = false; bankEl.hidden = true;
     cards.forEach(c => { c.disabled = true; });
+    if (ex.note) body.querySelector('.hf-fix').insertAdjacentHTML('afterend', `<p class="hf-hint">${esc(ex.note)}</p>`);
     sfx(ok ? 'ok' : 'no'); result?.(ok); playWord(ex.answer);
     foot('继续', next, { arrow: true });
   };

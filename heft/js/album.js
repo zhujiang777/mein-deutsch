@@ -2,10 +2,11 @@
 // 翻到具体一页时“凑近看”（2026-11-16）：签收起来，纸放宽到差不多整屏，「目录」挪到本子上方那一行，页面里只剩内容。
 // 学习日历 2026-11-15 搬到「我的」页最上面（calendar 由 app.js 调用）。
 // 内容全部来自课程数据，学到哪亮到哪。对照原型 lab/ds-explore/round28/t-cover.html。
-import { rowSay } from '../../data/story-lessons.js';
+import { rowSay, cardText } from '../../data/story-lessons.js';
 import { albumOf } from './flow.js';
 import { key, hydrate, ico, seal } from './art.js';
-import { esc, buildTbl, cellKey, hlClass } from './screens.js';
+import { esc, buildTbl, cellKey, hlClass, pointsHtml } from './screens.js';
+import { mouth } from './sounds.js';
 import { cribHtml, bindCrib, wordBack, wordActs } from './screens2.js';
 import { entry } from './flow.js';
 import { playWord, stop } from './audio.js';
@@ -13,7 +14,8 @@ import { dayKey } from './store.js';
 
 const TAB_KEY = 'md.heft.album';
 const DAY = 86400000;
-const mouth = id => `<div class="md-mouth"><svg viewBox="0 0 240 180"><use href="#${id}"/></svg></div>`;
+/** 说明文字：拆成条的一条一条列，没拆的还是一段。 */
+const say = c => c.points ? pointsHtml(c) : `<p class="say">${esc(c.body)}</p>`;
 /* 顶上的日历：最近两周。学过的那天盖那一课的章，只复习的那天是复习卡，今天画圈。 */
 export function calendar(state, ts, { numOf, findItem }) {
   const t0 = new Date(ts), mon = ts - ((t0.getDay() + 6) % 7) * DAY, todayK = dayKey(ts);
@@ -33,12 +35,12 @@ const WS = c => c.words ? `<p class="ws">${c.words.map(w => `<span><small>${{ de
 
 /* 本子里的一页：每种内容怎么排。返回 { html, tables?, bind? } */
 const LEAF = {
-  grammar: ({ c, l }) => ({ tables: [c.table], html: `${src(l)}<h2>${esc(c.title)}</h2><p class="say">${esc(c.body)}</p>${buildTbl(c, new Set((c.drill || []).map(cellKey)), { full: true })}
+  grammar: ({ c, l }) => ({ tables: [c.table], html: `${src(l)}<h2>${esc(c.title)}</h2>${say(c)}${buildTbl(c, new Set((c.drill || []).map(cellKey)), { full: true })}
     ${c.contrast ? `<div class="hf-contrast">${c.contrast.map(([a, b]) => `<div class="pr"><button type="button" class="md-paper" data-say>${esc(a)}</button><button type="button" class="md-paper" data-say>${esc(b)}</button></div>`).join('')}</div>` : ''}` }),
   unit: u => { const all = t => new Set(t.rows.flatMap((r, i) => r.slice(1).map((_, k) => `${i}:${k + 1}`)));
     return { tables: u.sum.tables, html: `<p class="src">第 ${u.n} 单元 · ${esc(u.name)}</p><h2>单元总表</h2><p class="say">${esc(u.sum.rule || '')}</p>${u.sum.tables.map(t => buildTbl({ table: t }, all(t), { full: true })).join('')}` }; },
-  tip: ({ c, l }) => ({ html: `${src(l)}<h2>${esc(c.title)}</h2><p class="say">${esc(c.body)}</p>${WS(c)}${RULED}` }),
-  pron: ({ c, l }) => ({ html: `${src(l)}<h2>${esc(c.title)}</h2><p class="say">${esc(c.body)}</p>${c.pics ? `<div class="md-mouth hf-mouth"><svg viewBox="0 0 240 180"><use href="#${c.pics[0]}"/></svg></div>` : ''}
+  tip: ({ c, l }) => ({ html: `${src(l)}<h2>${esc(c.title)}</h2>${say(c)}${WS(c)}${RULED}` }),
+  pron: ({ c, l }) => ({ html: `${src(l)}<h2>${esc(c.title)}</h2>${say(c)}${c.pics ? `<div class="md-mouth hf-mouth"><svg viewBox="0 0 240 180"><use href="#${c.pics[0]}"/></svg></div>` : ''}
       <div class="md-pair hf-pair">${(c.pairs || []).map((p, i) => `<button type="button" class="md-paper c" data-say="${esc(p)}" data-i="${i}"><p class="w">${esc(p)}</p>${key('a-spk', { cls: 's', aria: '听', r: -3 }).replace('<button', '<span').replace('</button>', '</span>')}</button>`).join('')}</div>`,
     bind: lf => lf.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b && c.pics?.[+b.dataset.i]) lf.querySelector('.hf-mouth use').setAttribute('href', `#${c.pics[+b.dataset.i]}`); }) }),
   crib: s => ({ html: cribHtml(s), cls: 'crib', bind: lf => bindCrib(lf, s) }),
@@ -67,7 +69,7 @@ export function albumPage(app, state, ts, helpers) {
       const weak = A.words.map((x, i) => x.weak ? wli(x, i) : '').join('');
       const byLesson = [...new Set(A.words.map(x => x.l))].map(l => `<p class="al-uh">${l.n} <i>${esc(l.title)}</i></p>${A.words.map((x, i) => x.l === l ? wli(x, i) : '').join('')}`).join('');
       return `<h3>单词<small>已学 ${A.count.wd}</small></h3><p class="al-uh">不熟 <i>${A.count.weak}</i></p>${weak || none}${byLesson}`; },
-    tp: () => `<h3>文化<small>已收 ${A.count.tp}</small></h3>${A.tips.map((x, i) => li(x.c.title, x.l.n, { act: `data-tp="${i}"`, small: x.c.body })).join('') || none}`,
+    tp: () => `<h3>文化<small>已收 ${A.count.tp}</small></h3>${A.tips.map((x, i) => li(x.c.title, x.l.n, { act: `data-tp="${i}"`, small: cardText(x.c) })).join('') || none}`,
   };
   const T = [['pr', '发音', A.count.pr], ['gm', '语法', `${A.count.gm}/${A.count.gmAll}`], ['tp', '文化', A.count.tp], ['wd', '单词', A.count.wd]];
   if (!T.some(([k]) => k === tab)) tab = 'gm';

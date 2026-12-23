@@ -5,7 +5,7 @@
 ## 现状（2026-11-16）
 
 - 纯静态网页，原生 ES Modules，没有构建步骤。部署在 GitHub Pages（`main` 分支根目录），根地址跳到 `heft/`。
-- 线上：第 0–13 课、第 1–4 单元总表和小测。进度表共 30 课。
+- 线上：第 1–13 课（第 1–3 课开头带发音小节）、第 1–4 单元总表和小测。进度表共 30 课。
 - 学习进度只存在这台手机的浏览器里（`localStorage` 的 `md.heft.v1`），清缓存就没了。
 - 发音评分走 `worker/`（Cloudflare Worker → Azure Speech）。评分连不上时自动退回“听原声 / 听我的”，不卡课。2026-12-23 查明：线上一直录不到评分用的声音，是缺了 `js/pcm-capture-worklet.js`，已补回；补回后再看 Azure 账户通不通。
 
@@ -20,6 +20,7 @@
 | `heft/js/store.js` | 学习进度：今天该学什么、复习排期、学习日志 |
 | `heft/js/app.js` | 路由、首页、「我的」、学习记录 |
 | `heft/js/screens.js`、`screens2.js` | 每一种屏怎么画（`RENDER[type]`）、每一种题怎么做（`EX[type]`） |
+| `heft/js/sounds.js` | 发音小节：一音一屏、听辨、名牌、小节结束 |
 | `heft/js/album.js` | 「手帐」页 |
 | `heft/js/art.js`、`art-lessons.js`、`sprites*.js`、`mouth-sprites.js` | 头像、贴纸、封面场景、图标、口型图（见 `docs/design.md`） |
 | `heft/js/audio.js` | 播放录音、音效 |

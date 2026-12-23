@@ -42,7 +42,7 @@ export function inspect(page) {
   }
   return [...new Set(bad)];
 }
-export async function check({ only = null, pause = 45 } = {}) {
+export async function check({ only = null, pause = 55 } = {}) {
   const was = localStorage.getItem('md.heft.v1'), play = HTMLMediaElement.prototype.play, out = [];
   HTMLMediaElement.prototype.play = () => Promise.reject(new Error('排版检查时不放声音'));
   let n = 0;
@@ -51,7 +51,10 @@ export async function check({ only = null, pause = 45 } = {}) {
       if (only && !only.includes(it.id)) continue;
       const steps = it.kind === 'quiz' ? buildQuiz(it.unit) : buildLesson(it.lesson, partOf(load(), it.lesson));
       for (let at = 0; at < steps.length; at++) {
-        location.hash = `#/${it.kind}/${it.id}/${at}`; await wait(pause); document.getAnimations().forEach(a => { try { a.finish(); } catch { /* 循环动画 */ } });
+        const want = `#/${it.kind}/${it.id}/${at}`; location.hash = want; await wait(pause);
+        // 跳得太快浏览器会把跳转吞掉，查到的就是上一屏：等到真的翻到这一屏再查
+        for (let k = 0; k < 40 && (location.hash !== want || document.querySelector('.hf-page')?.dataset.step !== steps[at].type); k++) { await wait(300); if (location.hash !== want) location.hash = want; }
+        if (document.querySelector('.hf-page')?.dataset.step !== steps[at].type) { out.push(`${it.id}/${at} 没翻到这一屏`); continue; } document.getAnimations().forEach(a => { try { a.finish(); } catch { /* 循环动画 */ } });
         const page = document.querySelector('.hf-page'); n++;
         for (const b of page ? inspect(page) : ['没画出来']) out.push(`${it.id}/${at} ${steps[at].type}${steps[at].ex ? `·${steps[at].ex.type}` : ''}${steps[at].part ? `·${steps[at].part}` : ''}  ${b}`);
       }

@@ -7,7 +7,7 @@ const line = (who, de, zh, say) => (say ? { who, de, zh, say } : { who, de, zh }
 const choice = (id, prompt, options, extra = {}) => ({ id, type: 'choice', prompt, options, answer: 0, ...extra });
 const listen = (id, voice, audioText, prompt, options, extra = {}) => ({ id, type: 'listenChoice', voice, audioText, prompt, options, answer: 0, ...extra });
 const match = (id, pairs) => ({ id, type: 'match', pairs: pairs.map(([de, zh]) => ({ de, zh })) });
-const assemble = (id, zh, answer, distractors = []) => ({ id, type: 'assemble', zh, answer, distractors });
+const assemble = (id, zh, answer, distractors = [], note = '') => ({ id, type: 'assemble', zh, answer, distractors, ...(note ? { note } : {}) }); // note：答完给一句语序说明
 const reply = (id, prompt, answers, cue) => ({ id, type: 'response', prompt, answers, model: answers[0], ...(cue ? { cue: { who: cue[0], de: cue[1] } } : {}) });
 
 // 角色 → 固定配音（ElevenLabs 声音名，用户 2026-11-09 选定）。hi 是预习“认人物”时听的那句自我介绍。WORD_VOICE 读单词、词包和发音例词。
@@ -37,91 +37,101 @@ const HABEN = { head: ['', 'haben'], rows: PERS.map((p, i) => [p, ['habe', 'hast
 /** 语法卡小题（drill）里那一组怎么写、怎么念：'Bist' + 'du' → “du bist”；尊称保留大写 “Sie sind”。 */
 export const drillSay = d => d.say || `${d.sj === 'Sie' && d.row === 5 ? 'Sie' : d.sj.toLowerCase()} ${d.v.toLowerCase()}`; // 不是“主语 + 动词”的小题（冠词、否定）自己写 say：'das Brot'
 
-/* ================= 第 0 课：发音入门 ================= */
-const L = (l, name, say) => ({ l, name, say });
-const R = (s, w, zh, c, gap, pic) => ({ s, w, zh, c, ...(gap ? { gap } : {}), ...(pic ? { pic } : {}) });
-const T = (w, zh) => ({ w, zh });
-/** 小抄和“先读再听”里的词去掉标读音的方括号：'der K[ä]se' → 'der Käse'。页面和配音清单共用。 */
+/* ================= 发音：拆成 3 小节，放在第 1、2、3 课开头（2026-12-23） ================= */
+/** 例词里去掉标读音的方括号：'der K[ä]se' → 'der Käse'。页面和配音清单共用。 */
 export const plainWord = w => w.replace(/[[\]]/g, '');
-const LESSON_0 = {
-  id: 'sl-00', version: 1, unit: 0, n: 0, kind: 'pron', days: 1,
-  title: '发音入门', titleDe: 'Das Alphabet',
-  scene: '搬进来之前，你站在宿舍楼下：Schillerstraße 8。门铃上三个名牌——Krause、Becker、Vogel。先把它们读出来。',
-  canDo: ['看到没见过的词能读出来', '能把自己的名字拼给别人听'],
-  role: 'Lin', cast: ['Lena', 'Krause'],
-  stops: [
-    {
-      id: 'abc', title: '字母表', hard: ['A', 'E', 'I', 'J', 'V', 'W', 'Y', 'Z'], // 字母名最容易读错的，表里标出来
-      cue: '26 个字母，加 ä ö ü ß。标出来的 8 个，字母名和英语不一样。',
-      letters: [
-        L('A', 'a', 'Ah'), L('B', 'be', 'Beh'), L('C', 'ce', 'Tseh'), L('D', 'de', 'Deh'), L('E', 'e', 'Eh'), L('F', 'ef', 'Eff'),
-        L('G', 'ge', 'Geh'), L('H', 'ha', 'Hah'), L('I', 'i', 'Ih'), L('J', 'jot', 'Jott'), L('K', 'ka', 'Kah'), L('L', 'el', 'Ell'),
-        L('M', 'em', 'Emm'), L('N', 'en', 'Enn'), L('O', 'o', 'Oh'), L('P', 'pe', 'Peh'), L('Q', 'ku', 'Kuh'), L('R', 'er', 'Err'),
-        L('S', 'es', 'Ess'), L('T', 'te', 'Teh'), L('U', 'u', 'Uh'), L('V', 'vau', 'Fau'), L('W', 'we', 'Weh'), L('X', 'ix', 'Iks'),
-        L('Y', 'ypsilon', 'Ypsilon'), L('Z', 'zett', 'Zett'), L('Ä', 'a-Umlaut', 'Ä'), L('Ö', 'o-Umlaut', 'Ö'), L('Ü', 'u-Umlaut', 'Ü'), L('ß', 'Eszett', 'Eszett'),
-      ],
-      exercises: [
-        listen('a1', 'Lena', 'E', '听到的是哪个字母？', ['E', 'I', 'A'], { say: 'Eh' }),
-        listen('a3', 'Lena', 'W', '听到的是哪个字母？', ['W', 'V', 'B'], { say: 'Weh' }),
-        listen('a6', 'Lena', 'L – I – N', '拼的是哪个名字？', ['Lin', 'Len', 'Lien'], { say: 'Ell, Ih, Enn.' }),
-        listen('a7', 'Lena', 'T – O – M', '拼的是哪个名字？', ['Tom', 'Tim', 'Tor'], { say: 'Teh, Oh, Emm.' }),
-        { id: 'a8', type: 'try', w: 'L – I – N', zh: '', prompt: '把你的名字拼出来，再听原声', voice: 'Lin', say: 'Ell, Ih, Enn' },
-      ],
-    },
-    // 拼读小抄：一行一个读音，配一个课里会学到的词（[ ] 里是这个读音）和一句“嘴怎么动”。不用拼音、英语做类比。
-    // tries：照着小抄先自己读、再听原声的词，不判对错。
-    {
-      id: 'vokale', title: 'ä ö ü · ei ie eu au',
-      rows: [
-        R('ä', 'der K[ä]se', '奶酪', '先发 e，嘴再张大一点', false, 'm-ae'),
-        R('ö', 'sch[ö]n', '美、好', '先发 e，舌头不动，嘴唇收圆、往前伸', false, 'm-oe'),
-        R('ü', 'Tsch[ü]ss!', '拜拜', '先发 i，舌头不动，嘴唇收圆、往前伸', false, 'm-ue'),
-        R('ei', 'n[ei]n', '不', '从 a 滑到 i', true),
-        R('ie', 'S[ie]', '您', '长的 i，e 不发音'),
-        R('eu', 'n[eu]', '新的', '从 o 滑到 i'),
-        R('au', '[au]s', '来自', '从 a 滑到 u'),
-      ],
-      tries: [T('D[eu]tsch', '德语'), T('die K[ü]che', '厨房'), T('h[ei]ßen', '叫（名字）')],
-    },
-    {
-      id: 'konsonant', title: 'r w v z j s ß',
-      rows: [
-        R('r', '[r]ichtig', '对的', '舌尖贴着下牙不动，舌头后部抬向嘴的最里面，气流擦过时喉咙振动', false, 'm-r'),
-        R('r', 'hie[r]', '这里', '在元音后面不摩擦，读成很轻的 a'),
-        R('w', '[w]ohnen', '住', '上牙轻碰下唇，喉咙振动', true, 'm-wv'),
-        R('v', '[v]ier', '四', '嘴形同 w，喉咙不振动', false, 'm-wv'),
-        R('z', 'das [Z]immer', '房间', 't 和 s 连成一个音', false, 'm-z'),
-        R('j', '[j]a', '是', '很短的 i，马上接后面的元音'),
-        R('s', '[S]ie', '您', '在元音前，喉咙振动', true),
-        R('ß', 'die Stra[ß]e', '街', '喉咙不振动'),
-      ],
-      tries: [T('F[r]au K[r]ause', '克劳泽女士'), T('das [W]a[ss]er', '水'), T('[z]ehn', '十'), T('[J]apan', '日本')],
-    },
-    {
-      id: 'kombi', title: 'ch sch st sp · 词尾',
-      rows: [
-        R('ch', 'i[ch]', '我', 'i、e 后面：摆好 i 的嘴形，不出声，只送气', false, 'm-ich'),
-        R('ch', 'au[ch]', '也', 'a、o、u 后面：舌头后部抬起，在嘴的最里面送气', false, 'm-ach'),
-        R('sch', '[sch]ön', '美、好', '嘴唇收圆往前伸，舌尖不卷', false, 'm-sch'),
-        R('st', 'der [St]udent', '大学生', '在词的开头，s 读成 sch', true),
-        R('sp', 'der [Sp]ort', '运动', '在词的开头，s 读成 sch'),
-        R('-er', 'das Zimm[er]', '房间', '在词尾读成又短又轻的 a', true),
-        R('-g', 'der Ta[g]', '天', '词尾的 b、d、g 读成 p、t、k'),
-      ],
-      tries: [T('[sp]re[ch]en', '说话'), T('das Bu[ch]', '书'), T('Guten Ta[g]!', '你好（白天）')],
-    },
-    {
-      id: 'klingel', title: '门铃名牌',
-      // blind：不给音、不给意思，先自己读，再点开听
-      blind: [['Krause', '管理员的姓'], ['Becker', 'Tom 的姓'], ['Vogel', 'Lena 的姓'], ['Schillerstraße 8', '宿舍地址', 'Schillerstraße acht'], ['Zimmer 3', '三号房间', 'Zimmer drei']]
-        .map(([de, zh, say]) => (say ? { de, zh, say } : { de, zh })),
-    },
-  ],
-};
+/** 一音一屏。name / say：字母名和配音念法（字母合在一起的没有名字）；c：嘴怎么动，不用拼音、英语做类比；words：例词，[ ] 里是这个读音。 */
+const S = (id, s, name, say, c, words, pic) => ({ type: 'sound', id, s, ...(name ? { name, say } : {}), c, words: words.map(([w, zh]) => ({ w, zh })), ...(pic ? { pic } : {}) });
+/** 听辨：先并排听两个，再盲听连猜。about：这一组考的是哪几屏。 */
+const P2 = (about, a, b) => ({ type: 'pair', about, items: [a, b].map(([w, zh, say]) => ({ w, zh: zh || '', say: say || plainWord(w) })) });
+const HEAR = (id, name, say, options) => ({ type: 'ex', ex: listen(id, 'Lena', [...name.toUpperCase()].join(' – '), '拼的是哪个名字？', options, { say, detail: true }) });
+const BELL = blind => ({ type: 'stop', stop: { blind: blind.map(([de, zh, say]) => ({ de, zh, ...(say ? { say } : {}) })) } });
+export const SOUNDS = [
+  {
+    id: 'snd-1', lesson: 'sl-01', title: '字母（上）',
+    steps: [
+      S('A', 'A a', 'a', 'Ah', '嘴张大，声音拉长', [['der [A]bend', '晚上']]),
+      S('E', 'E e', 'e', 'Eh', '嘴角往两边拉，声音拉长', [['der T[ee]', '茶']]),
+      S('I', 'I i', 'i', 'Ih', '嘴角拉得比 e 更开，嘴张得更小', [['das K[i]no', '电影院']]),
+      S('O', 'O o', 'o', 'Oh', '嘴唇收圆', [['der [O]pa', '爷爷']]),
+      S('U', 'U u', 'u', 'Uh', '嘴唇收得比 o 更小，往前伸', [['g[u]t', '好']]),
+      P2(['E', 'I'], ['E', '', 'Eh'], ['I', '', 'Ih']), P2(['O', 'U'], ['O', '', 'Oh'], ['U', '', 'Uh']),
+      S('L', 'L l', 'el', 'Ell', '舌尖顶住上牙后面，别松开', [['[L]ena', '人名']]),
+      S('M', 'M m', 'em', 'Emm', '双唇闭上', [['die [M]ama', '妈妈']]),
+      S('N', 'N n', 'en', 'Enn', '嘴唇张开，舌尖顶住上牙后面', [['[n]ein', '不']]),
+      S('S', 'S s', 'es', 'Ess', '在元音前面，喉咙振动；在词尾，喉咙不振动', [['[S]ie', '您'], ['der Bu[s]', '公交车']]),
+      S('F', 'F f', 'ef', 'Eff', '上牙轻碰下唇，送气', [['das [F]oto', '照片']]),
+      P2(['M', 'N'], ['M', '', 'Emm'], ['N', '', 'Enn']),
+      HEAR('a1', 'Lin', 'Ell, Ih, Enn.', ['Lin', 'Lim', 'Len']),
+      { type: 'echo', w: 'L – I – N', say: 'Ell, Ih, Enn', voice: 'Lin', prompt: '把 Lin 拼一遍' },
+      S('T', 'T t', 'te', 'Teh', '舌尖顶住上牙后面，送一口气', [['der [T]ag', '天']]),
+      S('D', 'D d', 'de', 'Deh', '位置和 t 一样，气要轻，别送出来', [['[d]anke', '谢谢']]),
+      S('B', 'B b', 'be', 'Beh', '双唇闭上再打开，气要轻', [['[b]itte', '请']]),
+      S('W', 'W w', 'we', 'Weh', '上牙轻碰下唇，喉咙振动。嘴唇别收圆', [['[w]o', '在哪里']], 'm-wv'),
+      S('V', 'V v', 'vau', 'Fau', '大多数词里读 f，喉咙不振动', [['[v]ier', '四']], 'm-wv'),
+      P2(['W', 'V'], ['[w]ir', '我们'], ['[v]ier', '四']),
+      HEAR('a2', 'Tim', 'Teh, Ih, Emm.', ['Tim', 'Tom', 'Tin']), HEAR('a3', 'Lena', 'Ell, Eh, Enn, Ah.', ['Lena', 'Lina', 'Lene']),
+      BELL([['Tom', '你的室友'], ['Lena', '你的室友'], ['Lin', '你']]),
+    ],
+  },
+  {
+    id: 'snd-2', lesson: 'sl-02', title: '字母（下）',
+    steps: [
+      S('C', 'C c', 'ce', 'Tseh', '单独出现时大多读 k，这样的词多半是外来词', [['die [C]ola', '可乐']]),
+      S('G', 'G g', 'ge', 'Geh', '舌头后部抬起来，气要轻', [['[g]ut', '好']]),
+      S('H', 'H h', 'ha', 'Hah', '在词的开头，送气', [['[h]allo', '你好']]),
+      S('K', 'K k', 'ka', 'Kah', '位置和 g 一样，送一口气', [['der [K]affee', '咖啡']]),
+      S('P', 'P p', 'pe', 'Peh', '双唇闭上再打开，送一口气', [['der [P]apa', '爸爸']]),
+      S('J', 'J j', 'jot', 'Jott', '先摆 i 的嘴形，马上接后面的元音', [['[j]a', '是']]),
+      S('Q', 'Q q', 'ku', 'Kuh', '后面总跟着 u，qu 读 kw', [['die [Qu]ittung', '收据']]),
+      S('R', 'R r', 'er', 'Err', '舌尖贴着下牙不动，舌头后部抬高，喉咙振动。舌尖别卷', [['[r]ot', '红']], 'm-r'),
+      S('X', 'X x', 'ix', 'Iks', '读 ks', [['das Ta[x]i', '出租车']]),
+      S('Z', 'Z z', 'zett', 'Zett', 't 和 s 连成一个音，要短', [['das [Z]immer', '房间']], 'm-z'),
+      P2(['S', 'Z'], ['[s]o', '这样'], ['der [Z]oo', '动物园']),
+      S('Ä', 'Ä ä', 'ä', 'Ä', '先发 e，嘴再张大一点', [['der K[ä]se', '奶酪']], 'm-ae'),
+      S('Ö', 'Ö ö', 'ö', 'Ö', '先发 e，舌头不动，嘴唇收圆', [['sch[ö]n', '美、好']], 'm-oe'),
+      S('Ü', 'Ü ü', 'ü', 'Ü', '先发 i，舌头不动，嘴唇收圆', [['Tsch[ü]ss!', '拜拜']], 'm-ue'),
+      S('Y', 'Y y', 'ypsilon', 'Ypsilon', '在这个词里读 ü', [['der T[y]p', '家伙']]),
+      S('ß', 'ß', 'Eszett', 'Eszett', '和词尾的 s 一样，喉咙不振动。只出现在元音后面', [['die Stra[ß]e', '街']]),
+      P2(['O', 'Ö'], ['sch[o]n', '已经'], ['sch[ö]n', '美、好']), P2(['Ü'], ['v[ie]r', '四'], ['f[ü]r', '为了']), P2(['S', 'ß'], ['rei[s]en', '旅行'], ['rei[ß]en', '撕']),
+      { type: 'echo', w: '', prompt: '把你自己的名字拼一遍' },
+      { type: 'card', card: { kind: 'tip', title: '拼写', points: [['名词的第一个字母要大写，放在句子中间也一样。', 'Das ist der **B**us.', '这是公交车。'], 'ä、ö、ü 的两点别漏。schon 是“已经”，schön 是“美”。'] } },
+      BELL([['Vogel', 'Lena 的姓'], ['Zürich', '苏黎世（瑞士城市）'], ['Japan', '日本']]),
+    ],
+  },
+  {
+    id: 'snd-3', lesson: 'sl-03', title: '字母合在一起',
+    steps: [
+      S('ei', 'ei', '', '', '从 a 滑到 i', [['n[ei]n', '不']]),
+      S('ie', 'ie', '', '', '长长的 i，e 不发音', [['h[ie]r', '这里']]),
+      S('eu', 'eu', '', '', '从 o 滑到 i', [['n[eu]', '新的']]),
+      S('au', 'au', '', '', '从 a 滑到 u', [['[au]s', '来自']]),
+      P2(['ei', 'ie'], ['W[ie]n', '维也纳'], ['der W[ei]n', '葡萄酒']), P2(['ei', 'eu'], ['n[ei]n', '不'], ['n[eu]n', '九']),
+      S('ich', 'ch', '', '', 'i、e、ä、ö、ü 后面：摆好 i 的嘴形，不出声，只送气', [['i[ch]', '我']], 'm-ich'),
+      S('ach', 'ch', '', '', 'a、o、u 后面：舌头后部抬高，气从嘴的最里面擦出来', [['au[ch]', '也']], 'm-ach'),
+      S('sch', 'sch', '', '', '嘴唇收圆往前伸，舌尖别卷', [['[sch]ön', '美、好']], 'm-sch'),
+      P2(['ich', 'ach'], ['die Kü[ch]e', '厨房'], ['der Ku[ch]en', '蛋糕']), P2(['ich', 'sch'], ['die Kir[ch]e', '教堂'], ['die Kir[sch]e', '樱桃']),
+      S('-e', '-e', '', '', '在词尾：轻轻带过，别读重', [['bitt[e]', '请']]),
+      S('-er', '-er', '', '', '在词尾：读成很轻的 a，听不到 r', [['imm[er]', '总是']]),
+      S('-ig', '-ig', '', '', '在词尾：和 ich 的后半截一样', [['richt[ig]', '对的']]),
+      S('-bdg', '-b -d -g', '', '', '在词尾：读成 p、t、k', [['un[d]', '和'], ['der Ta[g]', '天']]),
+      P2(['-e', '-er'], ['bitt[e]', '请'], ['bitt[er]', '苦的']),
+      { type: 'card', card: { kind: 'tip', title: 'ss 和 ß', points: [['短元音后面写 ss。', 'das Wa**ss**er', '水'], ['长元音后面写 ß。', 'die Stra**ß**e', '街']] } },
+      BELL([['Becker', 'Tom 的姓'], ['Krause', '管理员的姓'], ['Schillerstraße 8', '宿舍地址', 'Schillerstraße acht']]),
+    ],
+  },
+];
+/** 旧进度里的“第 0 课”：课没有了，学习记录和日历还认得它。 */
+export const LEGACY_LESSON_0 = { id: 'sl-00', unit: 0, n: 0, kind: 'pron', days: 1, title: '发音入门' };
+
+/* ---------- 讲解要点：一条一句，可以带一个例句 [说明, 德语, 中文]。** ** 里的刷荧光笔 ---------- */
+export const plainPoint = s => s.replace(/\*\*/g, '');
+/** 一张卡的全部说明文字（目录里的小字、检查用）。 */
+export const cardText = c => c.body || c.points.map(p => plainPoint(Array.isArray(p) ? p[0] : p)).join('');
 
 /* ================= 第 1 课 ================= */
 const LESSON_1 = {
-  id: 'sl-01', version: 1, unit: 1, n: 1, days: 1,
+  id: 'sl-01', version: 2, unit: 1, n: 1, days: 2, sounds: SOUNDS[0],
   title: '厨房里的第一面', cover: '厨房初见', titleDe: 'Neu hier',
   scene: '早上，宿舍的公用厨房。你拖着箱子走进来。Lena 叼着面包在找钥匙，Tom 在煮咖啡。',
   canDo: ['自我介绍', '名字被听错时纠正并拼出来'],
@@ -140,12 +150,17 @@ const LESSON_1 = {
   ],
   preview: [
     { de: 'neu', zh: '新的', line: 0, pic: 'neu' },
+    { de: 'hier', zh: '这里', line: 0 },
     { de: 'Wie bitte?', zh: '什么？没听清', line: 2, pic: 'frage' },
+    { de: 'willkommen', zh: '欢迎', line: 5 },
     { de: 'der Kaffee', zh: '咖啡', line: 5, pic: 'kaffee' },
-    { de: 'der Bus', zh: '公交车', line: 7, pic: 'bus' },
+    { de: 'der Bus', zh: '公交车', line: 7, pic: 'bus', pl: 'Busse' },
     { de: 'Tschüss!', zh: '拜拜', line: 7, pic: 'raus' },
+    { de: 'immer', zh: '总是', line: 8 },
   ],
-  listenQuestion: choice('hq', 'Tom 请 Lin 喝什么？', ['咖啡', '茶', '水'], { key: 2, from: [5, 6] }),
+  previewMatch: match('pm', [['hier', '这里'], ['neu', '新的'], ['immer', '总是'], ['willkommen', '欢迎'], ['Wie bitte?', '什么？没听清']]),
+  listenQuestion: choice('hq', 'Tom 请 Lin 喝什么？', ['咖啡', '茶', '水'], { key: 4, from: [5, 6] }),
+  listenMore: [choice('hq2', 'Lena 为什么走了？', ['她的公交来了', '她不想喝咖啡', '她去找 Tom'], { from: [7] })],
   words: [
     { id: 'w218', de: 'neu', zh: '新的', line: 0, form: 'neu' },
     { id: 'w247', de: 'hier', zh: '这里', line: 0, form: 'hier' },
@@ -170,22 +185,22 @@ const LESSON_1 = {
     bis: 'Bis später! = 回头见', 'später': '晚些时候；Bis später! = 回头见',
   },
   cards: [
-    { after: 1, kind: 'grammar', title: 'sein：ich bin · du bist', body: 'sein 是不规则动词，变位要逐个记：ich bin，du bist。', table: SEIN, on: [0, 1], example: 'Ich bin Lin. Bist du neu hier?',
+    { after: 1, kind: 'grammar', title: 'sein：ich bin · du bist', points: ['sein 的意思是“是”。', ['ich 后面用 bin。', 'Ich **bin** Lin.', '我是 Lin。'], ['du 后面用 bist。', '**Bist** du neu hier?', '你是新来的？'], 'sein 不规则，bin、bist 要单独记。'], table: SEIN, on: [0, 1], example: 'Ich bin Lin. Bist du neu hier?',
       drill: [
         { line: 0, de: 'Bist du neu hier?', zh: '你是新来的？', v: 'Bist', no: 'Bin', sj: 'du', row: 1 },
         { line: 1, de: 'Ich bin Lin.', zh: '我是 Lin。', v: 'bin', no: 'bist', sj: 'Ich', row: 0 },
       ] },
-    { after: 5, kind: 'tip', shelf: 'grammar', title: 'der · die · das', body: '名词分三种性，颜色表示性：阳性 der 蓝，阴性 die 红，中性 das 绿。记名词时连冠词一起记。', words: ['der Kaffee', 'die Küche', 'das Zimmer'] },
-    { after: 9, kind: 'pron', title: 'ich 和 ach 里的 ch', body: 'ich 的 ch：摆好 i 的嘴形，不出声，只送气。ach 的 ch：舌头后部抬起，在嘴的最里面送气。', pairs: ['ich', 'Ach so.'], example: 'Ich bin Lin.', pics: ['m-ich', 'm-ach'] },
+    { after: 1, kind: 'tip', shelf: 'grammar', title: '问句', points: [['你是新来的：', 'Du bist neu hier.'], ['问“你是新来的吗”，把 bist 放到最前面。', '**Bist** du neu hier?'], '德语没有“吗”。听到动词在最前面，就知道对方在问你。'] },
+    { after: 5, kind: 'tip', shelf: 'grammar', title: 'der · die · das', points: ['德语名词有三种性：阳性用 der，阴性用 die，中性用 das。', '性很难猜。背“咖啡”的时候，直接背 der Kaffee。'], words: ['der Kaffee', 'die Küche', 'das Zimmer'] },
+    { after: 9, kind: 'pron', title: 'ich 和 ach 里的 ch', points: ['ich：摆好 i 的嘴形，停住，只送气。', 'ach：舌头后部抬高，气从嘴的最里面擦出来。', '读 ich 时嘴唇别收圆，收圆就成了 sch。'], pairs: ['ich', 'Ach so.'], example: 'Ich bin Lin.', pics: ['m-ich', 'm-ach'] },
   ],
   exercises: [
     match('x1', [['neu', '新的'], ['hier', '这里'], ['der Kaffee', '咖啡'], ['der Bus', '公交车'], ['immer', '总是'], ['willkommen', '欢迎']]),
     choice('x2', '___ du neu hier?', ['Bist', 'Bin']),
     choice('x3', 'Ich ___ Lena.', ['bin', 'bist']),
     listen('x4', 'Lena', 'Wie bitte?', '她的意思是……', ['没听清，请再说一遍', '很高兴认识你', '谢谢你']),
-    choice('x5', 'Lena 为什么突然说 Tschüss？', ['她的公交要走了', '她不想喝咖啡', '她不认识 Lin'], { detail: true }),
     assemble('x6', '这是 Tom。', 'Das ist Tom.', ['bin', 'du']),
-    assemble('x7', '你是新来的吗？', 'Bist du neu hier?', ['bin', 'ich']),
+    assemble('x7', '你是新来的吗？', 'Bist du neu hier?', ['bin', 'ich'], '这是问句，动词放最前面。'),
     choice('x8', 'Tom 问 “Kaffee?”，你想喝。你说：', ['Ja, bitte.', 'Ach so.', 'Wie bitte?']),
     listen('x9', 'Lena', 'M – I – A', '拼的是哪个名字？', ['Mia', 'Mai', 'Mira'], { say: 'Emm, Ih, Ah.' }),
     listen('x10', 'Tom', 'Willkommen!', '他的意思是……', ['欢迎', '再见', '谢谢']),
@@ -220,13 +235,13 @@ const LESSON_1 = {
       { de: 'in', zh: '在……里（in der WG、im Bus）', forms: ['in', 'im'] },
       { de: 'Bis später!', zh: '回头见', forms: ['bis', 'später'] },
     ],
-    question: choice('q', 'Lena 说自己总是在哪儿？', ['公交车上', '厨房里', '房间里']),
+    question: choice('q', 'Lena ist immer ___.', ['im Bus', 'in der WG', 'hier'], { quote: 4 }),
   },
 };
 
 /* ================= 第 2 课 ================= */
 const LESSON_2 = {
-  id: 'sl-02', version: 1, unit: 1, n: 2, days: 1,
+  id: 'sl-02', version: 2, unit: 1, n: 2, days: 2, sounds: SOUNDS[1],
   title: '你从哪来', titleDe: 'Woher kommst du?',
   scene: '晚上，厨房。Tom 一边切菜一边打量你。他不让你回答，非要自己猜。',
   canDo: ['说自己来自哪、住在哪', '反问对方'],
@@ -241,29 +256,34 @@ const LESSON_2 = {
     line('Tom', 'Aus Korea?', '韩国？'),
     line('Lin', 'Nein! Ich komme aus Singapur.', '不是！我来自新加坡。'),
     line('Tom', 'Ah, Singapur! Klar.', '啊，新加坡！当然当然。'),
-    line('Lin', 'Und du? Woher kommst du?', '你呢？你是哪里人？'),
-    line('Tom', 'Aus Köln. Aber ich wohne hier.', '科隆。不过我住这儿。'),
-    line('Lin', 'Und wo wohne ich?', '那我住哪儿？'),
-    line('Tom', 'Du wohnst auch hier!', '你也住这儿！'),
+    line('Lin', 'Und du? Wo wohnst du?', '你呢？你住哪儿？'),
+    line('Tom', 'Ich wohne hier. Aber ich komme aus Köln.', '我住这儿。不过我是科隆人。'),
+    line('Lin', 'Ah, Köln! Klar.', '啊，科隆！当然当然。'),
+    line('Tom', 'Und du wohnst auch hier!', '那你也住这儿！'),
     line('Lin', 'Richtig!', '答对了！'),
     line('Tom', 'Na endlich!', '可算对了！'),
   ],
   preview: [
     { de: 'Woher?', zh: '从哪里', line: 0, pic: 'woher' },
     { de: 'kommen aus …', zh: '来自……', line: 7, pic: 'pfeil' },
-    { de: 'China', zh: '中国', line: 2, pic: 'land' },
+    { de: 'China · Japan · Korea', zh: '中国 · 日本 · 韩国', say: 'China, Japan, Korea', line: 2, pic: 'land' },
     { de: 'Singapur', zh: '新加坡', line: 7, pic: 'land' },
-    { de: 'Wo?', zh: '在哪里', line: 11, pic: 'ort' },
+    { de: 'Wo?', zh: '在哪里', line: 9, pic: 'ort' },
     { de: 'wohnen', zh: '住', line: 10, pic: 'haus' },
+    { de: 'aber', zh: '但是', line: 10 },
+    { de: 'auch', zh: '也', line: 12 },
+    { de: 'richtig', zh: '对的', line: 13 },
   ],
+  previewMatch: match('pm', [['Woher?', '从哪里'], ['Wo?', '在哪里'], ['auch', '也'], ['aber', '但是'], ['richtig', '对的']]),
   listenQuestion: choice('hq', 'Lin 来自哪个国家？', ['新加坡', '中国', '日本'], { key: 3, from: [7] }),
+  listenMore: [choice('hq2', 'Tom 来自哪个城市？', ['Köln', 'Berlin', 'Leipzig'], { from: [10] })],
   words: [
     { id: 'w235', de: 'woher', zh: '从哪里', line: 0, form: 'woher' },
     { id: 'w017', de: 'kommen', zh: '来', line: 7, form: 'komme' },
     { de: 'aus', zh: '从……来；来自', pos: 'prep.', line: 7, form: 'aus' },
     { id: 'w243', de: 'aber', zh: '但是', line: 10, form: 'Aber' },
     { id: 'w018', de: 'wohnen', zh: '住', line: 10, form: 'wohne' },
-    { id: 'w234', de: 'wo', zh: '在哪里', line: 11, form: 'wo' },
+    { id: 'w234', de: 'wo', zh: '在哪里', line: 9, form: 'Wo' },
     { id: 'w245', de: 'auch', zh: '也', line: 12, form: 'auch' },
     { id: 'w229', de: 'richtig', zh: '对的', line: 13, form: 'Richtig' },
   ],
@@ -280,15 +300,16 @@ const LESSON_2 = {
     hallo: '你好', zusammen: '一起；Hallo zusammen! = 大家好', bin: '是（ich 用 bin）', neu: '新的', jetzt: '现在', in: '在……里', zimmer: 'das Zimmer 房间',
   },
   cards: [
-    { after: 11, kind: 'tip', shelf: 'grammar', title: 'Woher? · Wo?', body: 'Woher 问来源（从哪里来），Wo 问位置（在哪里）。' },
-    { after: 12, kind: 'grammar', title: '规则动词：ich -e · du -st', body: '规则动词的现在时 = 词干 + 人称词尾：ich → -e，du → -st。', table: REGULAR, on: [0, 1], example: 'Woher kommst du? – Ich komme aus Singapur.',
+    { after: 10, kind: 'tip', shelf: 'grammar', title: 'Woher? · Wo?', points: [['Woher 问从哪里来，回答用 aus。', 'Woher kommst du? – **Aus** Köln.'], ['Wo 问在哪里。', 'Wo wohnst du? – Hier.']] },
+    { after: 12, kind: 'grammar', title: '规则动词：ich -e · du -st', points: ['kommen 去掉 -en，剩下 komm-，这是词干。', ['ich 后面加 -e。', 'ich komm**e**'], ['du 后面加 -st。', 'du komm**st**'], ['wohnen 也一样。', 'ich wohn**e**, du wohn**st**']], table: REGULAR, on: [0, 1], example: 'Woher kommst du? – Ich komme aus Singapur.',
       drill: [
         { line: 7, de: 'Ich komme aus Singapur.', zh: '我来自新加坡。', v: 'komme', no: 'kommst', sj: 'Ich', row: 0, col: 1 },
-        { line: 9, de: 'Woher kommst du?', zh: '你是哪里人？', v: 'kommst', no: 'komme', sj: 'du', row: 1, col: 1 },
-        { line: 12, de: 'Du wohnst auch hier!', zh: '你也住这儿！', v: 'wohnst', no: 'wohne', sj: 'Du', row: 1, col: 2 },
+        { line: 0, de: 'woher kommst du?', zh: '你是哪里人？', v: 'kommst', no: 'komme', sj: 'du', row: 1, col: 1 },
+        { line: 12, de: 'du wohnst auch hier!', zh: '你也住这儿！', v: 'wohnst', no: 'wohne', sj: 'du', row: 1, col: 2 },
       ] },
-    { after: 0, kind: 'pron', title: 'w：上牙碰下唇', body: '上牙轻碰下唇，喉咙振动。嘴唇不要收圆。', pairs: ['wo', 'woher', 'wohnen', 'Wie bitte?'], example: 'Wo wohne ich?', pics: ['m-wv'] },
-    { after: 2, kind: 'tip', shelf: 'pron', title: 'China', body: '德语的 China 开头读 ich 里的 ch；南德也有人读成 k。' },
+    { after: 12, kind: 'tip', shelf: 'grammar', title: '动词在第二位', points: [['疑问词放第一，动词放第二。别说成 Du wohnst wo?', 'Wo **wohnst** du?'], ['普通的句子，动词也在第二。', 'Ich **wohne** hier.'], ['und 和 aber 不算在内，从它们后面开始数。', 'Aber ich **komme** aus Köln.']] },
+    { after: 11, kind: 'pron', title: '长音和短音', points: ['wohnen：o 后面有 h，o 读长，h 不发音。', 'kommen：o 后面有两个 m，o 读短。'], pairs: ['wohnen', 'kommen'], example: 'Ich wohne hier. Aber ich komme aus Köln.' },
+    { after: 2, kind: 'tip', shelf: 'pron', title: 'China', points: ['开头的 Ch 和 ich 里的 ch 读法一样。', '在德国南部，也有人读成 k。'] },
   ],
   exercises: [
     match('x1', [['Woher?', '从哪里'], ['Wo?', '在哪里'], ['kommen aus', '来自'], ['wohnen', '住'], ['auch', '也'], ['aber', '但是'], ['richtig', '对的']]),
@@ -298,13 +319,12 @@ const LESSON_2 = {
     listen('x5', 'Tom', 'Woher kommst du?', '选出合适的回答。', ['Ich komme aus Singapur.', 'Ich wohne hier.', 'Ich bin Lin.']),
     listen('x6', 'Tom', 'Wo wohnst du?', '选出合适的回答。', ['Ich wohne hier.', 'Ich komme aus Köln.', 'Ja, bitte.']),
     assemble('x7', '我来自新加坡。', 'Ich komme aus Singapur.', ['kommst', 'wohne']),
-    assemble('x8', '你也住这儿！', 'Du wohnst auch hier!', ['wohne', 'aus']),
-    choice('x9', 'Tom 是哪里人？', ['科隆 Köln', '柏林 Berlin', '慕尼黑 München'], { detail: true }),
-    choice('x10', 'Tom 最后猜对了什么？', ['Lin 住在哪', 'Lin 来自哪个国家', 'Lin 的名字'], { detail: true }),
+    assemble('x8', '你也住这儿！', 'Du wohnst auch hier!', ['wohne', 'aus'], 'auch 放在动词后面。中文先说“也”，德语先说“住”。'),
+    assemble('x9', '你住在哪儿？', 'Wo wohnst du?', ['wohne', 'woher'], '疑问词第一，动词第二。'),
     choice('x11', 'Ich komme aus Singapur. ___ ich wohne hier.', ['Aber', 'Woher', 'Richtig']),
     choice('x12', '对方说对了，你说：', ['Richtig!', 'Nein!', 'Wie bitte?']),
   ],
-  dictation: [0, 7, 11, 12],
+  dictation: [0, 7, 10, 12],
   shadow: [7, 9, 11, 13],
   speak: [
     reply('s1', '告诉他你来自新加坡。', ['Ich komme aus Singapur.', 'Aus Singapur.'], ['Tom', 'Woher kommst du?']),
@@ -330,13 +350,13 @@ const LESSON_2 = {
       { de: 'jetzt', zh: '现在', forms: ['jetzt'] },
       { de: 'das Zimmer', zh: '房间', forms: ['zimmer'] },
     ],
-    question: choice('q', 'Lin 现在住在哪？', ['三号房间', '科隆', '公交车上']),
+    question: choice('q', 'Lin wohnt in ___.', ['Zimmer 3', 'Köln', 'Singapur'], { quote: 3 }),
   },
 };
 
 /* ================= 第 3 课 ================= */
 const LESSON_3 = {
-  id: 'sl-03', version: 1, unit: 1, n: 3, days: 1,
+  id: 'sl-03', version: 2, unit: 1, n: 3, days: 2, packDay: 2, sounds: SOUNDS[2],
   title: '她学医，他读了六年', cover: '读了六年', titleDe: 'Was studierst du?',
   scene: '厨房。你和 Tom 聊起专业。Tom 正说到 Lena，Lena 刚好推门进来。',
   canDo: ['说自己学什么', '介绍别人学什么、做什么', '数 0–12'],
@@ -348,29 +368,40 @@ const LESSON_3 = {
     line('Tom', 'Sie studiert Medizin. Sie lernt und lernt und lernt.', '她学医。她学啊学啊学。'),
     line('Lena', 'Hallo! Und Tom? Er studiert schon sechs Jahre!', '嗨！那 Tom 呢？他都读了六年了！'),
     line('Lin', 'Sechs Jahre?', '六年？'),
-    line('Tom', 'Na und? Ich koche gut!', '那又怎样？我做饭好吃！'),
+    line('Tom', 'Ja. Aber ich lerne auch!', '对。不过我也在学啊！'),
+    line('Lena', 'Was lernst du?', '你在学什么？'),
+    line('Tom', 'Ich lerne kochen!', '我在学做饭！'),
     line('Lena', 'Stimmt. Er kocht gut.', '这倒是。他做饭确实好。'),
   ],
   preview: [
+    { de: 'was', zh: '什么', line: 0 },
     { de: 'studieren', zh: '上大学；学（专业）', line: 0, pic: 'uni' },
     { de: 'lernen', zh: '学习、用功', line: 3, pic: 'buch' },
-    { de: 'sechs Jahre', zh: '六年', line: 4, pic: 'kalender' },
-    { de: 'kochen', zh: '做饭', line: 6, pic: 'topf' },
-    { de: 'gut', zh: '好', line: 6, pic: 'daumen' },
+    { de: 'schon', zh: '已经', line: 4 },
+    { de: 'sechs', zh: '六', line: 4 },
+    { de: 'das Jahr', zh: '年', line: 4, pic: 'kalender', pl: 'Jahre' },
+    { de: 'kochen', zh: '做饭', line: 8, pic: 'topf' },
+    { de: 'gut', zh: '好', line: 9, pic: 'daumen' },
   ],
-  listenQuestion: choice('hq', 'Tom 读了几年？', ['六年', '三年', '两年'], { key: 2, from: [4, 5] }),
+  previewMatch: match('pm', [['was', '什么'], ['schon', '已经'], ['lernen', '学习、用功'], ['kochen', '做饭'], ['gut', '好']]),
+  major: { Tom: ['Philosophie', '哲学'], Lena: ['Medizin', '医学'], Lin: ['BWL', '企业管理'] }, // 人物介绍里顺带认的专业名
+  listenQuestion: choice('hq', 'Tom 读了几年？', ['六年', '三年', '两年'], { key: 4, from: [4, 5] }),
+  listenMore: [
+    choice('hq2', 'Lena 学什么专业？', ['Medizin', 'Philosophie', 'BWL'], { from: [3] }),
+    choice('hq3', 'Tom 在学什么？', ['kochen', 'Medizin', 'BWL'], { from: [6, 7, 8] }),
+  ],
   words: [
     { id: 'w233', de: 'was', zh: '什么', line: 0, form: 'was' },
     { id: 'w405', de: 'studieren', zh: '上大学；学（专业）', line: 2, form: 'studiere' },
     { id: 'w112', de: 'lernen', zh: '学习、用功', line: 3, form: 'lernt' },
     { id: 'w433', de: 'schon', zh: '已经', line: 4, form: 'schon' },
     { id: 'w036', de: 'sechs', zh: '六', line: 5, form: 'Sechs' },
-    { id: 'w029', de: 'das Jahr', zh: '年（复数 Jahre）', line: 5, form: 'Jahre' },
-    { id: 'w117', de: 'kochen', zh: '做饭', line: 7, form: 'kocht' },
-    { id: 'w214', de: 'gut', zh: '好', line: 7, form: 'gut' },
+    { id: 'w029', de: 'das Jahr', zh: '年', line: 5, form: 'Jahre' },
+    { id: 'w117', de: 'kochen', zh: '做饭', line: 9, form: 'kocht' },
+    { id: 'w214', de: 'gut', zh: '好', line: 9, form: 'gut' },
   ],
   phrases: [
-    { de: 'Und du?', zh: '你呢？' }, { de: 'Na und?', zh: '那又怎样？' }, { de: 'Stimmt.', zh: '没错' },
+    { de: 'Und du?', zh: '你呢？' }, { de: 'Ich lerne kochen.', zh: '我在学做饭' }, { de: 'Stimmt.', zh: '没错' },
     { de: 'Sie lernt und lernt und lernt.', zh: '她学啊学啊学（动词重复 = 一直在做）' },
   ],
   gloss: {
@@ -378,34 +409,47 @@ const LESSON_3 = {
     und: '和；那……呢', ich: '我', studiere: '学（专业）（ich 用 studiere，原形 studieren）', bwl: '企业管理（Betriebswirtschaftslehre 的缩写，按字母读）',
     lena: '人名', studiert: '学（专业）（er / sie 用 studiert，原形 studieren）', sie: '她', medizin: 'die Medizin 医学',
     lernt: '学习、用功（er / sie 用 lernt，原形 lernen）', hallo: '你好', er: '他', schon: '已经', sechs: '六', jahre: 'das Jahr 年（复数 Jahre）',
-    na: 'Na und? = 那又怎样', koche: '做饭（ich 用 koche，原形 kochen）', gut: '好', stimmt: 'Stimmt. = 没错', kocht: '做饭（er / sie 用 kocht，原形 kochen）',
+    ja: '是的', lerne: '学习（ich 用 lerne，原形 lernen）', lernst: '学习（du 用 lernst，原形 lernen）', auch: '也', kochen: '做饭（原形）；Ich lerne kochen. = 我在学做饭', gut: '好', stimmt: 'Stimmt. = 没错', kocht: '做饭（er / sie 用 kocht，原形 kochen）',
     das: 'Das ist … = 这是……', ist: '是（er / sie 用 ist）', kommt: '来（er / sie 用 kommt，原形 kommen）', aus: '来自', 'köln': '科隆（德国城市）',
     aber: '但是', 'spült': '洗碗（原形 spülen）', nicht: '不', leipzig: '莱比锡（德国城市）', viel: '很多', lin: '你的名字', singapur: '新加坡',
     rechnungswesen: 'das Rechnungswesen 会计', neu: '新的', hier: '这里',
   },
   cards: [
-    { after: 7, kind: 'grammar', title: 'er / sie：词尾 -t', body: '第三人称单数（er / sie）：词干 + -t。sein 不规则：er / sie ist。', table: STUDIEREN, on: [2], example: 'Sie studiert Medizin. Er kocht gut.',
+    { after: 5, kind: 'tip', shelf: 'grammar', title: 'Jahr 和 Jahre', points: [['Jahr 的复数是 Jahre。别说 sechs Jahr。', 'sechs Jahr**e**', '六年'], ['每个名词的复数都不太一样。', 'der Bus, die Busse', '公交车'], '背名词的时候，单数和复数一起背。'] },
+    { after: 8, kind: 'tip', shelf: 'grammar', title: 'studieren 和 lernen', points: [['在大学读一个专业，用 studieren。', 'Sie studiert Medizin.', '她学医。'], ['学一样东西，用 lernen。', 'Ich lerne Deutsch.', '我在学德语。'], '说 Ich studiere Deutsch，别人会以为德语是你的专业。'] },
+    { after: 9, kind: 'grammar', title: 'er / sie：词尾 -t', points: [['er 和 sie 后面，动词加 -t。', 'er koch**t**, sie lern**t**'], ['sein 不规则。', 'er **ist**, sie **ist**'], ['三个放在一起读。', 'ich lern**e**, du lern**st**, er lern**t**']], table: STUDIEREN, on: [2], example: 'Sie studiert Medizin. Er kocht gut.',
       drill: [
         { line: 3, de: 'Sie studiert Medizin.', zh: '她学医。', v: 'studiert', no: 'studiere', sj: 'Sie', row: 2, col: 1 },
-        { line: 7, de: 'Er kocht gut.', zh: '他做饭确实好。', v: 'kocht', no: 'koche', sj: 'Er', row: 2, col: 2 },
+        { line: 4, de: 'Er studiert schon sechs Jahre!', zh: '他都读了六年了！', v: 'studiert', no: 'studierst', sj: 'Er', row: 2, col: 1 },
+        { line: 9, de: 'Er kocht gut.', zh: '他做饭确实好。', v: 'kocht', no: 'koche', sj: 'Er', row: 2, col: 2 },
       ] },
-    { after: 2, kind: 'pron', title: '词首的 st、sp', body: 'st、sp 在词的开头，s 读成 sch：studieren、Sport。sch 嘴唇收圆往前伸，舌尖不卷。', pairs: ['studieren', 'der Student', 'Stimmt.', 'der Sport'], example: 'Was studierst du?', pics: ['m-sch'] },
-    { after: 2, kind: 'tip', title: 'BWL', body: '会计（Rechnungswesen）在德国大学归在 BWL 下面，自我介绍说 “Ich studiere BWL.”，三个字母按字母名读：Be-We-El。' },
+    { after: 2, kind: 'pron', title: '词首的 st、sp', points: ['st 在词的开头，s 读成 sch：studieren。', 'sp 也一样：der Sport（运动）。', 'st 在词尾，s 照常读：du kommst。'], pairs: ['studieren', 'der Sport', 'Stimmt.', 'du kommst'], example: 'Was studierst du?', pics: ['m-sch'] },
+    { after: 2, kind: 'tip', title: 'BWL', points: ['BWL 是企业管理。在德国，学会计的人读的也是这个专业。', ['三个字母分开读：Be-We-El。', 'Ich studiere BWL.', '我学企业管理。']] },
   ],
   // 词包：整套给全，课文里只出现其中一两个
   wordPack: {
     id: 'zahlen-0-12', title: '数字 0–12', refs: ['w035', 'w036', 'w037', 'w038'], inText: ['sechs'],
-    items: [['0', 'null'], ['1', 'eins'], ['2', 'zwei'], ['3', 'drei'], ['4', 'vier'], ['5', 'fünf'], ['6', 'sechs'], ['7', 'sieben'], ['8', 'acht'], ['9', 'neun'], ['10', 'zehn'], ['11', 'elf'], ['12', 'zwölf']]
-      .map(([n, de]) => ({ n, de })),
+    groups: [
+      { title: '0–4', rule: 'eins、zwei、drei 里都有 ei。vier 开头读 f。' },
+      { title: '5–8', rule: 'sechs 里的 chs 读 ks。' },
+      { title: '9–12', rule: 'neun 是九，nein 是不，仔细听中间。' },
+    ],
+    items: [['0', 'null', 0], ['1', '[ei]ns', 0], ['2', 'zw[ei]', 0], ['3', 'dr[ei]', 0], ['4', '[v]ier', 0], ['5', 'fünf', 1], ['6', 'se[chs]', 1], ['7', 'sieben', 1], ['8', 'acht', 1], ['9', 'n[eu]n', 2], ['10', 'zehn', 2], ['11', 'elf', 2], ['12', 'zwölf', 2]]
+      .map(([n, mark, g]) => ({ n, mark, g, de: mark.replace(/[[\]]/g, '') })),
     exercises: [
-      match('p1', [['null', '0'], ['drei', '3'], ['fünf', '5'], ['acht', '8'], ['zehn', '10'], ['elf', '11']]),
-      listen('p2', 'Lena', 'sieben', '听到的是几？', ['7', '6', '9']),
-      listen('p3', 'Lena', 'zwölf', '听到的是几？', ['12', '11', '2']),
-      listen('p4', 'Lena', 'zwei', '听到的是几？', ['2', '3', '12']),
-      assemble('p5', '从 1 数到 5。', 'eins zwei drei vier fünf', ['sechs']),
-      choice('p6', 'sechs + zwei = ?', ['acht', 'neun', 'sieben']),
-      choice('p7', 'zwölf − eins = ?', ['elf', 'zehn', 'zwei']),
-      listen('p8', 'Lena', 'null, eins, sieben, sechs, drei, neun', '听到的是哪串数字？', ['0 1 7 6 3 9', '0 1 7 3 6 9', '0 7 1 6 3 9']),
+      { ...match('p1', [['null', '0'], ['eins', '1'], ['zwei', '2'], ['drei', '3'], ['vier', '4']]), g: 0 },
+      listen('p2', 'Lena', 'zwei', '听到的是几？', ['2', '3', '1'], { g: 0 }),
+      listen('p3', 'Lena', 'vier', '听到的是几？', ['4', '3', '0'], { g: 0 }),
+      { ...match('p4', [['fünf', '5'], ['sechs', '6'], ['sieben', '7'], ['acht', '8']]), g: 1 },
+      listen('p5', 'Lena', 'sieben', '听到的是几？', ['7', '6', '5'], { g: 1 }),
+      listen('p6', 'Lena', 'fünf', '听到的是几？', ['5', '4', '8'], { g: 1 }),
+      { ...match('p7', [['neun', '9'], ['zehn', '10'], ['elf', '11'], ['zwölf', '12']]), g: 2 },
+      listen('p8', 'Lena', 'neun', '听到的是几？', ['9', '10', '0'], { g: 2 }),
+      listen('p9', 'Lena', 'zwölf', '听到的是几？', ['12', '11', '2'], { g: 2 }),
+      listen('p10', 'Lena', 'null, eins, sieben, sechs, drei, neun', '听到的是哪串数字？', ['0 1 7 6 3 9', '0 1 7 3 6 9', '0 7 1 6 3 9']),
+      assemble('p11', '从 5 数到 8。', 'fünf sechs sieben acht', ['vier']),
+      choice('p12', 'zwei + drei = ?', ['fünf', 'vier', 'sechs']),
+      choice('p13', 'zehn − zwei = ?', ['acht', 'sieben', 'zwölf']),
     ],
   },
   exercises: [
@@ -413,14 +457,14 @@ const LESSON_3 = {
     choice('x2', 'Sie ___ Medizin.', ['studiert', 'studiere', 'studierst']),
     choice('x3', 'Er ___ gut.', ['kocht', 'koche', 'kochst']),
     choice('x4', 'Was ___ du?', ['studierst', 'studiert', 'studiere']),
-    choice('x5', 'Lena 学什么专业？', ['医学', '哲学', '企业管理'], { detail: true }),
-    choice('x6', 'Tom 说 “Na und?”，他拿什么给自己撑腰？', ['他做饭好', '他学得快', '他年纪小'], { detail: true }),
+    choice('x5', 'Ich ___ kochen.', ['lerne', 'studiere', 'lernst'], { hint: 'Ich lerne … = 我在学……' }),
+    choice('x6', 'Lena ___ und lernt.', ['lernt', 'lerne', 'lernst']),
     assemble('x7', '她学医。', 'Sie studiert Medizin.', ['studiere', 'er']),
-    assemble('x8', '他已经读了六年了！', 'Er studiert schon sechs Jahre!', ['studierst', 'gut']),
+    assemble('x8', '他已经读了六年了！', 'Er studiert schon sechs Jahre!', ['studierst', 'gut'], '动词在第二位，schon sechs Jahre 放在后面。他现在还在读，所以用现在时。'),
     listen('x9', 'Lena', 'Er kocht gut.', '她在说谁？', ['一个男生', '一个女生', '她自己']),
     listen('x10', 'Tom', 'Sie lernt und lernt und lernt.', 'Tom 说 Lena 怎么样？', ['一直在学习', '做饭很好', '住在这儿']),
   ],
-  dictation: [0, 3, 5, 7],
+  dictation: [0, 3, 8, 9],
   shadow: [0, 2, 5],
   speak: [
     reply('s1', '告诉她你的专业。', ['Ich studiere BWL.', 'BWL.'], ['Lena', 'Was studierst du?']),
@@ -450,13 +494,13 @@ const LESSON_3 = {
       { de: 'viel', zh: '很多', forms: ['viel'] },
       { de: 'das Rechnungswesen', zh: '会计', forms: ['rechnungswesen'] },
     ],
-    question: choice('q', '谁做饭好，但是不洗碗？', ['Tom', 'Lena', 'Lin']),
+    question: choice('q', '这一句说的是谁？', ['Tom', 'Lena', 'Lin'], { quote: 2 }),
   },
 };
 
 /* ================= 第 4 课 ================= */
 const LESSON_4 = {
-  id: 'sl-04', version: 1, unit: 1, n: 4, days: 1,
+  id: 'sl-04', version: 2, unit: 1, n: 4, days: 2,
   title: '管理员来了', titleDe: 'Guten Tag, Herr Krause',
   scene: '有人敲门。Tom 从猫眼里看了一眼，立刻躲到门后。门外是宿舍管理员 Herr Krause。',
   canDo: ['分清什么时候说 du、什么时候说 Sie', '应对正式的提问'],
@@ -532,6 +576,8 @@ const LESSON_4 = {
     choice('x10', 'Tom 真的不在吗？', ['在，他躲起来了', '不在，他去坐公交了', '不在，他在做饭'], { detail: true }),
     choice('x11', 'Mein ___ ist Krause.', ['Name', 'Schlüssel', 'Zimmer']),
     choice('x12', 'Zimmer drei? Gut. Hier ist Ihr ___.', ['Schlüssel', 'Name', 'Tag']),
+    listen('x13', 'Krause', 'Zimmer sieben', '听到的是几号房间？', ['7', '6', '9']),
+    listen('x14', 'Krause', 'Zimmer elf', '听到的是几号房间？', ['11', '12', '5']),
   ],
   dictation: [3, 5, 8, 10],
   shadow: [2, 4, 6, 8, 10],
@@ -1754,7 +1800,7 @@ const LESSON_13 = {
 const INTRO_U4 = { head: ['', 'schlafen', 'essen', 'stehen … auf'],
   rows: PERS.map((p, i) => [p, ['schlafe', 'schläfst', 'schläft', 'schlafen', 'schlaft', 'schlafen'][i], ['esse', 'isst', 'isst', 'essen', 'esst', 'essen'][i], ['stehe', 'stehst', 'steht', 'stehen', 'steht', 'stehen'][i]]) };
 
-export const STORY_LESSONS = [LESSON_0, LESSON_1, LESSON_2, LESSON_3, LESSON_4, LESSON_5, LESSON_6, LESSON_7, LESSON_8, LESSON_9, LESSON_10, LESSON_11, LESSON_12, LESSON_13];
+export const STORY_LESSONS = [LESSON_1, LESSON_2, LESSON_3, LESSON_4, LESSON_5, LESSON_6, LESSON_7, LESSON_8, LESSON_9, LESSON_10, LESSON_11, LESSON_12, LESSON_13];
 
 // 单元总表：每个单元结束时出一次，把本单元零散学到的语法收成整张表，和小测放在一起
 // 复习词卡背面的搭配和例句（2026-11-15 作者定：课文是根，这里是生枝长叶的地方——换地方、换人称、换成问句，让人能举一反三；和课文原句一样的不放）。
@@ -1970,7 +2016,7 @@ export const STORY_UNIT_SUMMARIES = [
           line('Krause', 'Ach so. Und was studieren Sie?', '原来如此。您学什么？'),
           line('Tom', 'Philosophie.', '哲学。'),
           line('Krause', 'Schon sechs Jahre, richtig?', '已经六年了，对吧？'),
-          line('Tom', 'Äh … ja. Aber ich koche gut!', '呃……对。但是我做饭好！'),
+          line('Tom', 'Äh, ja. Aber ich lerne auch!', '呃，对。不过我也在学啊！'),
           line('Krause', 'So, so. Auf Wiedersehen.', '是嘛。再见。'),
         ],
       },
@@ -2194,24 +2240,26 @@ export function storyAudioItems() {
     if (x.type === 'assemble') add(WORD_VOICE, x.answer, 'exercise', id);
     if (x.type === 'response') { if (x.cue) add(x.cue.who, x.cue.de, 'cue', id); add('Lin', x.model.replace(/L – I – N/, 'Ell, Ih, Enn'), 'model', id); }
   };
+  const addPoints = (c, id) => (c.points || []).forEach(p => { if (Array.isArray(p)) add(WORD_VOICE, plainPoint(p[1]), 'card', id); });
   for (const [who, c] of Object.entries(STORY_CAST)) add(who, c.hi, 'intro', 'cast');
   for (const l of STORY_LESSONS) {
     (l.lines || []).forEach(s => add(s.who, s.say || s.de, 'line', l.id));
-    (l.preview || []).forEach(p => add(WORD_VOICE, p.de.replace('…', '').trim(), 'word', l.id));
+    (l.preview || []).forEach(p => add(WORD_VOICE, p.say || p.de.replace('…', '').trim(), 'word', l.id));
     (l.words || []).forEach(w => add(WORD_VOICE, w.de, 'word', l.id));
     (l.words || []).forEach(w => [...(w.more?.col || []), ...(w.more?.ex || [])].forEach(([de]) => add(WORD_VOICE, de.replace('…', '').trim(), 'word', l.id)));
     (l.phrases || []).forEach(p => add(WORD_VOICE, p.de.replace('…', '').trim(), 'word', l.id));
-    (l.cards || []).forEach(c => { if (c.drill) { c.table.rows.forEach(r => r.slice(1).forEach((_, k) => add(WORD_VOICE, rowSay(r, k + 1), 'card', l.id))); c.drill.forEach(d => add(WORD_VOICE, drillSay(d), 'card', l.id)); } (c.on || []).forEach(i => add(WORD_VOICE, rowSay(c.table.rows[i]), 'card', l.id)); add(WORD_VOICE, c.example, 'card', l.id); (c.pairs || []).forEach(t => add(WORD_VOICE, t, 'card', l.id)); (c.contrast || []).flat().forEach(t => add(WORD_VOICE, t, 'card', l.id)); });
+    (l.sounds?.steps || []).forEach(s => {
+      if (s.type === 'sound') { add(WORD_VOICE, s.say, 'letter', l.id); s.words.forEach(w => add(WORD_VOICE, plainWord(w.w), 'word', l.id)); }
+      if (s.type === 'pair') s.items.forEach(x => add(WORD_VOICE, x.say, 'word', l.id));
+      if (s.type === 'echo') add(s.voice, s.say, 'word', l.id);
+      if (s.type === 'ex') fromExercise(s.ex, l.id);
+      if (s.type === 'stop') s.stop.blind.forEach(b => add(WORD_VOICE, b.say || b.de, 'word', l.id));
+      if (s.type === 'card') addPoints(s.card, l.id);
+    });
+    (l.cards || []).forEach(c => { addPoints(c, l.id); if (c.drill) { c.table.rows.forEach(r => r.slice(1).forEach((_, k) => add(WORD_VOICE, rowSay(r, k + 1), 'card', l.id))); c.drill.forEach(d => add(WORD_VOICE, drillSay(d), 'card', l.id)); } (c.on || []).forEach(i => add(WORD_VOICE, rowSay(c.table.rows[i]), 'card', l.id)); add(WORD_VOICE, c.example, 'card', l.id); (c.pairs || []).forEach(t => add(WORD_VOICE, t, 'card', l.id)); (c.contrast || []).flat().forEach(t => add(WORD_VOICE, t, 'card', l.id)); });
     if (l.wordPack) { l.wordPack.items.forEach(i => add(WORD_VOICE, i.de, 'pack', l.id)); l.wordPack.exercises.forEach(x => fromExercise(x, l.id)); }
     [...(l.exercises || []), ...(l.speak || []), ...(l.reviews || [])].forEach(x => fromExercise(x, l.id));
     if (l.reading) { l.reading.lines.forEach(s => add(s.who, s.say || s.de, 'reading', l.id)); l.reading.newWords.forEach(w => add(WORD_VOICE, w.de, 'word', l.id)); }
-    for (const s of l.stops || []) {
-      (s.letters || []).forEach(x => add(WORD_VOICE, x.say, 'letter', l.id));
-      (s.rows || []).forEach(r => add(WORD_VOICE, plainWord(r.w), 'word', l.id));
-      [...(s.tries || []), ...(s.exercises || []).filter(x => x.type === 'try')].forEach(t => add(t.voice || WORD_VOICE, t.say || plainWord(t.w), 'word', l.id));
-      (s.blind || []).forEach(b => add(WORD_VOICE, b.say || b.de, 'word', l.id));
-      (s.exercises || []).forEach(x => fromExercise(x, l.id));
-    }
   }
   for (const u of STORY_UNIT_SUMMARIES) {
     u.newRows.forEach(r => add(WORD_VOICE, r.de, 'card', `unit-${u.unit}`));

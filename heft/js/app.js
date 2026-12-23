@@ -1,8 +1,9 @@
 // 试学课入口：首页手帐本 → 一课一屏一屏走 → 完成页。产品规则见 docs/product.md，界面规范见设计系统 README。
-import { migrate, addWrong, noteMissed, noteGrammar, ratePack, rateWrong, load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=25';
+import { migrate, addWrong, noteMissed, noteGrammar, ratePack, rateWrong, load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=26';
 import { buildLesson, buildQuiz, buildReview, rulerOf, askAgain, mistake, isGrammar } from './flow.js';
 import { hydrate, lessonRuler, artReady, sceneOf, seal, ico, avatar } from './art.js';
 import { RENDER } from './screens.js';
+import './sounds.js';
 import { STORY_LESSONS } from '../../data/story-lessons.js';
 import { albumPage, calendar } from './album.js';
 import { getAssessmentSecrets, setAssessmentSecrets } from '../../js/secrets.js';
@@ -24,8 +25,8 @@ const unitOf = item => item.kind === 'quiz' ? item.unit.unit : item.lesson.unit;
 const shortOf = item => item.kind === 'quiz' ? '小测' : `第 ${item.lesson.n} 课`;
 function planOf(item, hasReview) {
   const part = item.kind === 'lesson' ? partOf(state, item.lesson) : 0;
-  const steps = item.kind === 'quiz' ? ['总表', '小测'] : item.lesson.kind === 'pron' ? ['字母', '读音', '门铃名牌'] : part === 1 ? ['预习', '听', '精读'] : part === 2 ? ['练习', '再听', '听写', '跟读'] : ['预习', '听', '精读', '听写', '跟读'];
-  const mins = item.kind === 'quiz' ? 10 : part ? 15 : 20;
+  const steps = item.kind === 'quiz' ? ['总表', '小测'] : part === 1 ? [...(item.lesson.sounds ? ['发音'] : []), '预习', '听', '精读'] : part === 2 ? [...(item.lesson.packDay === 2 ? ['数字'] : []), '练习', '听写', '跟读'] : ['预习', '听', '精读', '听写', '跟读'];
+  const mins = item.kind === 'quiz' ? 10 : part === 1 && item.lesson.sounds ? 20 : part ? 15 : 20;
   return [...(hasReview ? ['复习'] : []), ...steps].join('<i>→</i>') + `<i>·</i>约 ${mins} 分钟`;
 }
 
@@ -58,9 +59,9 @@ function introPage(first = true) {
       ${seal('', 'md-mini-seal')}
     </div>
     <h1 class="hf-h1" tabindex="-1">每天约 20 分钟</h1>
-    <p>先复习，再学今天的课。<br>第 1 单元一天一课，之后一课分两天。</p>`;
+    <p>先复习，再学今天的课。<br>一课分两天。</p>`;
   app.innerHTML = `<div class="md-page hf-page hf-intro"><div class="hf-body">${content}</div>
-    <div class="hf-foot"><button type="button" class="md-btn wide">${first ? '往后翻' : '开始第 0 课'}</button></div></div>`;
+    <div class="hf-foot"><button type="button" class="md-btn wide">${first ? '往后翻' : '开始第 1 课'}</button></div></div>`;
   hydrate(app);
   app.querySelector('button').addEventListener('click', () => {
     if (first) {
@@ -69,8 +70,8 @@ function introPage(first = true) {
       return;
     }
     localStorage.setItem(INTRO_KEY, '1');
-    if (location.hash === '#/lesson/sl-00') route();
-    else location.hash = '#/lesson/sl-00';
+    if (location.hash === '#/lesson/sl-01') route();
+    else location.hash = '#/lesson/sl-01';
   }, { once: true });
 }
 
@@ -179,7 +180,7 @@ function run({ id, steps, lesson = null, unit = null, start = 0, keep = false, b
     rul.style.visibility = step.type === 'finish' || step.type === 'quizResult' ? 'hidden' : ''; R.set(r.p, r.name);
     footEl.innerHTML = ''; page.dataset.step = step.type; scrollTo(0, 0);
     const mine = at;
-    await RENDER[step.type]({ lesson: step.lesson || lesson, unit, step, body: fresh, foot, foot2, redo, next: () => { if (mine === at) next(); }, flags: (flags[at] ||= {}), result: (ok, miss) => { results[at] = ok; misses[at] = miss; }, results, steps, cleanup: f => cleanups.push(f) });
+    await RENDER[step.type]({ lesson: step.lesson || lesson, unit, step, body: fresh, foot, foot2, redo, next: () => { if (mine === at) next(); }, flags: (flags[at] ||= {}), exit: () => { leave(); if (keep) { savePlace(state, id, at + 1); commit(); } location.hash = back; }, result: (ok, miss) => { results[at] = ok; misses[at] = miss; }, results, steps, cleanup: f => cleanups.push(f) });
     hydrate(page);
   }
   show();
@@ -187,7 +188,7 @@ function run({ id, steps, lesson = null, unit = null, start = 0, keep = false, b
 
 /** 上课、做总表练习时记下没做对的：词早点再来，别的题明天原题再做；语法题累计对错。 */
 const learn = (id, lesson) => (step, ok, miss) => {
-  if (ok == null || step.counts) return;
+  if (ok == null || step.counts || step.seg === 'sound' || step.seg === 'preview') return; // 发音和预习只是先见一面，不记错
   if (isGrammar(step)) noteGrammar(state, id, ok);
   if (!ok && step.type === 'ex') {
     const m = mistake(lesson, step), words = miss?.length ? (lesson?.words || []).filter(w => miss.includes(w.de)).map(w => w.de) : m.words;
@@ -197,7 +198,7 @@ const learn = (id, lesson) => (step, ok, miss) => {
   commit();
 };
 function lessonPage(id, at) {
-  const item = findItem(id); if (!item) { location.hash = '#/'; return; }
+  const item = findItem(id); if (!item || !item.lesson.lines) { location.hash = '#/'; return; }
   const lesson = item.lesson, done = state.lessons[id]?.done != null, part = partOf(state, lesson);
   run({
     id, lesson, keep: true, onStep: learn(id, lesson), steps: buildLesson(lesson, part), start: at != null ? +at : done ? 0 : placeOf(state, id), // #/lesson/sl-01/12 直接跳到第 12 步（调试用）

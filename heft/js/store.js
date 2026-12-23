@@ -1,6 +1,6 @@
 // 学习进度：今天该做哪一步、复习安排、学习日志。
-// 规则见 docs/product.md：第 1 单元一天一课，第 2 单元起一课两天（lessons[id].d1 = 第 1 天学完的日子）；学过的词隔天起进复习；不惩罚、不计连续天数。
-import { STORY_LESSONS, STORY_UNIT_SUMMARIES } from '../../data/story-lessons.js';
+// 规则见 docs/product.md：一课两天（lessons[id].d1 = 第 1 天学完的日子）；学过的词隔天起进复习；不惩罚、不计连续天数。
+import { STORY_LESSONS, STORY_UNIT_SUMMARIES, LEGACY_LESSON_0 } from '../../data/story-lessons.js';
 import { packGroups, findExercise } from './flow.js';
 
 export const KEY = 'md.heft.v1';
@@ -58,7 +58,7 @@ export function course() {
   }
   return out;
 }
-export const findItem = id => course().find(i => i.id === id) || null;
+export const findItem = id => course().find(i => i.id === id) || (id === LEGACY_LESSON_0.id ? { kind: 'lesson', id, lesson: LEGACY_LESSON_0 } : null);
 const doneDay = (s, item) => (item.kind === 'quiz' ? s.quiz[item.id]?.done : s.lessons[item.id]?.done) ?? null;
 
 /**
@@ -114,6 +114,8 @@ export function reviewQueue(s, ts, lessons = STORY_LESSONS) {
 }
 /** 以前学过的课没有词包复习：补上，一天两组慢慢来。每次打开都可以跑，补过的不再动。 */
 export function migrate(s, ts, lessons = STORY_LESSONS) {
+  // 第 1–4 课 2026-12-23 从一天改成两天：学到一半的，步数对不上了，从头来
+  if (!(s.v >= 2)) { for (const id of ['sl-01', 'sl-02', 'sl-03', 'sl-04']) if (s.lessons[id]?.done == null) delete s.lessons[id]?.at; s.v = 2; }
   let k = 0;
   for (const l of lessons) if (s.lessons[l.id]?.done != null) for (const g of packGroups(l)) if (!s.packs[g.key]) s.packs[g.key] = { due: dayNum(ts) + 1 + Math.floor(k++ / 2), stage: 0 };
   return s;

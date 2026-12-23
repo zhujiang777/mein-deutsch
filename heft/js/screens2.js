@@ -1,13 +1,12 @@
 // 第 0 课的小站、隔天复习、单元总表与小测。约定和 screens.js 一样；对照原型：
 // 复习卡 lab/ds-explore/round13/i-grammatik.html · 泛读/字母表/读音组/门铃 round16/l-chosen.html · 总表与小测 round15/k-chosen.html
 import { STORY_LESSONS, rowSay, plainWord } from '../../data/story-lessons.js';
-import { RENDER, EX, esc, lower, row, wordEntry, acts, choiceUI, listenUI, hlClass, fitEntry, TL_COLOR, mark, setToggle, replayLines } from './screens.js';
+import { RENDER, EX, esc, lower, row, wordEntry, acts, choiceUI, listenUI, hlClass, fitEntry, TL_COLOR, mark, setToggle, replayLines, artDe } from './screens.js';
+import { mouth } from './sounds.js';
 import { player, timelineHtml, controlsHtml } from './player.js';
 import { key, q, tick, seal, hydrate, picOf, avatar, NAME } from './art.js';
 import { play, playLine, playWord, sfx, duration, sayOf } from './audio.js';
 import { pieces, entry, clozeAt, quizOutcome, reviewOptions, picOfWord, correct } from './flow.js';
-
-const artDe = de => { const e = entry(de); return `${e.art ? `<em class="md-art ${e.art}">${e.art}</em> ` : ''}${esc(e.lemma)}`; };
 
 /* ---------- 复习：先答一题（四级题型），再翻到完整的词卡：贴纸、词性、复数或变位、课文原句、搭配、例句 ---------- */
 let vocabById = null;
@@ -23,7 +22,7 @@ export async function wordBack(lesson, word) {
   const line = lesson.lines[word.line], e = entry(word.de), v = await vocabOf(word.id);
   // 名词给复数，动词给 ich / du / er 三个变位（词尾标蓝）
   const stem = e.lemma.replace(/e?n$/, '');
-  const gr = v?.pl ? `<div class="gr"><span>复数 <em class="md-art pl">die</em> <b>${esc(v.pl)}</b></span></div>`
+  const pl = word.pl || v?.pl, gr = pl ? `<div class="gr"><span>复数 <em class="md-art pl">die</em> <b>${esc(pl)}</b></span></div>`
     : v?.forms?.ich ? `<div class="cj">${[['ich', v.forms.ich], ['du', v.forms.du], ['er / sie', v.forms.er]].filter(x => x[1]).map(([p, f]) => `<div><span>${p}</span><b>${f.startsWith(stem) ? `${esc(stem)}<i>${esc(f.slice(stem.length))}</i>` : esc(f)}</b></div>`).join('')}</div>` : '';
   const more = word.more || {}, pic = picOf(picOfWord(lesson, word));
   const list = (items, cl) => items.map(([de, zh], i) => `<div class="ex"><p class="${cl}">${esc(de)}<small>${esc(zh)}</small></p>${key('a-spk', { cls: 's', act: 'ex', aria: '听', r: i % 2 ? 4 : -3 }).replace('data-act="ex"', `data-act="ex" data-say="${esc(de)}"`)}</div>`).join('');
@@ -155,26 +154,9 @@ RENDER.rvRead = ({ step, body, foot, next }) => {
   foot('回答问题', next);
 };
 
-/* ---------- 第 0 课：字母表 / 一组读音 / 门铃名牌 ---------- */
-const head = (s, all) => `<div class="hf-ph"><h2 class="hf-gname">${esc(s.title)}</h2>${all ? key('a-spk', { label: '播放', act: 'all', r: -4 }) : ''}</div><p class="md-rule">${esc(s.cue)}</p>`;
-
-function letterTable({ step, body }) {
-  const s = step.stop;
-  body.innerHTML = `${head(s, true)}
-    <div class="md-abc hf-abc">${s.letters.map((x, i) => `<button type="button" class="lt ${s.hard?.includes(x.l) ? 'dif' : ''}" data-act="lt" data-i="${i}"><b>${x.l}</b>${/Umlaut/.test(x.name) ? '' : `<span>${esc(x.name)}</span>`}</button>`).join('')}</div>`;
-  const cells = [...body.querySelectorAll('.lt')];
-  let run = 0;
-  const light = i => cells.forEach((c, k) => c.classList.toggle('on', k === i));
-  const one = async i => { light(i); const ok = await playWord(s.letters[i].say); if (ok) light(-1); return ok; };
-  acts(body, {
-    lt: b => { run++; one(+b.dataset.i); },
-    all: async () => { const mine = ++run; for (let i = 0; i < s.letters.length; i++) { if (mine !== run || !await one(i)) return; } },
-  });
-}
-
+/* ---------- 手帐里的拼读小抄 ---------- */
 /* 拼读小抄（设计系统 CribSheet / ReadFirst；原型 lab/ds-explore/round23/s-sounds.html）：一张贴了纸胶带的纸，一行一个读音，点一行听那个词。 */
 const sound = w => esc(entry(w).lemma).replace(/\[(.+?)\]/g, '<b>$1</b>');
-export const mouth = id => `<div class="md-mouth"><svg viewBox="0 0 240 180"><use href="#${id}"/></svg></div>`;
 export function cribHtml(s) {
   return `<div class="md-crib hf-crib"><span class="md-tape"></span><h2>${esc(s.title).replace(/ · /g, ' <i>·</i> ')}</h2>
     ${s.rows.map((r, i) => `<button type="button" class="r ${r.gap ? 'gap' : ''}" data-act="crib" data-i="${i}"><span class="s">${esc(r.s)}</span><span class="w">${sound(r.w)}<small>${esc(r.zh)}</small></span>${key('a-spk', { cls: 's', r: i % 2 ? 4 : -3 }).replace('<button', '<span').replace('</button>', '</span>')}</button>`).join('')}</div>`;
@@ -193,34 +175,6 @@ export function bindCrib(root, s) {
     r.nextElementSibling.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
 }
-function cribSheet({ step, body }) {
-  body.innerHTML = `<p class="hf-task">点一下听，跟着读</p>${cribHtml(step.stop)}`;
-  bindCrib(body, step.stop);
-}
-/* 你先读，再听原声：一个词大字居中，不判对错；听过原声才出中文、才能继续 */
-RENDER.try = ({ step, body, foot, next }) => {
-  const t = step.item, e = entry(t.w);
-  body.innerHTML = `<p class="hf-task">${esc(t.prompt || '先自己读出来，再听原声')}</p>
-    <div class="md-try hf-try"><p class="big">${e.art ? `<em class="md-art ${e.art}">${e.art}</em>` : ''}${sound(t.w)}</p><p class="mn"></p>${key('a-spk', { label: '听原声', act: 'hear', r: -4 })}</div>`;
-  const mn = body.querySelector('.mn');
-  acts(body, { hear: () => { mn.textContent = t.zh; mn.classList.add('in'); sfx('tap'); play(t.voice || 'Lena', t.say || plainWord(t.w)); foot('继续', next, { arrow: true }); } });
-  foot('继续', next, { arrow: true, off: true });
-};
-
-function doorbell({ step, body }) {
-  const s = step.stop;
-  body.innerHTML = `<p class="hf-task">先读出来，再按门铃听</p>
-    <div class="md-door hf-door"><div class="grill"></div>
-      ${s.blind.map((b, i) => `<div class="bl"><div class="win"><p class="nm">${artDe(b.de)}</p></div>${key('a-bell', { act: 'bell', aria: '按门铃听', r: [-3, 2, -2, 3][i % 4] })}<p class="zh" hidden>${esc(b.zh)}</p></div>`).join('')}</div>`;
-  const rows = [...body.querySelectorAll('.bl')];
-  acts(body, { bell: b => { const i = rows.indexOf(b.closest('.bl')), it = s.blind[i]; rows[i].querySelector('.zh').hidden = false; sfx('tap'); playWord(it.say || it.de); } });
-}
-RENDER.stop = ctx => {
-  const s = ctx.step.stop;
-  (s.letters ? letterTable : s.rows ? cribSheet : doorbell)(ctx);
-  ctx.foot('继续', ctx.next, { arrow: true });
-};
-
 /* ---------- 单元总表：这个单元零散学到的变位收成一整张 ---------- */
 RENDER.unitTable = ({ unit, body, foot, next }) => {
   // 行头一样的几张表并成一张（sein + kommen 都按人称排）；行头不同的（按性排的 mein、按人称排的 haben）各画各的

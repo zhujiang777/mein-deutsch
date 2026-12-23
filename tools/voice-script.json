@@ -3,19 +3,13 @@
  "voices": {
   "Lin": {
    "voice": "Jonas Falk",
-   "chars": 3422,
+   "chars": 3417,
    "items": [
     {
      "id": "34be9a178f61",
      "lesson": "cast",
      "kind": "intro",
      "text": "Hallo! Ich bin Lin."
-    },
-    {
-     "id": "09e2c2e54503",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Ell, Ih, Enn"
     },
     {
      "id": "981f0fc7f87f",
@@ -40,6 +34,12 @@
      "lesson": "sl-01",
      "kind": "line",
      "text": "Ach so."
+    },
+    {
+     "id": "09e2c2e54503",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "Ell, Ih, Enn"
     },
     {
      "id": "20cfc1b039ab",
@@ -84,16 +84,16 @@
      "text": "Nein! Ich komme aus Singapur."
     },
     {
-     "id": "345abc307424",
+     "id": "8e97b86ae749",
      "lesson": "sl-02",
      "kind": "line",
-     "text": "Und du? Woher kommst du?"
+     "text": "Und du? Wo wohnst du?"
     },
     {
-     "id": "521846ce4853",
+     "id": "af3212fb5c3f",
      "lesson": "sl-02",
      "kind": "line",
-     "text": "Und wo wohne ich?"
+     "text": "Ah, Köln! Klar."
     },
     {
      "id": "f2b6c86dcafc",
@@ -867,409 +867,13 @@
   },
   "Lena": {
    "voice": "Lea",
-   "chars": 16481,
+   "chars": 16859,
    "items": [
     {
      "id": "062616307468",
      "lesson": "cast",
      "kind": "intro",
      "text": "Hallo! Ich bin Lena."
-    },
-    {
-     "id": "5c7d62b450d2",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Ah"
-    },
-    {
-     "id": "26f2af229a2a",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Beh"
-    },
-    {
-     "id": "59b1f9203cb1",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Tseh"
-    },
-    {
-     "id": "88a0958acd3f",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Deh"
-    },
-    {
-     "id": "6e0cec0abe58",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Eh"
-    },
-    {
-     "id": "5590224be5a5",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Eff"
-    },
-    {
-     "id": "6ff1daa62c9e",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Geh"
-    },
-    {
-     "id": "743f0c01da84",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Hah"
-    },
-    {
-     "id": "9c92019a4568",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Ih"
-    },
-    {
-     "id": "42156adf9be2",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Jott"
-    },
-    {
-     "id": "0f2cf0b652b7",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Kah"
-    },
-    {
-     "id": "66b91b2efbaa",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Ell"
-    },
-    {
-     "id": "aabd2b132399",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Emm"
-    },
-    {
-     "id": "8b0fb178db9a",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Enn"
-    },
-    {
-     "id": "179cf7387a66",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Oh"
-    },
-    {
-     "id": "5676f4a6ac26",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Peh"
-    },
-    {
-     "id": "9b13988b8d94",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Kuh"
-    },
-    {
-     "id": "02ad3fea3828",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Err"
-    },
-    {
-     "id": "ee609f1fcce7",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Ess"
-    },
-    {
-     "id": "83405bffb865",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Teh"
-    },
-    {
-     "id": "d05b8b3bad52",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Uh"
-    },
-    {
-     "id": "73934b1f98fb",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Fau"
-    },
-    {
-     "id": "a78952ea6a64",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Weh"
-    },
-    {
-     "id": "c561fb73b0ff",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Iks"
-    },
-    {
-     "id": "e1a0ab9f51eb",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Ypsilon"
-    },
-    {
-     "id": "d48511e9bad4",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Zett"
-    },
-    {
-     "id": "15faf7a3f2d3",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Ä"
-    },
-    {
-     "id": "9ec12b5a5c11",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Ö"
-    },
-    {
-     "id": "6be23e996d82",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Ü"
-    },
-    {
-     "id": "b3de702a7b64",
-     "lesson": "sl-00",
-     "kind": "letter",
-     "text": "Eszett"
-    },
-    {
-     "id": "c57da849dc9d",
-     "lesson": "sl-00",
-     "kind": "exercise",
-     "text": "Ell, Ih, Enn."
-    },
-    {
-     "id": "d26f174c17e4",
-     "lesson": "sl-00",
-     "kind": "exercise",
-     "text": "Teh, Oh, Emm."
-    },
-    {
-     "id": "05960be13ae0",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "der Käse"
-    },
-    {
-     "id": "61e890eb1eeb",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "schön"
-    },
-    {
-     "id": "625939815cd9",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Tschüss!"
-    },
-    {
-     "id": "2b923172a087",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "nein"
-    },
-    {
-     "id": "9c831cd21acf",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Sie"
-    },
-    {
-     "id": "51b16df16bc3",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "neu"
-    },
-    {
-     "id": "0778961fa0ba",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "aus"
-    },
-    {
-     "id": "8cf9fc2f4cc5",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Deutsch"
-    },
-    {
-     "id": "923dbfbac97c",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "die Küche"
-    },
-    {
-     "id": "912e9f96cfcf",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "heißen"
-    },
-    {
-     "id": "a5ef0542ad99",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "richtig"
-    },
-    {
-     "id": "ba2d373c1e2a",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "hier"
-    },
-    {
-     "id": "c3e728508e09",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "wohnen"
-    },
-    {
-     "id": "2845495c0db4",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "vier"
-    },
-    {
-     "id": "49149b1b9490",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "das Zimmer"
-    },
-    {
-     "id": "3895a47cc719",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "ja"
-    },
-    {
-     "id": "210bd0fb69db",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "die Straße"
-    },
-    {
-     "id": "0947a1581098",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Frau Krause"
-    },
-    {
-     "id": "b9a90ae029ab",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "das Wasser"
-    },
-    {
-     "id": "5dd282ec4401",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "zehn"
-    },
-    {
-     "id": "db688251d5c2",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Japan"
-    },
-    {
-     "id": "6398747b117e",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "ich"
-    },
-    {
-     "id": "5d0f53f95961",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "auch"
-    },
-    {
-     "id": "34af43aa21b0",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "der Student"
-    },
-    {
-     "id": "4efb1f6d6772",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "der Sport"
-    },
-    {
-     "id": "d344738abd2a",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "der Tag"
-    },
-    {
-     "id": "f12d7bcf595d",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "sprechen"
-    },
-    {
-     "id": "b44caf358486",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "das Buch"
-    },
-    {
-     "id": "cfd724185666",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Guten Tag!"
-    },
-    {
-     "id": "ce67598a143d",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Krause"
-    },
-    {
-     "id": "121ecd60aae8",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Becker"
-    },
-    {
-     "id": "71103cc54a63",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Vogel"
-    },
-    {
-     "id": "79b51036ef91",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Schillerstraße acht"
-    },
-    {
-     "id": "4c29b03447d9",
-     "lesson": "sl-00",
-     "kind": "word",
-     "text": "Zimmer drei"
     },
     {
      "id": "0621b8c0cddb",
@@ -1296,10 +900,28 @@
      "text": "Oh nein, mein Bus! Tschüss!"
     },
     {
+     "id": "51b16df16bc3",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "neu"
+    },
+    {
+     "id": "ba2d373c1e2a",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "hier"
+    },
+    {
      "id": "abf1812c76e0",
      "lesson": "sl-01",
      "kind": "word",
      "text": "Wie bitte?"
+    },
+    {
+     "id": "31a5013ae1d2",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "willkommen"
     },
     {
      "id": "5fc1cea51624",
@@ -1314,10 +936,10 @@
      "text": "der Bus"
     },
     {
-     "id": "31a5013ae1d2",
+     "id": "625939815cd9",
      "lesson": "sl-01",
      "kind": "word",
-     "text": "willkommen"
+     "text": "Tschüss!"
     },
     {
      "id": "49c08e3be79d",
@@ -1554,6 +1176,234 @@
      "text": "Sie ist immer so."
     },
     {
+     "id": "5c7d62b450d2",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Ah"
+    },
+    {
+     "id": "bccb888c89ab",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "der Abend"
+    },
+    {
+     "id": "6e0cec0abe58",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Eh"
+    },
+    {
+     "id": "fc3e37b89a92",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "der Tee"
+    },
+    {
+     "id": "9c92019a4568",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Ih"
+    },
+    {
+     "id": "ff1c3f9b98b8",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "das Kino"
+    },
+    {
+     "id": "179cf7387a66",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Oh"
+    },
+    {
+     "id": "61047499e67d",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "der Opa"
+    },
+    {
+     "id": "d05b8b3bad52",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Uh"
+    },
+    {
+     "id": "ee5d51e36c8b",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "gut"
+    },
+    {
+     "id": "66b91b2efbaa",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Ell"
+    },
+    {
+     "id": "ed2c911939fa",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "Lena"
+    },
+    {
+     "id": "aabd2b132399",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Emm"
+    },
+    {
+     "id": "9187ea17ef8c",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "die Mama"
+    },
+    {
+     "id": "8b0fb178db9a",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Enn"
+    },
+    {
+     "id": "2b923172a087",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "nein"
+    },
+    {
+     "id": "ee609f1fcce7",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Ess"
+    },
+    {
+     "id": "9c831cd21acf",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "Sie"
+    },
+    {
+     "id": "5590224be5a5",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Eff"
+    },
+    {
+     "id": "82a6b112635d",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "das Foto"
+    },
+    {
+     "id": "c57da849dc9d",
+     "lesson": "sl-01",
+     "kind": "exercise",
+     "text": "Ell, Ih, Enn."
+    },
+    {
+     "id": "83405bffb865",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Teh"
+    },
+    {
+     "id": "d344738abd2a",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "der Tag"
+    },
+    {
+     "id": "88a0958acd3f",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Deh"
+    },
+    {
+     "id": "ad9bfc747582",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "danke"
+    },
+    {
+     "id": "26f2af229a2a",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Beh"
+    },
+    {
+     "id": "30a508a839ff",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "bitte"
+    },
+    {
+     "id": "a78952ea6a64",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Weh"
+    },
+    {
+     "id": "98989ab8b07c",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "wo"
+    },
+    {
+     "id": "73934b1f98fb",
+     "lesson": "sl-01",
+     "kind": "letter",
+     "text": "Fau"
+    },
+    {
+     "id": "2845495c0db4",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "vier"
+    },
+    {
+     "id": "6cd20a13f135",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "wir"
+    },
+    {
+     "id": "5f3449a02821",
+     "lesson": "sl-01",
+     "kind": "exercise",
+     "text": "Teh, Ih, Emm."
+    },
+    {
+     "id": "26c527d6d58a",
+     "lesson": "sl-01",
+     "kind": "exercise",
+     "text": "Ell, Eh, Enn, Ah."
+    },
+    {
+     "id": "3816dd1d9b44",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "Tom"
+    },
+    {
+     "id": "e906c445cb2f",
+     "lesson": "sl-01",
+     "kind": "word",
+     "text": "Lin"
+    },
+    {
+     "id": "9ba19fc3a23f",
+     "lesson": "sl-01",
+     "kind": "card",
+     "text": "Ich bin Lin."
+    },
+    {
+     "id": "7c4fd765fe29",
+     "lesson": "sl-01",
+     "kind": "card",
+     "text": "Bist du neu hier?"
+    },
+    {
      "id": "8c4755af4501",
      "lesson": "sl-01",
      "kind": "card",
@@ -1596,22 +1446,22 @@
      "text": "Ich bin Lin. Bist du neu hier?"
     },
     {
-     "id": "9ba19fc3a23f",
+     "id": "1513050216b2",
      "lesson": "sl-01",
      "kind": "card",
-     "text": "Ich bin Lin."
+     "text": "Du bist neu hier."
+    },
+    {
+     "id": "6398747b117e",
+     "lesson": "sl-01",
+     "kind": "card",
+     "text": "ich"
     },
     {
      "id": "03fcfc49590a",
      "lesson": "sl-01",
      "kind": "exercise",
      "text": "Das ist Tom."
-    },
-    {
-     "id": "7c4fd765fe29",
-     "lesson": "sl-01",
-     "kind": "exercise",
-     "text": "Bist du neu hier?"
     },
     {
      "id": "fdd7bbf37e2d",
@@ -1680,10 +1530,10 @@
      "text": "kommen aus"
     },
     {
-     "id": "bc42e944c6a5",
+     "id": "709cd17aef03",
      "lesson": "sl-02",
      "kind": "word",
-     "text": "China"
+     "text": "China, Japan, Korea"
     },
     {
      "id": "c36afd9cfef4",
@@ -1698,6 +1548,30 @@
      "text": "Wo?"
     },
     {
+     "id": "c3e728508e09",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "wohnen"
+    },
+    {
+     "id": "f640e2940af7",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "aber"
+    },
+    {
+     "id": "5d0f53f95961",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "auch"
+    },
+    {
+     "id": "a5ef0542ad99",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "richtig"
+    },
+    {
      "id": "556ba2a8003e",
      "lesson": "sl-02",
      "kind": "word",
@@ -1710,16 +1584,10 @@
      "text": "kommen"
     },
     {
-     "id": "f640e2940af7",
+     "id": "0778961fa0ba",
      "lesson": "sl-02",
      "kind": "word",
-     "text": "aber"
-    },
-    {
-     "id": "98989ab8b07c",
-     "lesson": "sl-02",
-     "kind": "word",
-     "text": "wo"
+     "text": "aus"
     },
     {
      "id": "0469723358c9",
@@ -1944,22 +1812,262 @@
      "text": "Na endlich!"
     },
     {
+     "id": "59b1f9203cb1",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Tseh"
+    },
+    {
+     "id": "cbcfdc0490d4",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "die Cola"
+    },
+    {
+     "id": "6ff1daa62c9e",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Geh"
+    },
+    {
+     "id": "743f0c01da84",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Hah"
+    },
+    {
+     "id": "4f5e1ec53840",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "hallo"
+    },
+    {
+     "id": "0f2cf0b652b7",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Kah"
+    },
+    {
+     "id": "5676f4a6ac26",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Peh"
+    },
+    {
+     "id": "5c1caac88d69",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "der Papa"
+    },
+    {
+     "id": "42156adf9be2",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Jott"
+    },
+    {
+     "id": "3895a47cc719",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "ja"
+    },
+    {
+     "id": "9b13988b8d94",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Kuh"
+    },
+    {
+     "id": "be1618ed8a6c",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "die Quittung"
+    },
+    {
+     "id": "02ad3fea3828",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Err"
+    },
+    {
+     "id": "c0e081930a8e",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "rot"
+    },
+    {
+     "id": "c561fb73b0ff",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Iks"
+    },
+    {
+     "id": "b06262a6c49f",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "das Taxi"
+    },
+    {
+     "id": "d48511e9bad4",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Zett"
+    },
+    {
+     "id": "49149b1b9490",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "das Zimmer"
+    },
+    {
+     "id": "91ba6a469836",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "so"
+    },
+    {
+     "id": "c5464d33bb98",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "der Zoo"
+    },
+    {
+     "id": "15faf7a3f2d3",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Ä"
+    },
+    {
+     "id": "05960be13ae0",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "der Käse"
+    },
+    {
+     "id": "9ec12b5a5c11",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Ö"
+    },
+    {
+     "id": "61e890eb1eeb",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "schön"
+    },
+    {
+     "id": "6be23e996d82",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Ü"
+    },
+    {
+     "id": "e1a0ab9f51eb",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Ypsilon"
+    },
+    {
+     "id": "d9a391e0b9bc",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "der Typ"
+    },
+    {
+     "id": "b3de702a7b64",
+     "lesson": "sl-02",
+     "kind": "letter",
+     "text": "Eszett"
+    },
+    {
+     "id": "210bd0fb69db",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "die Straße"
+    },
+    {
+     "id": "4bc3545e59fc",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "schon"
+    },
+    {
+     "id": "130d6cee1dbb",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "für"
+    },
+    {
+     "id": "c87d28b6cf57",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "reisen"
+    },
+    {
+     "id": "8320b4bf4c5e",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "reißen"
+    },
+    {
+     "id": "ab8a8ad19cca",
+     "lesson": "sl-02",
+     "kind": "card",
+     "text": "Das ist der Bus."
+    },
+    {
+     "id": "71103cc54a63",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "Vogel"
+    },
+    {
+     "id": "8f216225863f",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "Zürich"
+    },
+    {
+     "id": "db688251d5c2",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "Japan"
+    },
+    {
+     "id": "21bd5891bbb9",
+     "lesson": "sl-02",
+     "kind": "card",
+     "text": "Woher kommst du? – Aus Köln."
+    },
+    {
+     "id": "23a8385560b5",
+     "lesson": "sl-02",
+     "kind": "card",
+     "text": "Wo wohnst du? – Hier."
+    },
+    {
      "id": "bceb6ef4d2cb",
      "lesson": "sl-02",
      "kind": "card",
      "text": "ich komme"
     },
     {
-     "id": "bbd9340e5b6f",
-     "lesson": "sl-02",
-     "kind": "card",
-     "text": "ich wohne"
-    },
-    {
      "id": "ea63e83798b4",
      "lesson": "sl-02",
      "kind": "card",
      "text": "du kommst"
+    },
+    {
+     "id": "44d860c4db1c",
+     "lesson": "sl-02",
+     "kind": "card",
+     "text": "ich wohne, du wohnst"
+    },
+    {
+     "id": "bbd9340e5b6f",
+     "lesson": "sl-02",
+     "kind": "card",
+     "text": "ich wohne"
     },
     {
      "id": "a2d4c2b44d01",
@@ -2022,10 +2130,22 @@
      "text": "Woher kommst du? – Ich komme aus Singapur."
     },
     {
-     "id": "73d2b1aaf22b",
+     "id": "53e413202d64",
      "lesson": "sl-02",
      "kind": "card",
-     "text": "Wo wohne ich?"
+     "text": "Ich wohne hier."
+    },
+    {
+     "id": "ea01d9d3b0c4",
+     "lesson": "sl-02",
+     "kind": "card",
+     "text": "Aber ich komme aus Köln."
+    },
+    {
+     "id": "e0b15f26e9b2",
+     "lesson": "sl-02",
+     "kind": "card",
+     "text": "Ich wohne hier. Aber ich komme aus Köln."
     },
     {
      "id": "d833f9b11ed7",
@@ -2064,10 +2184,22 @@
      "text": "Hallo! Und Tom? Er studiert schon sechs Jahre!"
     },
     {
+     "id": "4e68c285297d",
+     "lesson": "sl-03",
+     "kind": "line",
+     "text": "Was lernst du?"
+    },
+    {
      "id": "adca167024af",
      "lesson": "sl-03",
      "kind": "line",
      "text": "Stimmt. Er kocht gut."
+    },
+    {
+     "id": "7a9d129e7a7a",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "was"
     },
     {
      "id": "89eaa713f905",
@@ -2082,36 +2214,6 @@
      "text": "lernen"
     },
     {
-     "id": "877db1890759",
-     "lesson": "sl-03",
-     "kind": "word",
-     "text": "sechs Jahre"
-    },
-    {
-     "id": "848ff8d60270",
-     "lesson": "sl-03",
-     "kind": "word",
-     "text": "kochen"
-    },
-    {
-     "id": "ee5d51e36c8b",
-     "lesson": "sl-03",
-     "kind": "word",
-     "text": "gut"
-    },
-    {
-     "id": "7a9d129e7a7a",
-     "lesson": "sl-03",
-     "kind": "word",
-     "text": "was"
-    },
-    {
-     "id": "4bc3545e59fc",
-     "lesson": "sl-03",
-     "kind": "word",
-     "text": "schon"
-    },
-    {
      "id": "89faad9e70bc",
      "lesson": "sl-03",
      "kind": "word",
@@ -2122,6 +2224,12 @@
      "lesson": "sl-03",
      "kind": "word",
      "text": "das Jahr"
+    },
+    {
+     "id": "848ff8d60270",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "kochen"
     },
     {
      "id": "6c74e69786ad",
@@ -2140,12 +2248,6 @@
      "lesson": "sl-03",
      "kind": "word",
      "text": "Was kochst du?"
-    },
-    {
-     "id": "4e68c285297d",
-     "lesson": "sl-03",
-     "kind": "word",
-     "text": "Was lernst du?"
     },
     {
      "id": "c018b2202e1b",
@@ -2346,10 +2448,10 @@
      "text": "Ja, alles gut."
     },
     {
-     "id": "a8b302e7837d",
+     "id": "541ac914bc74",
      "lesson": "sl-03",
      "kind": "word",
-     "text": "Na und?"
+     "text": "Ich lerne kochen."
     },
     {
      "id": "34049680dc46",
@@ -2362,6 +2464,120 @@
      "lesson": "sl-03",
      "kind": "word",
      "text": "Sie lernt und lernt und lernt."
+    },
+    {
+     "id": "1c2ae0d47d1e",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "Wien"
+    },
+    {
+     "id": "df512ab01ad6",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "der Wein"
+    },
+    {
+     "id": "58b4fb009bbc",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "neun"
+    },
+    {
+     "id": "923dbfbac97c",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "die Küche"
+    },
+    {
+     "id": "e57e22b0420a",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "der Kuchen"
+    },
+    {
+     "id": "1e8c07de9567",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "die Kirche"
+    },
+    {
+     "id": "a60bf6795187",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "die Kirsche"
+    },
+    {
+     "id": "ace3d9cfda4b",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "und"
+    },
+    {
+     "id": "4c50789ffbc8",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "bitter"
+    },
+    {
+     "id": "b9a90ae029ab",
+     "lesson": "sl-03",
+     "kind": "card",
+     "text": "das Wasser"
+    },
+    {
+     "id": "121ecd60aae8",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "Becker"
+    },
+    {
+     "id": "ce67598a143d",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "Krause"
+    },
+    {
+     "id": "79b51036ef91",
+     "lesson": "sl-03",
+     "kind": "word",
+     "text": "Schillerstraße acht"
+    },
+    {
+     "id": "877db1890759",
+     "lesson": "sl-03",
+     "kind": "card",
+     "text": "sechs Jahre"
+    },
+    {
+     "id": "9ecdcf92c2c8",
+     "lesson": "sl-03",
+     "kind": "card",
+     "text": "der Bus, die Busse"
+    },
+    {
+     "id": "75d237c03282",
+     "lesson": "sl-03",
+     "kind": "card",
+     "text": "Sie studiert Medizin."
+    },
+    {
+     "id": "5d20cc74169f",
+     "lesson": "sl-03",
+     "kind": "card",
+     "text": "er kocht, sie lernt"
+    },
+    {
+     "id": "09936d280a12",
+     "lesson": "sl-03",
+     "kind": "card",
+     "text": "er ist, sie ist"
+    },
+    {
+     "id": "9e7375169a2e",
+     "lesson": "sl-03",
+     "kind": "card",
+     "text": "ich lerne, du lernst, er lernt"
     },
     {
      "id": "4bda27c80bea",
@@ -2454,6 +2670,18 @@
      "text": "Was studierst du?"
     },
     {
+     "id": "4efb1f6d6772",
+     "lesson": "sl-03",
+     "kind": "card",
+     "text": "der Sport"
+    },
+    {
+     "id": "4e20f81ae3cd",
+     "lesson": "sl-03",
+     "kind": "card",
+     "text": "Ich studiere BWL."
+    },
+    {
      "id": "e7a67eaaed78",
      "lesson": "sl-03",
      "kind": "pack",
@@ -2496,10 +2724,10 @@
      "text": "acht"
     },
     {
-     "id": "58b4fb009bbc",
+     "id": "5dd282ec4401",
      "lesson": "sl-03",
      "kind": "pack",
-     "text": "neun"
+     "text": "zehn"
     },
     {
      "id": "2e5970943c8e",
@@ -2514,22 +2742,16 @@
      "text": "zwölf"
     },
     {
-     "id": "581931123cec",
-     "lesson": "sl-03",
-     "kind": "exercise",
-     "text": "eins zwei drei vier fünf"
-    },
-    {
      "id": "6222c029bb3e",
      "lesson": "sl-03",
      "kind": "exercise",
      "text": "null, eins, sieben, sechs, drei, neun"
     },
     {
-     "id": "75d237c03282",
+     "id": "c34d7f75299a",
      "lesson": "sl-03",
      "kind": "exercise",
-     "text": "Sie studiert Medizin."
+     "text": "fünf sechs sieben acht"
     },
     {
      "id": "1bed94db3645",
@@ -2614,6 +2836,12 @@
      "lesson": "sl-03",
      "kind": "word",
      "text": "das Rechnungswesen"
+    },
+    {
+     "id": "cfd724185666",
+     "lesson": "sl-04",
+     "kind": "word",
+     "text": "Guten Tag!"
     },
     {
      "id": "bec46ee30175",
@@ -2922,12 +3150,6 @@
      "text": "Wohnen Sie in Zimmer drei?"
     },
     {
-     "id": "91ba6a469836",
-     "lesson": "sl-04",
-     "kind": "card",
-     "text": "so"
-    },
-    {
      "id": "5c8ffac377c6",
      "lesson": "sl-04",
      "kind": "exercise",
@@ -2968,12 +3190,6 @@
      "lesson": "sl-05",
      "kind": "word",
      "text": "die Brezel"
-    },
-    {
-     "id": "e57e22b0420a",
-     "lesson": "sl-05",
-     "kind": "word",
-     "text": "der Kuchen"
     },
     {
      "id": "e5bd2775cce1",
@@ -3792,12 +4008,6 @@
      "text": "Ich möchte ein Wasser und eine Brezel, bitte."
     },
     {
-     "id": "fc3e37b89a92",
-     "lesson": "sl-06",
-     "kind": "pack",
-     "text": "der Tee"
-    },
-    {
      "id": "3301638db665",
      "lesson": "sl-06",
      "kind": "pack",
@@ -3808,12 +4018,6 @@
      "lesson": "sl-06",
      "kind": "pack",
      "text": "die Milch"
-    },
-    {
-     "id": "cbcfdc0490d4",
-     "lesson": "sl-06",
-     "kind": "pack",
-     "text": "die Cola"
     },
     {
      "id": "cdf1898114a3",
@@ -3868,12 +4072,6 @@
      "lesson": "sl-06",
      "kind": "word",
      "text": "der Kühlschrank"
-    },
-    {
-     "id": "130d6cee1dbb",
-     "lesson": "sl-06",
-     "kind": "word",
-     "text": "für"
     },
     {
      "id": "0dc2b1117a81",
@@ -4692,12 +4890,6 @@
      "text": "Dein Fach ist voll. Mein Fach ist leer."
     },
     {
-     "id": "ed2c911939fa",
-     "lesson": "sl-08",
-     "kind": "reading",
-     "text": "Lena"
-    },
-    {
      "id": "37c67b6cdc45",
      "lesson": "sl-08",
      "kind": "word",
@@ -4750,12 +4942,6 @@
      "lesson": "sl-09",
      "kind": "word",
      "text": "die Familie"
-    },
-    {
-     "id": "82a6b112635d",
-     "lesson": "sl-09",
-     "kind": "word",
-     "text": "das Foto"
     },
     {
      "id": "53549078caa8",
@@ -5136,12 +5322,6 @@
      "text": "die Geschwister"
     },
     {
-     "id": "61047499e67d",
-     "lesson": "sl-09",
-     "kind": "pack",
-     "text": "der Opa"
-    },
-    {
      "id": "098a4cf47047",
      "lesson": "sl-09",
      "kind": "pack",
@@ -5188,12 +5368,6 @@
      "lesson": "sl-09",
      "kind": "word",
      "text": "Liebe Grüße"
-    },
-    {
-     "id": "9187ea17ef8c",
-     "lesson": "sl-09",
-     "kind": "word",
-     "text": "die Mama"
     },
     {
      "id": "73daa72ffb5c",
@@ -5500,12 +5674,6 @@
      "lesson": "sl-10",
      "kind": "card",
      "text": "Rad"
-    },
-    {
-     "id": "c0e081930a8e",
-     "lesson": "sl-10",
-     "kind": "card",
-     "text": "rot"
     },
     {
      "id": "3d140973afa1",
@@ -6138,12 +6306,6 @@
      "text": "der Nachmittag"
     },
     {
-     "id": "bccb888c89ab",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "der Abend"
-    },
-    {
      "id": "6c32ea04a8b9",
      "lesson": "sl-11",
      "kind": "pack",
@@ -6208,12 +6370,6 @@
      "lesson": "sl-11",
      "kind": "word",
      "text": "die Bibliothek"
-    },
-    {
-     "id": "ff1c3f9b98b8",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "das Kino"
     },
     {
      "id": "799585738344",
@@ -6730,6 +6886,12 @@
      "lesson": "sl-13",
      "kind": "word",
      "text": "laut"
+    },
+    {
+     "id": "f12d7bcf595d",
+     "lesson": "sl-13",
+     "kind": "word",
+     "text": "sprechen"
     },
     {
      "id": "65fd60347988",
@@ -7473,7 +7635,7 @@
   },
   "Tom": {
    "voice": "Dylan Carter",
-   "chars": 2737,
+   "chars": 2770,
    "items": [
     {
      "id": "0a5fe7af989a",
@@ -7542,16 +7704,16 @@
      "text": "Ah, Singapur! Klar."
     },
     {
-     "id": "9ff5600ca6b9",
+     "id": "8bb8fa97c8f9",
      "lesson": "sl-02",
      "kind": "line",
-     "text": "Aus Köln. Aber ich wohne hier."
+     "text": "Ich wohne hier. Aber ich komme aus Köln."
     },
     {
-     "id": "266c37fd61a8",
+     "id": "f85fa330f153",
      "lesson": "sl-02",
      "kind": "line",
-     "text": "Du wohnst auch hier!"
+     "text": "Und du wohnst auch hier!"
     },
     {
      "id": "fcd30d6ba530",
@@ -7590,10 +7752,16 @@
      "text": "Sie studiert Medizin. Sie lernt und lernt und lernt."
     },
     {
-     "id": "14ec1de1c073",
+     "id": "168e39411b21",
      "lesson": "sl-03",
      "kind": "line",
-     "text": "Na und? Ich koche gut!"
+     "text": "Ja. Aber ich lerne auch!"
+    },
+    {
+     "id": "2c0cf6e16b73",
+     "lesson": "sl-03",
+     "kind": "line",
+     "text": "Ich lerne kochen!"
     },
     {
      "id": "b59fea9e56fb",
@@ -7992,10 +8160,10 @@
      "text": "Philosophie."
     },
     {
-     "id": "e28079e24321",
+     "id": "18f08eacf6f3",
      "lesson": "unit-1",
      "kind": "line",
-     "text": "Äh … ja. Aber ich koche gut!"
+     "text": "Äh, ja. Aber ich lerne auch!"
     },
     {
      "id": "5f8aed2db67f",
@@ -8055,7 +8223,7 @@
   },
   "Krause": {
    "voice": "Erich Steiner",
-   "chars": 1415,
+   "chars": 1438,
    "items": [
     {
      "id": "fbfce9554286",
@@ -8092,6 +8260,18 @@
      "lesson": "sl-04",
      "kind": "line",
      "text": "So, so. Auf Wiedersehen."
+    },
+    {
+     "id": "632afa2bc9a1",
+     "lesson": "sl-04",
+     "kind": "exercise",
+     "text": "Zimmer sieben"
+    },
+    {
+     "id": "cdc0d3eff2e1",
+     "lesson": "sl-04",
+     "kind": "exercise",
+     "text": "Zimmer elf"
     },
     {
      "id": "fd8689919ee4",
