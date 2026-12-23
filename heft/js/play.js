@@ -6,7 +6,7 @@ import { avatar, key, q, hydrate, ico } from './art.js';
 import { play, playLine, playWord, playUrl, stop, hasClip } from './audio.js';
 import { canRecord, record, score, whyFailed } from './speech.js';
 import { correct, pieces, sameText } from './flow.js';
-import { calm, wait, feel, fx, ring, strike, bigTick, burst, flyFrom, hop, shake, EASE, T } from './feel.js';
+import { calm, wait, feel, fx, ring, under, strike, bigTick, burst, flyFrom, hop, shake, EASE, T } from './feel.js';
 
 /**
  * 批改条：从按钮后面升上来的一张纸条。答对 = 大红勾 + 一个学过的德语词；答错 = 划掉的 → 对的 + 一句原因。
@@ -192,7 +192,7 @@ export function gapTyping(ctx, { line, gaps, opt, say }) {
       const want = de.slice(gaps[k].at, gaps[k].at + gaps[k].len), typed = inp.value.trim(), ok = sameText(typed, want), p = inp.parentNode;
       if (!ok) { all = false; wrong.add(k); }
       const s = document.createElement('span'); s.className = ok ? 'gw' : 'gw bad'; s.textContent = ok ? want : typed || '　　'; p.replaceWith(s);
-      if (ok) ring(s); else strike(s);
+      if (ok) under(s); else strike(s);
     });
     result?.(all); feel(all ? 'ok' : 'no'); if (all) bump?.(); await wait(all ? 120 : 420); if (!body.isConnected) return;
     let out = '', pos = 0; gaps.forEach((g, k) => { const w = esc(de.slice(g.at, g.at + g.len)); out += esc(de.slice(pos, g.at)) + (wrong.has(k) ? `<u>${w}</u>` : w); pos = g.at + g.len; });

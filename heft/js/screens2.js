@@ -4,7 +4,7 @@ import { STORY_LESSONS, rowSay, plainWord } from '../../data/story-lessons.js';
 import { RENDER, EX, esc, lower, row, acts, listenUI, hlClass, TL_COLOR, mark, setToggle, replayLines, artDe, lemmaHtml, picFor, nounOnce } from './screens.js';
 import { mouth } from './sounds.js';
 import { choiceUI, matchUI, keysRow, red, INPUT } from './play.js';
-import { feel, fx, wait, ring, strike, bigTick, burst, flyFrom, hop, shake, fit, calm, EASE, T } from './feel.js';
+import { feel, fx, wait, ring, under, strike, bigTick, burst, flyFrom, hop, shake, fit, calm, EASE, T } from './feel.js';
 import { player, timelineHtml, controlsHtml } from './player.js';
 import { key, q, tick, seal, hydrate, picOf, avatar, NAME } from './art.js';
 import { play, playLine, playWord, sfx, duration, sayOf } from './audio.js';
@@ -72,7 +72,7 @@ RENDER.rvCard = async ctx => {
       over = true;
       const r = correct(input.value.trim(), want), ok = r.ok ? true : r.items.every(o => o.t === 'ok' || o.t === 'fix') ? 'fuzzy' : false, box = body.querySelector('.gapin');
       input.disabled = true; input.blur(); result(ok);
-      if (ok === true) { feel('ok'); hop(box); ring(box); burst(box); bump(); await wait(640); turn({ ok: true }); }
+      if (ok === true) { feel('ok'); hop(box); under(box); bump(); await wait(640); turn({ ok: true }); }
       else { feel('no'); shake(box); strike(box); await wait(620); turn({ ok: false, mine: red(r) }); }
     };
     input.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); check(); } });

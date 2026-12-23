@@ -50,6 +50,8 @@ export const feel = (k, n) => { fx(k, n); buzz(k); };
 /* ================= 老师的红笔：圈、划、勾、弹出的短线 ================= */
 const over = (el, cls, inner) => { const w = el.offsetWidth, h = el.offsetHeight; el.insertAdjacentHTML('beforeend', `<svg class="pen ${cls}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${inner(w, h)}</svg>`); return el.lastElementChild; };
 export const ring = (el, late = '') => over(el, `ring ${late}`, (w, h) => `<path pathLength="1" d="M${w * .16} -5C${w * .5} -11 ${w + 4} -10 ${w + 7} ${h * .3}C${w + 10} ${h * .8} ${w * .9} ${h + 8} ${w * .5} ${h + 7}C${w * .15} ${h + 7} -8 ${h + 5} -8 ${h * .55}C-8 ${h * .1} ${w * .02} -3 ${w * .3} -8"/>`);
+/** 句子里的词写对了：下面划一道。圈会压到旁边的字，只用在单独一张的选项上。 */
+export const under = el => over(el, 'under', (w, h) => `<path pathLength="1" d="M1 ${h * .93}C${w * .3} ${h * .87} ${w * .65} ${h * .98} ${w - 1} ${h * .9}"/>`);
 export const strike = el => over(el, 'strike', (w, h) => `<path pathLength="1" d="M${Math.min(14, w * .1)} ${h * .6}C${w * .3} ${h * .46} ${w * .6} ${h * .6} ${w - Math.min(14, w * .1)} ${h * .4}"/>`);
 export const bigTick = (cls = '') => `<svg class="pen tk ${cls}" viewBox="0 0 26 24" aria-hidden="true"><path pathLength="1" d="M3 13.5c2.4 1.6 4.4 3.8 6 6.5C13 12 17.6 6.6 23.5 3"/></svg>`;
 export function burst(el) {

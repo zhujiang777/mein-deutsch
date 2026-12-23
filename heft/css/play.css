@@ -292,7 +292,7 @@
 .p34 .pk .tm{font:600 18px/26px var(--font-sans);color:var(--ink-2);font-variant-numeric:tabular-nums}
 
 /* ---------- 开口 ---------- */
-.p34 .talk{display:flex;flex-direction:column;gap:16px;margin-top:auto;padding-top:6px}
+.p34 .talk{display:flex;flex-direction:column;gap:16px}.p34 .talk:empty{display:none}
 .p34 .me{position:relative;isolation:isolate;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;margin:22px -14px 0;padding:18px 16px 18px 14px}
 .p34 .me::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wash);border-radius:var(--radius-sm);filter:url(#wash2);transition:background .2s}
 .p34 .me.rec::before{background:var(--hl-sound)}
@@ -431,7 +431,7 @@
 
 /* ---------- 应用里多出来的几样（原型没画） ---------- */
 .p34 .qq{margin-top:10px;font:600 21px/30px var(--font-sans)}
-.p34.qz .cz.big1{margin-top:clamp(18px,7cqh,60px);font-size:27px;line-height:44px}
+.p34.qz .cz.big1{margin-top:8px;font-size:27px;line-height:44px}
 .p34 .ops.flow{display:flex;flex-wrap:wrap;gap:14px}.p34 .ops.flow .op{flex:1 1 auto;min-width:92px}
 .p34 .ops.c1 .op{min-height:60px}
 .p34 .ears+.ops{margin-top:clamp(20px,5cqh,44px)}
@@ -462,3 +462,5 @@
 .p34 .pk{text-align:left}
 .hf-run.p34.bt>.hf-body{padding-top:10px;justify-content:space-between}
 .p34 .op span,.p34 .mc{text-wrap:balance}
+.p34 .pen.under{stroke-width:2.6;filter:url(#rough-s)}.p34 .talk+.me{margin-top:22px}
+.p34.dn:not(.whole) .hero{width:min(100%,43cqh)}

@@ -22,7 +22,7 @@ function textBoxes(root) {
 export function inspect(page) {
   const bad = [], W = document.documentElement.clientWidth, view = page.querySelector('.hf-body')?.getBoundingClientRect();
   // 滚出去、被裁掉的字不算
-  const boxes = textBoxes(page).map(b => ({ ...b, rects: b.rects.filter(r => !view || !b.el.closest('.hf-body') || (r.bottom > view.top + 2 && r.top < view.bottom - 2)) })).filter(b => b.rects.length);
+  const boxes = textBoxes(page).map(b => ({ ...b, rects: b.rects.filter(r => !view || !b.el.closest('.hf-body') || (r.bottom > view.top + 2 && r.top < view.bottom - 2)).map(r => view && b.el.closest('.hf-body') ? new DOMRect(r.x, Math.max(r.y, view.top), r.width, Math.min(r.bottom, view.bottom) - Math.max(r.y, view.top)) : r) })).filter(b => b.rects.length);
   if (document.documentElement.scrollWidth > W + 1) bad.push(`整页能左右拖（${document.documentElement.scrollWidth} > ${W}）`);
   for (const b of boxes) {
     if (b.rects.some(r => r.right > W + 1 || r.left < -1)) bad.push(`字出屏：${b.text.slice(0, 24)}`);

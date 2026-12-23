@@ -7,7 +7,7 @@ import { calm, wait, feel, fx, buzz, bigTick, flyFrom } from './feel.js';
 
 /** 首页那幅画，放进别的屏用。 */
 export const sceneHtml = (id, cls = '') => { const s = sceneOf(id); return s ? `<div class="scn ${cls}">${s.svg}${(s.labels || []).map(l => `<span style="left:${l.x * 100}%;top:${l.y * 100}%">${l.art ? `<b class="md-art ${l.art}">${l.art}</b> ` : ''}${esc(l.de.replace(/^(der|die|das) /, ''))}</span>`).join('')}</div>` : ''; };
-export const planHtml = (list, lead = '') => `<p class="plan">${lead ? `<b>${lead}</b>` : ''}${list.map(x => `<span>${x}</span>`).join(ico('arrow'))}</p>`;
+export const planHtml = list => `<p class="plan">${list.map(x => `<span>${x}</span>`).join(ico('arrow'))}</p>`;
 /** 课的封面卡：画 + 第几课 + 课名 + 今天学哪几样。leaf：上面盖着的那张纸翻过去才露出来。 */
 export const coverCard = ({ id, no, title, plan, leaf = false }) => `<div class="turn"><article class="lesson"><i class="md-tape"></i>${sceneHtml(id)}<div class="ti"><p class="nn">${esc(no)}</p><h1>${esc(title)}</h1>${plan?.length ? planHtml(plan) : ''}</div></article>${leaf ? '<i class="leaf"></i>' : ''}</div>`;
 const stamp = n => `<svg class="seal" viewBox="0 0 66 66"><use href="#stampsym"/><text class="n" x="33" y="42" text-anchor="middle" filter="url(#rough-s)">${n}</text></svg>`;
@@ -23,7 +23,7 @@ export function finishPage({ lesson, step, body, foot, next, skin, cleanup }) {
     body.innerHTML = `<h1 class="fin">第 ${lesson.n} 课 · 第 1 天学完了</h1>${sceneHtml(lesson.id, 'hero')}<h3>今天的词</h3>
       ${has.length ? `<div class="stk">${has.map((w, i) => `<button type="button" style="--i:${i}" data-act="w" data-w="${esc(w.de)}"><span class="pc">${picFor(lesson, w)}</span><b>${artDe(w.de)}</b></button>`).join('')}</div>` : ''}
       <div class="wds">${rest.map((w, i) => `<button type="button" class="wd" style="--i:${has.length + i}" data-act="w" data-w="${esc(w.de)}">${artDe(w.de)}</button>`).join('')}</div>
-      ${planHtml([...(lesson.packDay === 2 ? ['数字'] : []), '练习', '听写', '跟读', '复述'], '明天')}`;
+`;
     acts(body, { w: b => playWord(b.dataset.w) });
     foot('完成', next); feel('done');
     if (!calm()) lesson.words.forEach((_, i) => later(520 + i * 70, () => fx('stick')));
