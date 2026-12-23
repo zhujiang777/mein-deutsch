@@ -83,7 +83,7 @@ python3 -m http.server 8423 --bind 127.0.0.1
 const { seed } = await import('/tools/layout-check.js'); seed();            // 造一份“全部学完”的进度并刷新（会盖掉本机进度）
 const { check } = await import('/tools/layout-check.js'); await check();    // 逐屏查溢出、字压字、中文竖排、被底部按钮挡住；题目会随便答一下，答完的画面也查
 const { checkWords } = await import('/tools/layout-check.js'); await checkWords(); // 每个词的每种复习题、词卡、词包组
-const { checkBook } = await import('/tools/layout-check.js'); await checkBook();   // 手帐的每一页
+const { checkBook } = await import('/tools/layout-check.js'); await checkBook();   // 手帐的每一页。先 seed() 查一遍，再 seed({ upTo: 0 })（什么都没学）查一遍
 ```
 
 查不到录完音之后的画面，这个要自己看。跳得太快浏览器会吞掉跳转，脚本会等到真的翻到那一屏再查；一次查三五课，别全部一起跑。

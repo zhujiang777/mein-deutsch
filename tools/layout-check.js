@@ -7,6 +7,8 @@ import { course, blank, save, load, completeLesson, completeQuiz, partOf } from 
 import { buildLesson, buildQuiz } from '../heft/js/flow.js';
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
+/** 检查时后台报的错也算问题。 */
+const errors = out => { const f = e => { const m = String(e.reason?.stack || e.message || e.reason).split('\n').slice(0, 3).join(' '); if (!/排版检查时不放声音/.test(m)) out.push(`报错 ${location.hash}  ${m}`); }; addEventListener('error', f); addEventListener('unhandledrejection', f); return () => { removeEventListener('error', f); removeEventListener('unhandledrejection', f); }; };
 const seen = el => { const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05; };
 /** 每一段文字在屏幕上占的位置。 */
 function textBoxes(root) {
@@ -61,7 +63,7 @@ async function answer(page) {
 /** 检查时当作“减少动态效果”：不等动画，直接看结果。 */
 const still = () => { const was = window.matchMedia; window.matchMedia = q => /reduced-motion/.test(q) ? { matches: true, addEventListener() {} } : was.call(window, q); return () => { window.matchMedia = was; }; };
 export async function check({ only = null, pause = 55 } = {}) {
-  const was = localStorage.getItem('md.heft.v1'), play = HTMLMediaElement.prototype.play, out = [], undo = still();
+  const was = localStorage.getItem('md.heft.v1'), play = HTMLMediaElement.prototype.play, out = [], undo = still(), stopErr = errors(out);
   HTMLMediaElement.prototype.play = () => Promise.reject(new Error('排版检查时不放声音'));
   let n = 0;
   try {
@@ -78,13 +80,13 @@ export async function check({ only = null, pause = 55 } = {}) {
         if (page && await answer(page)) { document.getAnimations().forEach(a => { try { a.finish(); } catch { /* 循环动画 */ } }); n++; for (const b of inspect(document.querySelector('.hf-page'))) out.push(`${it.id}/${at} ${steps[at].type} 答完  ${b}`); }
       }
     }
-  } finally { undo(); HTMLMediaElement.prototype.play = play; if (was) localStorage.setItem('md.heft.v1', was); location.hash = '#/'; }
+  } finally { stopErr(); undo(); HTMLMediaElement.prototype.play = play; if (was) localStorage.setItem('md.heft.v1', was); location.hash = '#/'; }
   return { width: innerWidth, screens: n, bad: out };
 }
-/** 查之前先造一份“全部学完”的进度并刷新页面，这样两天课也能看到每一屏。 */
-export function seed() {
+/** 查之前先造一份“全部学完”的进度并刷新页面，这样两天课也能看到每一屏。seed({ upTo: 0 }) = 什么都没学：手帐两种进度都要查。 */
+export function seed({ upTo = Infinity } = {}) {
   const s = blank(), D = 86400000; let t = Date.now() - 90 * D;
-  for (const it of course()) { t += D; it.kind === 'quiz' ? completeQuiz(s, it.unit, [], t) : completeLesson(s, it.lesson, t); }
+  for (const it of course().slice(0, upTo)) { t += D; it.kind === 'quiz' ? completeQuiz(s, it.unit, [], t) : completeLesson(s, it.lesson, t); }
   save(s); localStorage.setItem('md.heft.intro', '1'); location.reload();
 }
 
@@ -119,7 +121,7 @@ export async function checkWords({ pause = 12 } = {}) {
 
 /** 手帐：第一屏、每个单元、每一条、每一课、四个目录、每个词，各画一遍查一次。先跑 seed()。 */
 export async function checkBook({ pause = 60 } = {}) {
-  const { UNITS, nodesOf, PLAN, lessonOf } = await import('../heft/js/graph.js'), undo = still(), play = HTMLMediaElement.prototype.play, out = []; let n = 0;
+  const { UNITS, nodesOf, PLAN, lessonOf } = await import('../heft/js/graph.js'), undo = still(), play = HTMLMediaElement.prototype.play, out = [], stopErr = errors(out); let n = 0;
   HTMLMediaElement.prototype.play = () => Promise.reject(new Error('排版检查时不放声音'));
   const ls = Object.keys(PLAN).map(Number), e = encodeURIComponent;
   const pages = ['', ...UNITS.map(u => `u/${u.n}`), ...['gm', 'wd', 'pr', 'tp'].map(k => `i/${k}`), 'c/0', 'c/1', 'c/2', 't/1', 't/2', 't/3', 't/4', ...ls.map(k => `l/${k}`), ...ls.flatMap(k => nodesOf(k).map(x => `p/${e(x.id)}`)), ...ls.flatMap(k => (lessonOf(k)?.words || []).map((_, i) => `w/${k}/${i}`)), 's/9/listen', 's/9/cards/', 's/12/dict', 's/12/shadow'];
@@ -133,6 +135,6 @@ export async function checkBook({ pause = 60 } = {}) {
       const body = page.querySelector('.hf-body');
       for (let y = 0; ; y += body.clientHeight - 40) { body.scrollTop = y; for (const b of inspect(page, true)) out.push(`${h || '第一屏'}  ${b}`); if (y + body.clientHeight >= body.scrollHeight - 2) break; }
     }
-  } finally { undo(); HTMLMediaElement.prototype.play = play; location.hash = '#/'; }
+  } finally { stopErr(); undo(); HTMLMediaElement.prototype.play = play; location.hash = '#/'; }
   return { width: innerWidth, screens: n, bad: [...new Set(out)] };
 }

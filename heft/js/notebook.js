@@ -183,7 +183,7 @@ function point(app, s, id) {
     ${on ? bodyOf(x) : '<p class="none">还没学</p>'}
     ${from.length || to.length ? `<div class="lks">${side(from, '先学过')}${side(to, '接着学')}</div>` : ''}`,
     foot: on && n ? `<a class="md-btn wide" href="${link('drill', id)}">${x.pack ? '配对' : `练 ${n} 题`}</a>` : '' });
-  if (x.c?.table) bindBody(pg.bd, [x.c.table]); if (x.c?.mouths) bindMouth(pg.bd, x.c.mouths);
+  if (x.c?.table) bindBody(pg.bd, [x.c.table]); if (on && x.c?.mouths) bindMouth(pg.bd, x.c.mouths);
 }
 function crib(app, s, i) { const x = cribs(s)[i]; if (!x?.got) return index(app, s, 'pr'); const pg = leaf(app, { back: link('i', 'pr'), label: '发音', cls: 'cr', body: cribHtml(x) }); bindCrib(pg.bd, x); }
 function unitTable(app, s, n) {
