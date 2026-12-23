@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STORY_LESSONS, STORY_UNIT_SUMMARIES } from '../data/story-lessons.js';
 import { blank, needsIntro, exportCode, importCode, course, today, reviewQueue, findItem, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, dayNum, CARD_GAPS } from '../heft/js/store.js';
-import { buildLesson, buildQuiz, buildReview, rulerOf, correct, closest, pieces, entry, sameText, clozeAt, quizOutcome, albumOf } from '../heft/js/flow.js';
+import { execFileSync } from 'node:child_process';
+import { spotAt, keyLine, keyGaps, buildLesson, buildQuiz, buildReview, rulerOf, correct, closest, pieces, entry, sameText, clozeAt, quizOutcome, albumOf } from '../heft/js/flow.js';
 
 const DAY = 86400000, T0 = new Date(2026, 10, 12, 9).getTime();
 const L1 = STORY_LESSONS[1];
@@ -295,4 +296,41 @@ test('手帐页：学到哪亮到哪；语法 29 个点，小贴士按发音 / �
   rateCard(s, key, true, T0 + 8 * DAY);
   assert.equal(albumOf(s).count.weak, 0);
   assert(a.units.slice(1).every(u => u.lessons.every(x => !x.got && (x.plan || x.n === 30))));
+});
+
+test('应用引用的每个本地文件都在仓库里（2026-11-15 清理时误删过录音文件，本机有、线上没有，开口题一直评不了分）', async () => {
+  const { readFileSync } = await import('node:fs');
+  const tracked = new Set(execFileSync('git', ['-c', 'core.quotepath=off', 'ls-files'], { encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n'));
+  const { posix } = await import('node:path');
+  const seen = new Set(), todo = ['heft/js/app.js', 'heft/index.html'];
+  while (todo.length) {
+    const f = todo.pop(); if (seen.has(f)) continue; seen.add(f);
+    assert.ok(tracked.has(f), `${f} 没进仓库，线上会找不到`);
+    if (!/\.(js|html)$/.test(f)) continue;
+    const s = readFileSync(f, 'utf8');
+    const re = f.endsWith('.html') ? /(?:src|href)="(?!https?:|data:|#)([^"#]+)"/g : /(?:from|import|import\(|new URL\()\s*['"](\.{1,2}\/[^'"]+)['"]/g;
+    for (const m of s.matchAll(re)) { const g = posix.join(posix.dirname(f), m[1].split('?')[0]); if (!g.endsWith('/')) todo.push(g); }
+  }
+  assert.ok(seen.has('js/pcm-capture-worklet.js'), '要能查到录音文件');
+});
+
+test('暂停后从原处接着放：时间换算成第几句、句内第几秒；放到头回到开头', () => {
+  assert.deepEqual(spotAt([2, 3, 4], 0), { i: 0, offset: 0 });
+  assert.deepEqual(spotAt([2, 3, 4], 3.5), { i: 1, offset: 1.5 });
+  assert.deepEqual(spotAt([2, 3, 4], 5), { i: 2, offset: 0 });
+  assert.deepEqual(spotAt([2, 3, 4], 9), { i: 0, offset: 0 });
+});
+
+test('只写重点词：每一屏都有空可填，不重复同一句；换不出来才跳过', () => {
+  for (const l of STORY_LESSONS.filter(l => l.lines)) {
+    const got = l.dictation.map(i => keyLine(l, i)), real = got.filter(i => i != null);
+    real.forEach(i => assert.ok(keyGaps(l, i).length, `${l.id} 第 ${i} 句没有重点词`));
+    assert.equal(new Set(real).size, real.length, `${l.id} 重复听写同一句`);
+    assert.ok(real.length >= 3, `${l.id} 只剩 ${real.length} 句`);
+  }
+});
+
+test('再听一遍只放答案那几句：每道听力题都写了 from，下标有效', () => {
+  for (const l of STORY_LESSONS.filter(l => l.lines)) for (const q of [l.listenQuestion, ...(l.listenMore || [])]) assert.ok(q.from?.length && q.from.every(i => l.lines[i]), `${l.id}/${q.id}`);
+  for (const u of STORY_UNIT_SUMMARIES) for (const q of u.quiz.questions) assert.ok(q.from?.length && q.from.every(i => u.quiz.listen.lines[i]), `unit-${u.unit}/${q.id}`);
 });

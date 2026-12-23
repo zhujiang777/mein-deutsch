@@ -3,9 +3,10 @@
 // 界面上只写“要做什么”，不写教学法说明、安慰或提示性废话。
 import { STORY_CAST, STORY_LESSONS, rowSay, drillSay } from '../../data/story-lessons.js';
 import { avatar, key, q, tick, seal, hydrate, NAME, picOf, ico } from './art.js';
-import { play, playLine, playWord, playUrl, stop, duration, sayOf, sfx, position } from './audio.js';
+import { play, playLine, playWord, playUrl, stop, duration, sayOf, sfx } from './audio.js';
+import { player, timelineHtml, controlsHtml, mmss } from './player.js';
 import { canRecord, record, score, whyFailed } from './speech.js';
-import { correct, pieces, entry, sameText, clozeAt } from './flow.js';
+import { correct, pieces, entry, sameText, keyGaps, keyLine } from './flow.js';
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -34,9 +35,9 @@ export function wordEntry(de, zh, size = 's') {
 }
 /** 大词条一行放不下（如 kommen aus …）就收小字号保持一行：折成两行时荧光笔只会画在第二行。 */
 export function fitEntry(root) {
-  root.querySelectorAll('.md-entry.l .md-lm').forEach(lm => {
+  root.querySelectorAll('.md-entry.l .md-lm, .hf-kk.front .md-lm').forEach(lm => {
     const hl = lm.querySelector('.md-hl'); let size = 40;
-    while (hl && hl.offsetHeight > (size + 10) * 1.4 && size > 24) { size -= 2; lm.style.fontSize = `${size}px`; lm.style.lineHeight = `${size + 10}px`; }
+    while (hl && (hl.offsetHeight > (size + 10) * 1.4 || lm.scrollWidth > lm.clientWidth + 1 || lm.getBoundingClientRect().right > innerWidth) && size > 22) { size -= 2; lm.style.fontSize = `${size}px`; lm.style.lineHeight = `${size + 10}px`; }
   });
 }
 /** 点 data-act 的统一入口。 */
@@ -74,52 +75,34 @@ RENDER.word = ({ lesson, step, body, foot, next }) => {
 
 /* ---------- 带着一个问题听全文 ---------- */
 export const TL_COLOR = { Lena: 'var(--illus-ochre)', Tom: 'var(--illus-sky)', Lin: 'var(--char-lin)', Krause: '#b9c7a4', Verk: '#eba595' };
-export const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+export { mmss };
 RENDER.listen = ctx => listenUI(ctx, { lesson: ctx.lesson, head: `<p class="hf-task">不看字幕，把这篇课文再听一遍</p><p class="hf-pre">听完回答：</p><p class="hf-qq">${esc(ctx.lesson.listenQuestion.prompt)}</p>` });
 /** 听一整段对话：只看谁在说，不给原文。lesson 只用到 lines 和 preview（预习词听到时闪一下）。 */
 export async function listenUI({ body, foot, next, flags }, { lesson, head }) {
   const speakers = [...new Set(lesson.lines.map(l => l.who))];
   const durs = await Promise.all(lesson.lines.map(l => duration(l.who, sayOf(l))));
-  const total = durs.reduce((a, b) => a + b, 0);
   body.innerHTML = `${head}
     <div class="hf-cast">${speakers.map(w => `<div class="c" data-who="${w}">${avatar(w)}<span>${NAME[w]}</span><b style="background:${TL_COLOR[w]}"></b></div>`).join('')}</div>
     <p class="hf-flash" aria-live="polite"></p>
-    <div class="hf-tl"><div class="bar">${lesson.lines.map((l, i) => `<i style="flex:${durs[i]};background:${TL_COLOR[l.who]}"></i>`).join('')}<u></u></div>
-      <div class="t"><span class="now">0:00</span><span>${mmss(total)}</span></div></div>
-    <div class="hf-ctl">${key('a-slow', { label: '慢速', act: 'slow', r: 4 })}${key('a-spk', { label: '播放', act: 'toggle', r: -5 })}</div>`;
-  const cast = [...body.querySelectorAll('.hf-cast .c')], bar = body.querySelector('.hf-tl u'), nowEl = body.querySelector('.now'), flash = body.querySelector('.hf-flash');
-  const toggle = body.querySelector('[data-act=toggle]');
-  let playing = false, slow = false, run = 0;
-  const setToggle = on => { toggle.dataset.k = on ? 'a-pause' : 'a-spk'; toggle.innerHTML = on ? '暂停' : '播放'; hydrate(toggle.parentNode); };
-  // 游标跟着声音匀速走：每一帧按「前面几句的总长 + 这一句放到第几秒」算位置
-  const starts = durs.map((_, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
-  const at = t => { bar.style.width = `${Math.min(100, t / total * 100)}%`; nowEl.textContent = mmss(t); };
-  let cur = -1;
-  const tick = () => { if (!body.isConnected) return; if (cur >= 0) at(starts[cur] + Math.min(durs[cur], position())); requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-  const paint = (i) => {
-    cast.forEach(c => c.classList.toggle('on', i >= 0 && c.dataset.who === lesson.lines[i]?.who));
-    cur = i;
-    const pv = i >= 0 && (lesson.preview || []).find(p => p.line === i);
-    flash.innerHTML = pv ? `<span class="md-hl ${hlClass(pv.de)}">${esc(pv.de)}</span>` : '';
-  };
-  async function start(from = 0) {
-    const mine = ++run; playing = true; setToggle(true);
-    for (let i = from; i < lesson.lines.length; i++) {
-      paint(i);
-      const ok = await playLine(lesson.lines[i], { slow });
-      if (mine !== run) return;
-      if (!ok) { playing = false; setToggle(false); return; }
-    }
-    playing = false; setToggle(false); paint(-1); at(total);
-    flags.heard = true; foot('回答问题', next);
-  }
-  acts(body, {
-    toggle: () => { if (playing) { run++; playing = false; stop(); setToggle(false); cur = -1; at(0); } else start(0); },
-    slow: b => { slow = !slow; b.classList.toggle('on', slow); if (playing) { run++; stop(); start(0); } },
+    ${timelineHtml(lesson.lines, durs, TL_COLOR)}${controlsHtml()}`;
+  const cast = [...body.querySelectorAll('.hf-cast .c')], flash = body.querySelector('.hf-flash'), toggle = body.querySelector('[data-act=toggle]');
+  const p = player({
+    body, lines: lesson.lines, durs,
+    onToggle: on => setToggle(toggle, on),
+    onLine: (i, playing) => {
+      cast.forEach(c => c.classList.toggle('on', playing && c.dataset.who === lesson.lines[i]?.who));
+      const pv = playing && (lesson.preview || []).find(x => x.line === i);
+      flash.innerHTML = pv ? `<span class="md-hl ${hlClass(pv.de)}">${esc(pv.de)}</span>` : '';
+    },
+    onEnd: () => { flags.heard = true; foot('回答问题', next); },
   });
+  acts(body, p);
   foot('回答问题', next, { off: !flags.heard });
 }
+/** 播放键在「播放 / 暂停」之间换。 */
+export const setToggle = (b, on) => { b.dataset.k = on ? 'a-pause' : 'a-spk'; b.innerHTML = on ? '暂停' : '播放'; hydrate(b.parentNode); };
+/** 「再听一遍」只放答案所在的那几句（题目里的 from）；没写 from 就整篇重放。 */
+export async function replayLines(lines, from) { for (const i of from || lines.keys()) if (!await playLine(lines[i])) return; }
 
 /* ---------- 选择题（听后答题、练习、听音选） ---------- */
 export function choiceUI({ body, foot, next, result }, { ex, head, after = '', replay }) {
@@ -148,9 +131,8 @@ const promptHtml = p => p.includes('___') ? `<p class="hf-fill">${esc(p).replace
 
 RENDER.listenQ = ctx => {
   const { lesson } = ctx, q = ctx.step.q || lesson.listenQuestion;
-  const all = async () => { for (const l of lesson.lines) if (!await playLine(l)) return; };
   choiceUI(ctx, {
-    ex: q, replay: all,
+    ex: q, replay: () => replayLines(lesson.lines, q.from),
     head: `<p class="hf-task">听完回答：</p><p class="hf-qq">${esc(q.prompt)}</p>`,
     after: `<p class="hf-again">${key('a-spk', { cls: 's', act: 'replay', label: '再听一遍', r: -4 })}</p>`,
   });
@@ -199,7 +181,9 @@ function tableHtml(table, on) {
 export const cellKey = d => `${d.row}:${d.col || 1}`;
 export function buildTbl(c, lit, { full = false, flash = -1, grow = false } = {}) {
   const t = c.table, cols = t.head.length - 1;
-  return `<div class="md-tbl build hf-tbl hf-btbl" style="--cols:${cols}"><div class="r hd"><span></span>${t.head.slice(1).map(h => `<span>${esc(h)}</span>`).join('')}<span></span></div>${t.rows.map((r, i) => {
+  // 行名那一列按最长的行名留宽（一个汉字算两格），剩下的地方都给德语
+  const lab = Math.max(4, ...t.rows.map((r, i) => [...(t.labels?.[i] ?? r[0])].reduce((n, ch) => n + (/[\u4e00-\u9fff]/.test(ch) ? 2 : 1), 0)));
+  return `<div class="md-tbl build hf-tbl hf-btbl" style="--lab:${lab};--cols:${cols}"><div class="r hd"><span></span>${t.head.slice(1).map(h => `<span>${esc(h)}</span>`).join('')}<span></span></div>${t.rows.map((r, i) => {
     const on = r.slice(1).map((_, k) => lit.has(`${i}:${k + 1}`));
     return `<div class="r ${on.some(Boolean) ? 'lit' : 'off'} ${i === flash ? 'flash' : ''} ${grow && !on.some(Boolean) ? 'grow' : ''}"><span class="p">${esc(t.labels?.[i] ?? r[0])}</span>${r.slice(1).map((v, k) => `<span class="v">${on[k] ? `<span class="md-hl ${t.labels ? hlClass(v) : 'word'}">${esc(v)}</span>` : full ? esc(v) : ''}</span>`).join('')}${key('a-spk', { cls: 's', act: 'row', aria: '听这一行', r: i % 2 ? 3 : -4 }).replace('data-act="row"', `data-act="row" data-row="${i}"`)}</div>`;
   }).join('')}</div>`;
@@ -511,20 +495,16 @@ function typing({ body, foot, next, result }, { task, target, zh, say, opt = '' 
 const KEYS_KEY = 'md.heft.dictKeys';
 const keysOn = () => { try { return localStorage.getItem(KEYS_KEY) === '1'; } catch { return false; } };
 const CHECK_SVG = '<svg viewBox="0 0 26 24"><path d="M3 13.5c2.4 1.6 4.4 3.8 6 6.5C13 12 17.6 6.6 23.5 3" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-/** 这一句里要挖的空：重点词在句中的位置，从左到右、互不重叠。 */
-export function keyGaps(lesson, i) {
-  const de = lesson.lines[i].de, out = [];
-  for (const w of lesson.words.filter(w => w.line === i)) { const c = clozeAt(de, w.form); if (c && !out.some(o => c.at < o.at + o.len && o.at < c.at + c.len)) out.push(c); }
-  return out.sort((a, b) => a.at - b.at);
-}
 RENDER.dictate = ctx => {
-  const line = ctx.lesson.lines[ctx.step.i], gaps = keyGaps(ctx.lesson, ctx.step.i);
   const draw = () => {
-    const on = keysOn(), box = document.createElement('div');
+    // 只写重点词时，没有重点词的句子换成有重点词的一句；换不出来就跳过这一屏
+    const on = keysOn(), i = on ? keyLine(ctx.lesson, ctx.step.i) : ctx.step.i;
+    if (i == null) return ctx.next();
+    const line = ctx.lesson.lines[i], gaps = keyGaps(ctx.lesson, i), box = document.createElement('div');
     ctx.body.replaceChildren(box);
     const opt = `<button type="button" class="md-paper sx-zh ${on ? 'on' : ''}" aria-pressed="${on}" data-act="keys"><span class="bx">${CHECK_SVG}</span>只写重点词</button>`;
     const c = { ...ctx, body: box }, say = slow => playLine(line, { slow });
-    if (on && gaps.length) gapTyping(c, { line, gaps, opt, say });
+    if (on) gapTyping(c, { line, gaps, opt, say });
     else typing(c, { task: '听写这一句', target: line.de, zh: line.zh, say, opt });
     hydrate(box);
     box.querySelector('[data-act=keys]').addEventListener('click', () => { try { localStorage.setItem(KEYS_KEY, on ? '0' : '1'); } catch { /* 记不住就算了 */ } stop(); draw(); });

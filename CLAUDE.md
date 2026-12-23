@@ -4,7 +4,7 @@
 - 只能在宪法定下的主线内改进，不得自行提出或实施换主线；要换须用户拍板并修改宪法。
 - 按要做的事再读对应的文档：
   - 写或改课程内容：`docs/course-authoring.md`（规则和流程）+ `docs/course-outline.md`（第 8–30 课逐课大纲）；字段查 `docs/schema.md`；草稿样板 `docs/examples/unit-2-draft.md`
-  - 做界面、画插画：`docs/design.md`
+  - 做界面、画插画：`docs/design.md`。凡是 UI / UX 设计（新画面、改版、动效、排版优化），先调用 `oil-ui-pro` 这个 skill 再动手；它的建议和产品宪法、`docs/design.md` 冲突时，以项目文档为准
   - 改代码、预览、发布：`docs/engineering.md`
 - 不知道接下来做什么：看 `docs/roadmap.md`（待办清单）。做完一项就勾掉；每次收工更新它最上面的“现在该做的三件事”。
 - 开发时要节约 token 使用量。

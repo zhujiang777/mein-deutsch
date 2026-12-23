@@ -191,6 +191,37 @@ export function clozeAt(lineDe, form) {
   const f = form.replace(/[?!.…]+$/, ''), at = low(lineDe).indexOf(low(f));
   return at < 0 ? null : { at, len: f.length };
 }
+/** 这一句里要挖的空：重点词在句中的位置，从左到右、互不重叠。 */
+export function keyGaps(lesson, i) {
+  const de = lesson.lines[i].de, out = [];
+  for (const w of lesson.words.filter(w => w.line === i)) { const c = clozeAt(de, w.form); if (c && !out.some(o => c.at < o.at + o.len && o.at < c.at + c.len)) out.push(c); }
+  return out.sort((a, b) => a.at - b.at);
+}
+/**
+ * 「只写重点词」时听写第 i 句该换成哪一句：有重点词的照旧；没有的换成离它最近、没被听写用过的有重点词的一句；换不出来返回 null（跳过）。
+ */
+export function keyLine(lesson, i) {
+  const has = k => keyGaps(lesson, k).length > 0;
+  if (has(i)) return i;
+  const used = new Set(lesson.dictation.filter(has));
+  for (const d of lesson.dictation.filter(k => !has(k))) {
+    const pick = lesson.lines.map((_, k) => k).filter(k => has(k) && !used.has(k)).sort((a, b) => Math.abs(a - d) - Math.abs(b - d) || a - b)[0] ?? null;
+    if (d === i) return pick;
+    if (pick != null) used.add(pick);
+  }
+  return null;
+}
+/* ---------- 播放整段课文 ---------- */
+/** 每一句从第几秒开始。 */
+export const startsOf = durs => durs.map((_, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
+/** 第 t 秒落在哪一句、这一句里的第几秒。到头了就回到开头。 */
+export function spotAt(durs, t) {
+  const starts = startsOf(durs), total = durs.reduce((a, b) => a + b, 0);
+  if (!(t > 0) || t >= total - 0.05) return { i: 0, offset: 0 };
+  const i = starts.findLastIndex(x => x <= t);
+  return { i, offset: t - starts[i] };
+}
+
 /**
  * 小测结果：每条“现在你能”过没过。它名下的题有一道答错就算没过（评分连不上记的是 null，不算错）。
  * 返回 [{ text, failed: [没过的步骤下标], model: 这一条的示范句 }]。

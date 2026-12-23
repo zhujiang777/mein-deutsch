@@ -1,9 +1,10 @@
 // 第 0 课的小站、隔天复习、单元总表与小测。约定和 screens.js 一样；对照原型：
 // 复习卡 lab/ds-explore/round13/i-grammatik.html · 泛读/字母表/读音组/门铃 round16/l-chosen.html · 总表与小测 round15/k-chosen.html
 import { STORY_LESSONS, rowSay, plainWord } from '../../data/story-lessons.js';
-import { RENDER, EX, esc, lower, row, wordEntry, acts, choiceUI, listenUI, hlClass, fitEntry, TL_COLOR, mmss, mark } from './screens.js';
+import { RENDER, EX, esc, lower, row, wordEntry, acts, choiceUI, listenUI, hlClass, fitEntry, TL_COLOR, mark, setToggle, replayLines } from './screens.js';
+import { player, timelineHtml, controlsHtml } from './player.js';
 import { key, q, tick, seal, hydrate, picOf, avatar, NAME } from './art.js';
-import { play, playLine, playWord, sfx, stop, duration, sayOf, position } from './audio.js';
+import { play, playLine, playWord, sfx, duration, sayOf } from './audio.js';
 import { pieces, entry, clozeAt, quizOutcome } from './flow.js';
 
 const artDe = de => { const e = entry(de); return `${e.art ? `<em class="md-art ${e.art}">${e.art}</em> ` : ''}${esc(e.lemma)}`; };
@@ -37,7 +38,7 @@ RENDER.rvCard = async ({ step, body, foot, foot3, next, result }) => {
     playLine(lesson.lines[word.line]);
   };
   body.innerHTML = `<p class="hf-task">想一想是什么意思</p><div class="hf-kk front"><span class="md-tape"></span>${lemmaHtml(entry(word.de))}</div>`;
-  hydrate(body);
+  hydrate(body); fitEntry(body);
   acts(body, wordActs(lesson, word));
   const pick = r => () => { result(r); sfx('tap'); back(); };
   foot3([['认识', pick(true)], ['模糊', pick('fuzzy')], ['不认识', pick(false)]]);
@@ -146,21 +147,31 @@ RENDER.stop = ctx => {
 
 /* ---------- 单元总表：这个单元零散学到的变位收成一整张 ---------- */
 RENDER.unitTable = ({ unit, body, foot, next }) => {
-  const heads = unit.tables.flatMap(t => t.head.slice(1));
-  const rows = unit.tables[0].rows.map((r, i) => [r[0], ...unit.tables.flatMap(t => t.rows[i].slice(1))]);
-  const labels = unit.tables[0].labels; // 冠词表：行名是阳性 / 阴性 / 中性，一格是“冠词 + 名词”，冠词按这一行的性上色
-  // 哪几行是这个单元的课文里没点亮过、在总表里第一次见的（课里的表不按人称排时，总表自己写 fresh）
+  // 行头一样的几张表并成一张（sein + kommen 都按人称排）；行头不同的（按性排的 mein、按人称排的 haben）各画各的
+  const groups = [];
+  for (const t of unit.tables) {
+    const id = JSON.stringify([t.labels || null, t.rows.map(r => r[0])]), g = groups.find(x => x.id === id);
+    if (g) g.tables.push(t); else groups.push({ id, tables: [t] });
+  }
+  // 哪几行是这个单元的课文里没点亮过、在总表里第一次见的（课里的表不按人称排时，总表自己写 fresh；分成几张表时写在各张表上）
   const seen = new Set();
   STORY_LESSONS.filter(l => l.unit === unit.unit).forEach(l => (l.cards || []).forEach(c => (c.on || []).forEach(i => seen.add(i))));
-  const cell = (v, h, i) => { if (labels) { const [a, ...rest] = v.split(' '); return `<span class="md-hl ${['der', 'die', 'das'][i] || 'word'}">${esc(a)}</span> ${esc(rest.join(' '))}`; } const stem = h.endsWith('en') && h !== 'sein' ? h.slice(0, -2) : ''; return stem && v.startsWith(stem) ? `${esc(stem)}<span class="md-hl word">${esc(v.slice(stem.length))}</span>` : esc(v); };
-  body.innerHTML = `<h2 class="hf-gname sm">${heads.map(esc).join(' · ')}</h2><p class="md-rule">${esc(unit.rule || '')}</p>
-    <div class="md-unit hf-unit" style="--cols:${heads.map((h, c) => `${Math.max(h.length, ...rows.map(r => r[c + 1].length))}fr`).join(' ')}">
+  const rowsOf = [];
+  const draw = ({ tables }) => {
+    const heads = tables.flatMap(t => t.head.slice(1)), rows = tables[0].rows.map((r, i) => [r[0], ...tables.flatMap(t => t.rows[i].slice(1))]);
+    const labels = tables[0].labels, fresh = tables[0].fresh || unit.fresh; // 冠词表：行名是阳性 / 阴性 / 中性，一格是“冠词 + 名词”，冠词按这一行的性上色
+    const cell = (v, h, i) => { if (labels) { const [a, ...rest] = v.split(' '); return `<span class="md-hl ${['der', 'die', 'das'][i] || 'word'}">${esc(a)}</span> ${esc(rest.join(' '))}`; } const stem = h.endsWith('en') && h !== 'sein' ? h.slice(0, -2) : ''; return stem && v.startsWith(stem) ? `${esc(stem)}<span class="md-hl word">${esc(v.slice(stem.length))}</span>` : esc(v); };
+    rowsOf.push(...rows);
+    return `<div class="md-unit hf-unit" style="--cols:${heads.map((h, c) => `${Math.max(h.length, ...rows.map(r => r[c + 1].length))}fr`).join(' ')}">
       <div class="h"><span></span><span></span>${heads.map(h => `<span>${esc(h)}</span>`).join('')}<span></span></div>
-      ${rows.map((r, i) => `<div class="r">${(unit.fresh ? !unit.fresh.includes(i) : seen.has(i)) ? '<span></span>' : '<span class="tag">新</span>'}<span class="p">${esc(labels?.[i] ?? r[0])}</span>${r.slice(1).map((v, c) => `<span>${cell(v, heads[c], i)}</span>`).join('')}${key('a-spk', { cls: 's', act: 'row', aria: '听这一行', r: i % 2 ? 3 : -4 })}</div>`).join('')}</div>
+      ${rows.map((r, i) => `<div class="r">${(fresh ? !fresh.includes(i) : seen.has(i)) ? '<span></span>' : '<span class="tag">新</span>'}<span class="p">${esc(labels?.[i] ?? r[0])}</span>${r.slice(1).map((v, c) => `<span>${cell(v, heads[c], i)}</span>`).join('')}${key('a-spk', { cls: 's', act: 'row', aria: '听这一行', r: i % 2 ? 3 : -4 })}</div>`).join('')}</div>`;
+  };
+  body.innerHTML = `<h2 class="hf-gname sm">${unit.tables.flatMap(t => t.head.slice(1)).map(esc).join(' · ')}</h2><p class="md-rule">${esc(unit.rule || '')}</p>
+    ${groups.map(draw).join('')}
     <div class="md-note hf-newrows" ${unit.newRows.length ? '' : 'hidden'}><span class="md-tape"></span>${unit.newRows.map((r, i) => `<button type="button" data-act="nr" data-i="${i}"><b>${esc(r.de)}</b><small>${esc(r.zh)}</small></button>`).join('')}</div>`;
   let run = 0;
   acts(body, {
-    row: async b => { const mine = ++run, i = [...body.querySelectorAll('[data-act=row]')].indexOf(b); for (let c = 1; c < rows[i].length; c++) { if (mine !== run || !await playWord(rowSay(rows[i], c))) return; } },
+    row: async b => { const mine = ++run, r = rowsOf[[...body.querySelectorAll('[data-act=row]')].indexOf(b)]; for (let c = 1; c < r.length; c++) { if (mine !== run || !await playWord(rowSay(r, c))) return; } },
     nr: b => { run++; playWord(unit.newRows[+b.dataset.i].de); },
   });
   foot('继续', next, { arrow: true });
@@ -171,7 +182,7 @@ RENDER.quizListen = ctx => listenUI(ctx, { lesson: { lines: ctx.unit.quiz.listen
 EX.heardChoice = ctx => {
   const lines = ctx.unit.quiz.listen.lines;
   choiceUI(ctx, {
-    ex: ctx.step.ex, replay: async () => { for (const l of lines) if (!await playLine(l)) return; },
+    ex: ctx.step.ex, replay: () => replayLines(lines, ctx.step.ex.from),
     head: `<p class="hf-task">听完回答：</p><p class="hf-qq">${esc(ctx.step.ex.prompt)}</p>`,
     after: `<p class="hf-again">${key('a-spk', { cls: 's', act: 'replay', label: '再听一遍', r: -4 })}</p>`,
   });
@@ -200,20 +211,17 @@ const zhOn = () => { try { return localStorage.getItem(ZH_KEY) !== '0'; } catch 
 RENDER.watch = async ({ lesson, body, foot, next, flags }) => {
   const lines = lesson.lines, speakers = [...new Set(lines.map(l => l.who))];
   const durs = await Promise.all(lines.map(l => duration(l.who, sayOf(l))));
-  const starts = durs.map((_, i) => durs.slice(0, i).reduce((a, b) => a + b, 0)), total = durs.reduce((a, b) => a + b, 0);
   let zh = zhOn();
   body.classList.toggle('nozh', !zh);
   body.innerHTML = `<div class="sx-head"><p class="hf-task">听一遍</p>
       <button type="button" class="md-paper sx-zh ${zh ? 'on' : ''}" aria-pressed="${zh}" data-act="zh"><span class="bx"><svg viewBox="0 0 26 24"><path d="M3 13.5c2.4 1.6 4.4 3.8 6 6.5C13 12 17.6 6.6 23.5 3" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>中文</button></div>
     <div class="sx-cast">${speakers.map(w => `<div class="c" data-who="${w}">${avatar(w)}<span>${NAME[w]}</span><b style="background:${TL_COLOR[w]}"></b></div>`).join('')}</div>
     <div class="sx-sub" aria-live="polite"><div class="prev"></div><div class="cur" hidden></div></div>
-    <div class="sx-ctl"><div class="hf-tl"><div class="bar">${lines.map((l, i) => `<i style="flex:${durs[i]};background:${TL_COLOR[l.who]}"></i>`).join('')}<u></u></div>
-        <div class="t"><span class="now">0:00</span><span>${mmss(total)}</span></div></div>
-      <div class="hf-ctl">${key('a-slow', { label: '慢速', act: 'slow', r: 4 })}${key('a-spk', { label: '播放', act: 'toggle', r: -5 })}</div></div>`;
+    <div class="sx-ctl">${timelineHtml(lines, durs, TL_COLOR)}${controlsHtml()}</div>`;
   const $ = sel => body.querySelector(sel);
-  const cast = [...body.querySelectorAll('.sx-cast .c')], bar = $('.hf-tl u'), nowEl = $('.now'), toggle = $('[data-act=toggle]'), prevEl = $('.sx-sub .prev'), curEl = $('.sx-sub .cur');
-  let shown = -2, playing = false, slow = false, run = 0, at = 0, cur = -1;
-  function showLine(i) {
+  const cast = [...body.querySelectorAll('.sx-cast .c')], toggle = $('[data-act=toggle]'), prevEl = $('.sx-sub .prev'), curEl = $('.sx-sub .cur');
+  let shown = -2;
+  function showLine(i, playing) {
     cast.forEach(c => c.classList.toggle('on', playing && i >= 0 && i < lines.length && c.dataset.who === lines[i].who));
     if (i === shown) return;
     shown = i;
@@ -226,32 +234,15 @@ RENDER.watch = async ({ lesson, body, foot, next, flags }) => {
     curEl.classList.toggle('long', !!c && c.de.length > 44); sub.classList.remove('tight');
     if (c && curEl.getBoundingClientRect().bottom > sub.getBoundingClientRect().bottom + 1) sub.classList.add('tight');
   }
-  const setCursor = t => { bar.style.width = `${Math.min(100, t / total * 100)}%`; nowEl.textContent = mmss(t); };
-  const setToggle = on => { toggle.dataset.k = on ? 'a-pause' : 'a-spk'; toggle.innerHTML = on ? '暂停' : '播放'; hydrate(toggle.parentNode); };
-  const frame = () => { if (!body.isConnected) return; if (cur >= 0) setCursor(starts[cur] + Math.min(durs[cur], position())); requestAnimationFrame(frame); };
-  requestAnimationFrame(frame);
-  async function start(from) {
-    const mine = ++run; playing = true; setToggle(true);
-    for (let i = from; i < lines.length; i++) {
-      at = i; cur = i; showLine(i);
-      const ok = await playLine(lines[i], { slow });
-      if (mine !== run) return;
-      if (!ok) { playing = false; cur = -1; setToggle(false); return; }
-      await new Promise(r => setTimeout(r, 260)); // 两句之间留一口气
-      if (mine !== run) return;
-    }
-    playing = false; cur = -1; at = 0; setToggle(false); setCursor(total); cast.forEach(c => c.classList.remove('on'));
-    flags.heard = true; foot('继续', next, { arrow: true });
-  }
-  const halt = () => { run++; playing = false; cur = -1; stop(); };
-  acts(body, {
-    toggle: () => { if (playing) { halt(); setToggle(false); setCursor(starts[at]); showLine(at); } else start(at); }, // 暂停后从这一句开头接着放
-    slow: b => { slow = !slow; b.classList.toggle('on', slow); if (playing) { halt(); start(at); } },
-    zh: b => { zh = !zh; b.classList.toggle('on', zh); b.setAttribute('aria-pressed', zh); body.classList.toggle('nozh', !zh); try { localStorage.setItem(ZH_KEY, zh ? '1' : '0'); } catch { /* 记不住就算了 */ } },
+  const p = player({
+    body, lines, durs, gap: 260, // 两句之间留一口气
+    onToggle: on => setToggle(toggle, on),
+    onLine: (i, playing) => { if (i < 0) cast.forEach(c => c.classList.remove('on')); else showLine(i, playing); },
+    onEnd: () => { flags.heard = true; foot('继续', next, { arrow: true }); },
   });
-  $('.hf-tl').addEventListener('click', e => { // 点时间线跳到那一句
-    const r = $('.hf-tl .bar').getBoundingClientRect(), i = Math.max(0, starts.findLastIndex(x => x <= (e.clientX - r.left) / r.width * total));
-    if (playing) { halt(); start(i); } else { at = i; showLine(i); setCursor(starts[i]); }
+  acts(body, {
+    ...p,
+    zh: b => { zh = !zh; b.classList.toggle('on', zh); b.setAttribute('aria-pressed', zh); body.classList.toggle('nozh', !zh); try { localStorage.setItem(ZH_KEY, zh ? '1' : '0'); } catch { /* 记不住就算了 */ } },
   });
   foot('继续', next, { arrow: true, off: !flags.heard });
 };

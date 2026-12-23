@@ -7,7 +7,7 @@
 - 纯静态网页，原生 ES Modules，没有构建步骤。部署在 GitHub Pages（`main` 分支根目录），根地址跳到 `heft/`。
 - 线上：第 0–13 课、第 1–4 单元总表和小测。进度表共 30 课。
 - 学习进度只存在这台手机的浏览器里（`localStorage` 的 `md.heft.v1`），清缓存就没了。
-- 发音评分走 `worker/`（Cloudflare Worker → Azure Speech）。评分连不上时自动退回“听原声 / 听我的”，不卡课。目前卡在作者的 Azure 账户上，等他那边恢复。
+- 发音评分走 `worker/`（Cloudflare Worker → Azure Speech）。评分连不上时自动退回“听原声 / 听我的”，不卡课。2026-12-23 查明：线上一直录不到评分用的声音，是缺了 `js/pcm-capture-worklet.js`，已补回；补回后再看 Azure 账户通不通。
 
 ## 文件地图
 
@@ -23,6 +23,7 @@
 | `heft/js/album.js` | 「手帐」页 |
 | `heft/js/art.js`、`art-lessons.js`、`sprites*.js`、`mouth-sprites.js` | 头像、贴纸、封面场景、图标、口型图（见 `docs/design.md`） |
 | `heft/js/audio.js` | 播放录音、音效 |
+| `heft/js/player.js` | 整段课文的播放器：暂停续播、拖动、慢速（带字幕听和盲听共用） |
 | `heft/css/` | `tokens.css`、`ds.css` 是设计系统拷贝；`heft.css` 是应用自己的 |
 | `js/` | 录音和发音评分（应用共用） |
 | `audio/story/` | 录音文件和清单 `manifest.json` |
@@ -52,11 +53,24 @@ python3 -m http.server 8423 --bind 127.0.0.1
 
 要造一份学习进度来看后面的课：在页面里 `import('./js/store.js')`，用 `completeLesson` / `completeDay1` / `completeQuiz` 往前推，再 `save`。清空用 `localStorage.removeItem('md.heft.v1')`。
 
+## 排版检查（每次上线前必跑）
+
+在本机预览里把窗口调到 412 和 360 宽，各跑一遍：
+
+```js
+const { seed } = await import('/tools/layout-check.js'); seed();            // 造一份“全部学完”的进度并刷新（会盖掉本机进度）
+const { check } = await import('/tools/layout-check.js'); await check();    // 逐屏查溢出、字压字、中文竖排、被底部按钮挡住
+```
+
+查不到答完题之后、录完音之后的画面和手帐页，这些要自己看。
+
+**预览要用从仓库导出的干净副本**，不要直接用项目文件夹：文件夹里有 OneDrive 同步回来的旧文件，会掩盖“线上缺文件”（2026-11-15 误删录音文件就是这样漏掉的，评分坏了一个多月）。`git add` 之后 `git checkout-index -a --prefix=<临时目录>/`，在那里起服务。
+
 ## 发布步骤
 
 **提交和推送都要作者明确说了才做。** 每次推送前都问。
 
-1. `npm test` 全绿。
+1. 测试全绿：`node --test $(git ls-files tests | grep '\.test\.mjs$')`（`npm test` 会带上本机残留的旧测试）。
 2. 改过 `heft/` 下的 js 或 css：把 `heft/index.html` 里所有 `?v=N` 一起加 1。
 3. 提交（提交说明用中文，说清对学习的人来说变了什么）。
 4. 推到 `main`，等 Pages 发布完：
@@ -71,6 +85,7 @@ python3 -m http.server 8423 --bind 127.0.0.1
 
 - 一人一声，声音名字写在 `data/story-lessons.js` 的 `STORY_CAST`；念单词用 `WORD_VOICE` 那个角色的声音。
 - 改了任何要念的德语：`node tools/voice-script.mjs`，再 `python3 tools/gen_story_audio.py`（只补缺的；`--dry` 先看条数和额度，`--redo <id>` 重录一条，`--role <角色>` 重录一个角色）。
+- 录完跑一次 `python3 tools/level_audio.py`：把每条录音调到一样响（不重新压缩，音质和大小不变）。
 - **密钥只在本机的一个文件里，不进仓库，也不出现在对话里。** 评分服务的访问码和 Azure 的密钥同样只由作者自己填。
 - 新角色的声音从作者声音库里现成的德语声音里挑，名字要和库里一致。
 
@@ -86,7 +101,7 @@ python3 -m http.server 8423 --bind 127.0.0.1
 
 | 事 | 状态 |
 |---|---|
-| 发音评分 | 等作者的 Azure 账户恢复后重测 |
+| 发音评分 | 补回录音文件上线后，作者在手机上重测 |
 | 动效手感（封面翻开、翻页、拖拽） | 留到做 App 时用真机一起调，之前不零散改 |
 | 进度只在本机 | 做 App 时加账号和同步；在那之前给外人试用要先有备份办法 |
 | 矮屏（高度 640 左右） | 手帐页要稍微滚动才看全 |

@@ -32,8 +32,8 @@ export async function duration(voice, text) {
   return manifest[await audioId(voice, text)] || Math.max(1, text.length * 0.075);
 }
 
-/** 正在放的这条录音放到第几秒了（按录音本身的时间算，慢速不影响）。 */
-export const position = () => player ? player.currentTime : 0;
+/** 正在放的这条录音放到第几秒了（按录音本身的时间算，慢速不影响）。没有在放的返回 null。 */
+export const position = () => player ? player.currentTime : null;
 
 export function stop() {
   token++;
@@ -42,10 +42,10 @@ export function stop() {
 }
 
 /**
- * 播放一条。返回 Promise<boolean>：true = 播完了，false = 被打断或放不出来。
+ * 播放一条。返回 Promise<boolean>：true = 播完了，false = 被打断或放不出来。from：从这条录音的第几秒开始。
  * 没有录音文件时（开发阶段）退回浏览器自带的德语朗读，正式配音生成后不会走到这里。
  */
-export async function play(voice, text, { slow = false } = {}) {
+export async function play(voice, text, { slow = false, from = 0 } = {}) {
   stop();
   const mine = ++token;
   await loadManifest();
@@ -55,6 +55,7 @@ export async function play(voice, text, { slow = false } = {}) {
   return new Promise(resolve => {
     const a = player = new Audio(new URL(`${id}.mp3`, BASE));
     a.playbackRate = slow ? SLOW : 1; a.preservesPitch = true;
+    if (from > 0) { a.currentTime = from; a.onloadedmetadata = () => { if (Math.abs(a.currentTime - from) > 0.3) a.currentTime = from; }; }
     a.onended = () => resolve(mine === token);
     a.onerror = () => resolve(false);
     a.onpause = () => { if (!a.ended) resolve(false); };

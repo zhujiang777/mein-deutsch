@@ -79,7 +79,7 @@
 | `lines[].who` | 说话人，必须是 `STORY_CAST` 的键；音频按“角色 + 句子”生成 |
 | `lines[].say` | ? 念出来的字和显示的字不一样时填（拼字母、数字、被打断的半句） |
 | `preview` | 预习词 4–6 个：`{ de, zh, line, pic }`，`line` 是这个词出现在第几句（听到那句时亮出来），`pic` 是图标名 |
-| `listenQuestion` | 听前问题（选择题）。`key` 是答案落在第几个预习词上 |
+| `listenQuestion` | 听前问题（选择题）。`key` 是答案落在第几个预习词上；`from` 是答案在哪几句（下标数组），「再听一遍」只放那几句，`listenMore` 和小测的 `heardChoice` 也要写 |
 | `listenMore` | ? 盲听之后追加的第 2、3 道理解题（选择题数组），一题一屏 |
 | `retell` | ? 复述哪几句（下标数组）。不写 = 我的每句台词；整篇都是我说的独白课要写，挑 4–6 句 |
 | `words` | 进复习的重点词 5–8 个：`{ id?, de, zh, line, form }`。`id` 只在词库里真有这个词时才填；没有 `id` 的是词库待补的词（自带 `zh`，可带 `art / pos`），接入时追加到 `vocab.js` 末尾 |
@@ -106,7 +106,7 @@
 
 ### 2.3 单元总表 `STORY_UNIT_SUMMARIES`
 
-`{ unit, after, title, canDo, tables, newRows, exercises }`：`after` 是哪一课之后出现；`tables` 是整张变位表；`newRows` 是课文里没出现、在这里补齐的人称的例句。`rule` 是总表上方那一句规则（能照做的一句话）。
+`{ unit, after, title, canDo, tables, newRows, exercises }`：`after` 是哪一课之后出现；`tables` 是整张变位表；`newRows` 是课文里没出现、在这里补齐的人称的例句。几张表行名一样就并成一张，不一样（按性排的、按人称排的）各画各的；`tables[].fresh` 是这张表里第一次见的行。`rule` 是总表上方那一句规则（能照做的一句话）。
 
 `quiz`（单元小测，宪法要求“没见过的听力 + 开口回应”）：
 - `listen.lines`：一段新对话，写法同课文的 `lines`，只用本单元学过的词和已有的角色。

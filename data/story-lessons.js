@@ -145,7 +145,7 @@ const LESSON_1 = {
     { de: 'der Bus', zh: '公交车', line: 7, pic: 'bus' },
     { de: 'Tschüss!', zh: '拜拜', line: 7, pic: 'raus' },
   ],
-  listenQuestion: choice('hq', 'Tom 请 Lin 喝什么？', ['咖啡', '茶', '水'], { key: 2 }),
+  listenQuestion: choice('hq', 'Tom 请 Lin 喝什么？', ['咖啡', '茶', '水'], { key: 2, from: [5, 6] }),
   words: [
     { id: 'w218', de: 'neu', zh: '新的', line: 0, form: 'neu' },
     { id: 'w247', de: 'hier', zh: '这里', line: 0, form: 'hier' },
@@ -256,7 +256,7 @@ const LESSON_2 = {
     { de: 'Wo?', zh: '在哪里', line: 11, pic: 'ort' },
     { de: 'wohnen', zh: '住', line: 10, pic: 'haus' },
   ],
-  listenQuestion: choice('hq', 'Lin 来自哪个国家？', ['新加坡', '中国', '日本'], { key: 3 }),
+  listenQuestion: choice('hq', 'Lin 来自哪个国家？', ['新加坡', '中国', '日本'], { key: 3, from: [7] }),
   words: [
     { id: 'w235', de: 'woher', zh: '从哪里', line: 0, form: 'woher' },
     { id: 'w017', de: 'kommen', zh: '来', line: 7, form: 'komme' },
@@ -358,7 +358,7 @@ const LESSON_3 = {
     { de: 'kochen', zh: '做饭', line: 6, pic: 'topf' },
     { de: 'gut', zh: '好', line: 6, pic: 'daumen' },
   ],
-  listenQuestion: choice('hq', 'Tom 读了几年？', ['六年', '三年', '两年'], { key: 2 }),
+  listenQuestion: choice('hq', 'Tom 读了几年？', ['六年', '三年', '两年'], { key: 2, from: [4, 5] }),
   words: [
     { id: 'w233', de: 'was', zh: '什么', line: 0, form: 'was' },
     { id: 'w405', de: 'studieren', zh: '上大学；学（专业）', line: 2, form: 'studiere' },
@@ -483,7 +483,7 @@ const LESSON_4 = {
     { de: 'nicht da', zh: '不在', line: 8 },
     { de: 'Auf Wiedersehen!', zh: '再见（正式）', line: 9, pic: 'raus' },
   ],
-  listenQuestion: choice('hq', 'Herr Krause 给了 Lin 什么？', ['钥匙', '咖啡', '一封信'], { key: 3 }),
+  listenQuestion: choice('hq', 'Herr Krause 给了 Lin 什么？', ['钥匙', '咖啡', '一封信'], { key: 3, from: [5] }),
   words: [
     { de: 'Herr', zh: '先生（Herr + 姓）', art: 'der', line: 7, form: 'Herr' },
     { id: 'w003', de: 'Guten Tag!', zh: '您好（白天）', line: 1, form: 'Guten Tag' },
@@ -596,10 +596,10 @@ const LESSON_5 = {
     { de: 'der Euro', zh: '欧元', line: 2, pic: 'euro' },
     { de: 'Das macht …', zh: '一共……', line: 6, pic: 'kasse' },
   ],
-  listenQuestion: choice('hq', 'Lin 买了什么？', ['面包和碱水结', '蛋糕', '面包和蛋糕'], { key: 0 }),
+  listenQuestion: choice('hq', 'Lin 买了什么？', ['面包和碱水结', '蛋糕', '面包和蛋糕'], { key: 0, from: [5] }),
   listenMore: [
-    choice('hq2', '一共多少钱？', ['4,10 €', '14 €', '4,01 €']),
-    choice('hq3', '店员推荐了什么？', ['蛋糕', '碱水结', '咖啡']),
+    choice('hq2', '一共多少钱？', ['4,10 €', '14 €', '4,01 €'], { from: [6, 7, 8] }),
+    choice('hq3', '店员推荐了什么？', ['蛋糕', '碱水结', '咖啡'], { from: [4] }),
   ],
   words: [
     { id: 'w129', de: 'kosten', zh: '价格是、值……钱', line: 1, form: 'kostet' },
@@ -739,10 +739,10 @@ const LESSON_6 = {
     { de: 'der Geldbeutel', zh: '钱包', line: 10, pic: 'geldbeutel' },
     { de: 'Zusammen oder getrennt?', zh: '一起付还是分开付？', line: 7, pic: 'getrennt' },
   ],
-  listenQuestion: choice('hq', 'Tom 找不到什么了？', ['钱包', '钥匙', '杯子'], { key: 4 }),
+  listenQuestion: choice('hq', 'Tom 找不到什么了？', ['钱包', '钥匙', '杯子'], { key: 4, from: [10] }),
   listenMore: [
-    choice('hq2', '一共多少钱？', ['8,50 €', '5,80 €', '18,50 €']),
-    choice('hq3', '最后谁付的钱？', ['Lin', 'Tom', '各付各的']),
+    choice('hq2', '一共多少钱？', ['8,50 €', '5,80 €', '18,50 €'], { from: [9] }),
+    choice('hq3', '最后谁付的钱？', ['Lin', 'Tom', '各付各的'], { from: [12, 13] }),
   ],
   words: [
     { id: 'w258', de: 'möchten', zh: '想要', line: 5, form: 'möchte' },
@@ -872,10 +872,10 @@ const LESSON_7 = {
     { de: 'das Geld', zh: '钱', line: 8, pic: 'geld' },
     { de: 'zurück', zh: '回来、退回', line: 8, pic: 'zurueck' },
   ],
-  listenQuestion: choice('hq', '小票上多出来的 25 分是什么？', ['瓶子的押金', '算错了', '袋子的钱'], { key: 1 }),
+  listenQuestion: choice('hq', '小票上多出来的 25 分是什么？', ['瓶子的押金', '算错了', '袋子的钱'], { key: 1, from: [6, 7, 8] }),
   listenMore: [
-    choice('hq2', '可乐本身多少钱？', ['2,25 €', '2,50 €', '2,15 €']),
-    choice('hq3', '瓶子退回去会怎样？', ['钱退回来', '换一瓶新的', '没有用']),
+    choice('hq2', '可乐本身多少钱？', ['2,25 €', '2,50 €', '2,15 €'], { from: [1] }),
+    choice('hq3', '瓶子退回去会怎样？', ['钱退回来', '换一瓶新的', '没有用'], { from: [8, 9] }),
   ],
   words: [
     { de: 'das Pfand', zh: '押金', line: 6, form: 'Pfand' },
@@ -995,10 +995,10 @@ const LESSON_8 = {
     { de: 'der Kühlschrank', zh: '冰箱', line: 4, pic: 'kuehlschrank' },
     { de: 'leer', zh: '空的', line: 10, pic: 'leer' },
   ],
-  listenQuestion: choice('hq', 'Tom 吃的是谁格子里的酸奶？', ['Lin 的', 'Lena 的', 'Tom 自己的'], { key: 3 }),
+  listenQuestion: choice('hq', 'Tom 吃的是谁格子里的酸奶？', ['Lin 的', 'Lena 的', 'Tom 自己的'], { key: 3, from: [4, 5, 6] }),
   listenMore: [
-    choice('hq2', 'Lena 的酸奶找到了吗？', ['找到了', '被 Tom 吃了', '在 Lin 的格子里']),
-    choice('hq3', 'Tom 最后怎么说？', ['明天他付', '他没吃', '酸奶不好吃']),
+    choice('hq2', 'Lena 的酸奶找到了吗？', ['找到了', '被 Tom 吃了', '在 Lin 的格子里'], { from: [9] }),
+    choice('hq3', 'Tom 最后怎么说？', ['明天他付', '他没吃', '酸奶不好吃'], { from: [11] }),
   ],
   words: [
     { de: 'dein', zh: '你的', pos: 'pron.', line: 1, form: 'dein' },
@@ -1125,10 +1125,10 @@ const LESSON_9 = {
     { de: 'die Schwester', zh: '姐妹', line: 4, pic: 'schwester' },
     { de: 'der Freund', zh: '男朋友、朋友', line: 9, pic: 'freund' },
   ],
-  listenQuestion: choice('hq', 'Lena 有几个兄弟姐妹？', ['一个兄弟、一个妹妹', '两个妹妹', '没有'], { key: 3 }),
+  listenQuestion: choice('hq', 'Lena 有几个兄弟姐妹？', ['一个兄弟、一个妹妹', '两个妹妹', '没有'], { key: 3, from: [4] }),
   listenMore: [
-    choice('hq2', 'Mia 多大？', ['16 岁', '6 岁', '60 岁']),
-    choice('hq3', 'Lena 的妈妈以为照片里的 Tom 是谁？', ['Lena 的男朋友', 'Lena 的兄弟', 'Lena 的室友']),
+    choice('hq2', 'Mia 多大？', ['16 岁', '6 岁', '60 岁'], { from: [5] }),
+    choice('hq3', 'Lena 的妈妈以为照片里的 Tom 是谁？', ['Lena 的男朋友', 'Lena 的兄弟', 'Lena 的室友'], { from: [9] }),
   ],
   words: [
     { id: 'w257', de: 'haben', zh: '有', line: 0, form: 'habe' },
@@ -1257,10 +1257,10 @@ const LESSON_10 = {
     { de: 'kaputt', zh: '坏了', line: 5, pic: 'kaputt' },
     { de: 'billig', zh: '便宜的', line: 7, pic: 'billig' },
   ],
-  listenQuestion: choice('hq', '这辆车怎么样？', ['旧，但是快', '新而且快', '旧而且慢'], { key: 2 }),
+  listenQuestion: choice('hq', '这辆车怎么样？', ['旧，但是快', '新而且快', '旧而且慢'], { key: 2, from: [2] }),
   listenMore: [
-    choice('hq2', '车卖多少钱？', ['20 €', '12 €', '22 €']),
-    choice('hq3', '卖车的钱给谁？', ['Lin', 'Tom 自己', 'Lena']),
+    choice('hq2', '车卖多少钱？', ['20 €', '12 €', '22 €'], { from: [7] }),
+    choice('hq3', '卖车的钱给谁？', ['Lin', 'Tom 自己', 'Lena'], { from: [8] }),
   ],
   words: [
     { id: 'w156', de: 'das Fahrrad', zh: '自行车', line: 1, form: 'Fahrrad' },
@@ -1395,10 +1395,10 @@ const LESSON_11 = {
     { de: 'die Zeit', zh: '时间', line: 8, pic: 'zeit' },
     { de: 'der Samstag', zh: '星期六', line: 9, pic: 'samstag' },
   ],
-  listenQuestion: choice('hq', '今天是星期几？', ['星期六', '星期一', '星期五'], { key: 4 }),
+  listenQuestion: choice('hq', '今天是星期几？', ['星期六', '星期一', '星期五'], { key: 4, from: [9] }),
   listenMore: [
-    choice('hq2', 'Lena 以为几点考试？', ['9 点', '8 点半', '8 点 40']),
-    choice('hq3', '考试其实是哪天？', ['星期一', '星期六', '星期天']),
+    choice('hq2', 'Lena 以为几点考试？', ['9 点', '8 点半', '8 点 40'], { from: [2] }),
+    choice('hq3', '考试其实是哪天？', ['星期一', '星期六', '星期天'], { from: [10] }),
   ],
   words: [
     { de: 'die Uhr', zh: '钟；点钟', line: 2, form: 'Uhr' },
@@ -1528,10 +1528,10 @@ const LESSON_12 = {
     { de: 'anrufen', zh: '打电话', line: 7, pic: 'anrufen' },
     { de: 'müde', zh: '累的', line: 9, pic: 'muede' },
   ],
-  listenQuestion: choice('hq', 'Tom 几点起床？', ['十一点', '七点', '十二点'], { key: 0 }),
+  listenQuestion: choice('hq', 'Tom 几点起床？', ['十一点', '七点', '十二点'], { key: 0, from: [2] }),
   listenMore: [
-    choice('hq2', '谁收拾屋子？', ['Lena', 'Tom', 'Lin']),
-    choice('hq3', '半夜十二点 Tom 干什么？', ['再做一次饭', '给妈妈打电话', '睡觉']),
+    choice('hq2', '谁收拾屋子？', ['Lena', 'Tom', 'Lin'], { from: [6] }),
+    choice('hq3', '半夜十二点 Tom 干什么？', ['再做一次饭', '给妈妈打电话', '睡觉'], { from: [10] }),
   ],
   words: [
     { de: 'aufstehen', zh: '起床', pos: 'v.', line: 2, form: 'stehe' },
@@ -1663,10 +1663,10 @@ const LESSON_13 = {
     { de: 'lesen', zh: '读、看书', line: 7, pic: 'lesen' },
     { de: 'laut', zh: '大声的、吵的', line: 8, pic: 'laut' },
   ],
-  listenQuestion: choice('hq', '安静时间是几点到几点？', ['22 点到 7 点', '22 点到 6 点', '20 点到 7 点'], { key: 0 }),
+  listenQuestion: choice('hq', '安静时间是几点到几点？', ['22 点到 7 点', '22 点到 6 点', '20 点到 7 点'], { key: 0, from: [0] }),
   listenMore: [
-    choice('hq2', 'Tom 几点以前从来不睡？', ['两点', '十二点', '十点']),
-    choice('hq3', '最后 Lin 说谁也很吵？', ['Herr Krause', 'Lena', 'Tom 的妈妈']),
+    choice('hq2', 'Tom 几点以前从来不睡？', ['两点', '十二点', '十点'], { from: [2] }),
+    choice('hq3', '最后 Lin 说谁也很吵？', ['Herr Krause', 'Lena', 'Tom 的妈妈'], { from: [11] }),
   ],
   words: [
     { de: 'schlafen', zh: '睡觉', pos: 'v.', line: 2, form: 'schlafe' },
@@ -1975,9 +1975,9 @@ export const STORY_UNIT_SUMMARIES = [
         ],
       },
       questions: [
-        { ...choice('q1', 'Tom 住几号房间？', ['2 号', '4 号', '6 号']), type: 'heardChoice', can: 4 },
-        { ...choice('q2', 'Lena 住几号房间？', ['4 号', '2 号', '6 号']), type: 'heardChoice', can: 4 },
-        { ...choice('q3', 'Herr Krause 问 Tom 什么？', ['学什么专业', '从哪里来', '是不是新来的']), type: 'heardChoice', can: 3 },
+        { ...choice('q1', 'Tom 住几号房间？', ['2 号', '4 号', '6 号']), type: 'heardChoice', can: 4, from: [2, 3] },
+        { ...choice('q2', 'Lena 住几号房间？', ['4 号', '2 号', '6 号']), type: 'heardChoice', can: 4, from: [3] },
+        { ...choice('q3', 'Herr Krause 问 Tom 什么？', ['学什么专业', '从哪里来', '是不是新来的']), type: 'heardChoice', can: 3, from: [4, 5] },
       ],
       speak: [
         { ...reply('k1', '向他问好，并说出你的名字。', ['Guten Tag. Ja, ich bin Lin.', 'Guten Tag! Ich bin Lin.', 'Guten Tag. Ich bin Lin.', 'Ja. Ich bin Lin.'], ['Krause', 'Guten Tag. Sind Sie neu hier?']), can: 0 },
@@ -2023,10 +2023,10 @@ export const STORY_UNIT_SUMMARIES = [
         ],
       },
       questions: [
-        { ...choice('q1', 'Tom 从退瓶机拿回多少钱？', ['5 欧', '8 欧', '3 欧']), type: 'heardChoice', can: 0 },
-        { ...choice('q2', '一共要付多少钱？', ['8 欧', '5 欧', '18 欧']), type: 'heardChoice', can: 0 },
-        { ...choice('q3', 'Tom 点了什么？', ['茶和蛋糕', '咖啡和蛋糕', '可乐']), type: 'heardChoice', can: 1 },
-        { ...choice('q4', 'Lin 补了多少钱？', ['3 欧', '5 欧', '8 欧']), type: 'heardChoice', can: 2 },
+        { ...choice('q1', 'Tom 从退瓶机拿回多少钱？', ['5 欧', '8 欧', '3 欧']), type: 'heardChoice', can: 0, from: [0] },
+        { ...choice('q2', '一共要付多少钱？', ['8 欧', '5 欧', '18 欧']), type: 'heardChoice', can: 0, from: [7] },
+        { ...choice('q3', 'Tom 点了什么？', ['茶和蛋糕', '咖啡和蛋糕', '可乐']), type: 'heardChoice', can: 1, from: [3] },
+        { ...choice('q4', 'Lin 补了多少钱？', ['3 欧', '5 欧', '8 欧']), type: 'heardChoice', can: 2, from: [8, 9] },
       ],
       speak: [
         { ...reply('k1', '问面包多少钱。', ['Was kostet das Brot?'], ['Verk', 'Guten Morgen! Bitte schön?']), can: 1 },
@@ -2043,9 +2043,9 @@ export const STORY_UNIT_SUMMARIES = [
     canDo: ['说东西是谁的', '介绍家人，说“我有……”', '描述一件东西的颜色和新旧', '用复数说几个什么'],
     rule: 'mein / dein 的词尾和 ein 一样，阴性和复数加 -e。haben 不规则：du hast、er / sie hat，其余照规则动词变。',
     tables: [
-      { head: ['', '我的', '你的'], labels: ['阳性', '阴性', '中性', '复数'],
+      { head: ['', '我的', '你的'], labels: ['阳性', '阴性', '中性', '复数'], fresh: [3],
         rows: [['', 'mein Joghurt', 'dein Joghurt'], ['', 'meine Milch', 'deine Milch'], ['', 'mein Fach', 'dein Fach'], ['', 'meine Schlüssel', 'deine Schlüssel']] },
-      HABEN,
+      { ...HABEN, fresh: [3, 4, 5] },
     ],
     // 先教再考：复数的 meine / deine 和 haben 的 wir / ihr / sie，先用一段小对话带出来（Lena 又丢了钥匙，最后在冰箱里）
     intro: {
@@ -2095,9 +2095,9 @@ export const STORY_UNIT_SUMMARIES = [
         ],
       },
       questions: [
-        { ...choice('q1', '这辆自行车是谁的？', ['Tom 的', 'Lin 的', 'Herr Krause 的']), type: 'heardChoice', can: 0 },
-        { ...choice('q2', '这辆车哪里坏了？', ['刹车', '车铃', '轮子']), type: 'heardChoice', can: 2 },
-        { ...choice('q3', '最后发生了什么？', ['Herr Krause 买下了车', '他把车搬去地下室', '他去找 Tom']), type: 'heardChoice', can: 0 },
+        { ...choice('q1', '这辆自行车是谁的？', ['Tom 的', 'Lin 的', 'Herr Krause 的']), type: 'heardChoice', can: 0, from: [0, 1] },
+        { ...choice('q2', '这辆车哪里坏了？', ['刹车', '车铃', '轮子']), type: 'heardChoice', can: 2, from: [4] },
+        { ...choice('q3', '最后发生了什么？', ['Herr Krause 买下了车', '他把车搬去地下室', '他去找 Tom']), type: 'heardChoice', can: 0, from: [5, 6] },
       ],
       speak: [
         { ...reply('k1', '说不是你的。', ['Nein, das ist nicht mein Löffel.', 'Das ist nicht mein Löffel.'], ['Lena', 'Ist das dein Löffel?']), can: 0 },
@@ -2164,9 +2164,9 @@ export const STORY_UNIT_SUMMARIES = [
         ],
       },
       questions: [
-        { ...choice('q1', 'Lena 几点起床？', ['6 点', '7 点半', '9 点']), type: 'heardChoice', can: 1 },
-        { ...choice('q2', '考试几点？', ['9 点', '7 点半', '2 点']), type: 'heardChoice', can: 0 },
-        { ...choice('q3', '晚饭后谁收拾？', ['Tom', 'Lena', 'Lin']), type: 'heardChoice', can: 3 },
+        { ...choice('q1', 'Lena 几点起床？', ['6 点', '7 点半', '9 点']), type: 'heardChoice', can: 1, from: [1] },
+        { ...choice('q2', '考试几点？', ['9 点', '7 点半', '2 点']), type: 'heardChoice', can: 0, from: [2] },
+        { ...choice('q3', '晚饭后谁收拾？', ['Tom', 'Lena', 'Lin']), type: 'heardChoice', can: 3, from: [4] },
       ],
       speak: [
         { ...reply('k1', '现在八点半。', ['Es ist halb neun.', 'Halb neun.'], ['Lena', 'Wie spät ist es?']), can: 0 },
