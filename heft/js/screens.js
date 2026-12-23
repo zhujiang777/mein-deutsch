@@ -188,7 +188,7 @@ export function buildTbl(c, lit, { full = false, flash = -1, grow = false } = {}
     return `<div class="r ${on.some(Boolean) ? 'lit' : 'off'} ${i === flash ? 'flash' : ''} ${grow && !on.some(Boolean) ? 'grow' : ''}"><span class="p">${esc(t.labels?.[i] ?? r[0])}</span>${r.slice(1).map((v, k) => `<span class="v">${on[k] ? `<span class="md-hl ${t.labels ? hlClass(v) : 'word'}">${esc(v)}</span>` : full ? esc(v) : ''}</span>`).join('')}${key('a-spk', { cls: 's', act: 'row', aria: '听这一行', r: i % 2 ? 3 : -4 }).replace('data-act="row"', `data-act="row" data-row="${i}"`)}</div>`;
   }).join('')}</div>`;
 }
-function drillCard({ lesson, step, body, foot, next }) {
+function drillCard({ lesson, step, body, foot, next, result }) {
   const c = step.card, ds = c.drill, t = c.table;
   const litUpTo = n => new Set(ds.slice(0, n).map(cellKey));
   let run = 0;
@@ -227,7 +227,7 @@ function drillCard({ lesson, step, body, foot, next }) {
       btns.forEach((b, i) => { b.classList.remove('sel'); b.disabled = true; if (opts[i].right) b.classList.add(ok ? 'ok' : 'tick'); else if (i === sel) b.classList.add('no'); });
       const g = body.querySelector('.md-gap'); g.textContent = d.v; g.classList.add('filled');
       if (!ok) body.querySelector('.hf-hint').hidden = false;
-      sfx(ok ? 'ok' : 'no');
+      sfx(ok ? 'ok' : 'no'); result?.(ok);
       lit.add(cellKey(d));
       const slot = body.querySelector('.hf-gslot'); slot.innerHTML = buildTbl(c, lit, { flash: d.row }); hydrate(slot);
       foot('继续', next, { arrow: true });
@@ -328,7 +328,8 @@ EX.match = ({ step, body, foot, next, result }) => {
   const cell = (side, o, k) => `<button type="button" class="md-paper hf-mc" data-act="m" data-side="${side}" data-i="${o.i}" style="--r:${tilt(k + (side === 'r' ? 3 : 0))}deg">${side === 'l' && entry(o.t).art ? `<em class="md-art ${entry(o.t).art}">${entry(o.t).art}</em> ${esc(entry(o.t).lemma)}` : esc(o.t)}</button>`;
   body.innerHTML = `<p class="hf-task">把意思连起来</p><div class="hf-mt">${left.map((o, k) => cell('l', o, k) + cell('r', right[k], k)).join('')}<svg class="hf-lines"></svg></div>`;
   const svg = body.querySelector('.hf-lines'), box = body.querySelector('.hf-mt');
-  let sel = null, left_ = pairs.length, wrong = 0;
+  let sel = null, left_ = pairs.length;
+  const missed = new Set(); // 连错过的那几个德语词
   const link = (a, b) => {
     const c = box.getBoundingClientRect(), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
     const x1 = ra.right - c.left - 4, y1 = ra.top - c.top + ra.height / 2, x2 = rb.left - c.left + 4, y2 = rb.top - c.top + rb.height / 2;
@@ -351,8 +352,8 @@ EX.match = ({ step, body, foot, next, result }) => {
           if (!calm()) [r, x].forEach((e, k) => { const rot = `rotate(${e.style.getPropertyValue('--r') || '0deg'})`; e.animate([{ transform: `translate(${was[k].left - now_[k].left}px,${was[k].top - now_[k].top}px) ${rot}` }, { transform: rot }], { duration: 320, easing: 'cubic-bezier(.2,.8,.3,1)' }); });
         } else { [l, r].forEach(e => e.classList.add('done', 'tick')); link(l, r); }
         sfx('ok');
-        if (--left_ === 0) { result?.(wrong === 0); foot('继续', next, { arrow: true }); }
-      } else { wrong++; [a, b].forEach(x => { x.classList.add('shake'); setTimeout(() => x.classList.remove('shake'), 380); }); sfx('no'); }
+        if (--left_ === 0) { result?.(!missed.size, [...missed]); foot('继续', next, { arrow: true }); }
+      } else { [a, b].forEach(x => missed.add(pairs[x.dataset.i].de)); [a, b].forEach(x => { x.classList.add('shake'); setTimeout(() => x.classList.remove('shake'), 380); }); sfx('no'); }
     },
   });
   foot('继续', next, { off: true, arrow: true });

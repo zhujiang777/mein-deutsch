@@ -89,21 +89,102 @@ export function buildQuiz(unit) {
   return steps;
 }
 
+/* ---------- 复习：词包分组、错题、四级题型 ---------- */
+let keyWords = null;
 /**
- * 今天的复习（queue 来自 store.reviewQueue）：到期的卡 → 课后小材料（读 + 一道题）→ 隔天检查（开口说一句）。
- * 每一步自己带着它属于哪一课（lesson），因为一次复习会跨好几课。
+ * 词包词进复习：按词包自己的分组切成 3–5 个一组，已经是哪一课重点词的不重复排（凑不满 3 个时拿来垫）。
+ * 返回 [{ key, items: [{ de, zh }] }]，数字的 zh 是阿拉伯数字。
  */
-export function buildReview(queue, lessonOf) {
+export function packGroups(lesson) {
+  const p = lesson.wordPack; if (!p) return [];
+  keyWords ||= new Set(STORY_LESSONS.flatMap(l => (l.words || []).map(w => w.de)));
+  const out = [];
+  for (const g of new Set(p.items.map(i => i.g ?? 0))) {
+    const all = p.items.filter(i => (i.g ?? 0) === g).map(i => ({ de: i.de, zh: i.zh ?? String(i.n) }));
+    const own = all.filter(i => !keyWords.has(i.de)), pad = all.filter(i => keyWords.has(i.de));
+    if (!own.length) continue;
+    while (own.length < 3 && pad.length) own.push(pad.shift());
+    const k = Math.ceil(own.length / 5);
+    for (let n = 0; n < k; n++) out.push({ key: `${lesson.id}:p${g}-${n}`, items: own.filter((_, i) => i % k === n) }); // 隔着分：相邻的两个数不总在一组
+  }
+  return out;
+}
+/** 按“哪一课 / 哪个单元 + 题号”找回一道练习；内容改过、题没了就返回 null。 */
+export function findExercise(id, exId, lessons = STORY_LESSONS) {
+  const l = lessons.find(x => x.id === id), u = l ? null : STORY_UNIT_SUMMARIES.find(x => `unit-${x.unit}` === id);
+  return [...(l?.exercises || []), ...(l?.wordPack?.exercises || []), ...(u?.exercises || [])].flatMap(splitMatch).find(x => x.id === exId) || null;
+}
+/** 做错了要进错题的练习。连线错的是词，记到词上；考课文细节的（detail）隔天脱离课文没法答。 */
+export const keepsWrong = ex => ['choice', 'listenChoice', 'assemble', 'spell'].includes(ex?.type) && !ex.detail;
+/** 考这一课语法点的题：语法小空、填空、拼句。 */
+export const isGrammar = step => (step.type === 'card' && step.part === 'q') || (step.type === 'ex' && (step.ex.type === 'assemble' || (step.ex.type === 'choice' && step.ex.prompt.includes('___'))));
+/** 一道做错的题牵涉这一课的哪几个重点词（看正确答案里有没有）。 */
+export function wordsIn(lesson, ex) {
+  const text = ` ${norm([ex.answer, ex.options?.[ex.answer], ex.audioText, ex.type === 'choice' ? ex.prompt.replace('___', ex.options[ex.answer]) : ''].filter(x => typeof x === 'string').join(' '))} `;
+  return (lesson.words || []).filter(w => [w.form, entry(w.de).lemma].some(f => text.includes(` ${norm(f)} `))).map(w => w.de);
+}
+
+/**
+ * 上课做错一道练习，记到哪：考词的记到那几个词上（词会早点再来），其余（语法、价格、怎么回应）把原题留到明天。同一个错不记两遍。
+ * 返回 { words, keep }。
+ */
+export function mistake(lesson, step) {
+  if (!keepsWrong(step.ex)) return { words: [], keep: false };
+  const words = isGrammar(step) || !lesson?.words ? [] : wordsIn(lesson, step.ex);
+  return { words, keep: !words.length };
+}
+
+const pick = (list, n, seed) => list.map((x, i) => [x, Math.imul(seed + i * 7919 + 1, 2654435761) >>> 0]).sort((a, b) => a[1] - b[1]).slice(0, n).map(x => x[0]);
+const hash = t => [...t].reduce((h, c) => Math.imul(h, 31) + c.charCodeAt(0) | 0, 7) >>> 0;
+const parts = zh => zh.replace(/（.*?）/g, '').split(/[；，、\s]+/).filter(Boolean);
+export const LEVELS = [['mean'], ['hear', 'pic'], ['gap', 'art'], ['type']];
+/** 这个词这一级考哪一种：能看图的一半看图，名词一半考冠词，其余考默认那种。seed 让同一个词每次不一样。 */
+export function kindOf(lesson, word, stage, seed = 0) {
+  const [a, b] = LEVELS[Math.min(stage, 3)], can = b === 'pic' ? !!picOfWord(lesson, word) : b === 'art' ? !!entry(word.de).art : false;
+  return can && (hash(word.de) + seed) % 2 ? b : a;
+}
+/** 这个词有没有手绘贴纸（预习时画过的）。 */
+export const picOfWord = (lesson, word) => lesson.preview?.find(p => p.de === word.de)?.pic || null;
+/**
+ * 一道复习选择题：{ options, answer }。干扰项从学过的词里挑，词性一样的优先，意思沾边的不要。
+ * pool：[{ lesson, word }]；posOf(word) 给词性。
+ */
+export function reviewOptions(kind, lesson, word, pool, posOf, seed = 0) {
+  if (kind === 'art') return { options: ['der', 'die', 'das'], answer: ['der', 'die', 'das'].indexOf(entry(word.de).art) };
+  // 挖空题的选项不带句首大写，免得一眼看出是哪个；名词和整句短语照原样
+  const form = w => { const f = w.form.replace(/[?!.…]+$/, ''); return /^(v|adj|adv|prep|konj|pron|num)\.$/.test(posOf(w)) ? f[0].toLocaleLowerCase('de-DE') + f.slice(1) : f; };
+  const show = w => kind === 'gap' ? form(w) : kind === 'pic' ? w.de : w.zh, right = show(word), mine = new Set(parts(word.zh));
+  const fits = pool.map(x => x.word).filter(w => w.de !== word.de && low(show(w)) !== low(right) && !parts(w.zh).some(z => mine.has(z)));
+  const uniq = list => { const seen = new Set(); return list.filter(w => !seen.has(low(show(w))) && seen.add(low(show(w)))); };
+  const same = uniq(fits.filter(w => posOf(w) === posOf(word))), rest = uniq(fits.filter(w => posOf(w) !== posOf(word)));
+  const wrong = [...pick(same, 3, hash(word.de) + seed), ...pick(rest, 3, hash(word.de) + seed)].filter((w, i, a) => a.findIndex(x => low(show(x)) === low(show(w))) === i).slice(0, 3).map(show);
+  const options = pick([right, ...wrong], 4, hash(word.de) + seed * 13 + 5);
+  return { options, answer: options.indexOf(right), words: options.map(o => [word, ...fits].find(w => show(w) === o)) };
+}
+
+/**
+ * 今天的复习（queue 来自 store.reviewQueue）：词 / 词包 / 错题混着来 → 课后小材料（读 + 一道题）→ 隔天检查（开口说一句）。
+ * 每一步自己带着它属于哪一课（lesson），因为一次复习会跨好几课。pool 是学过的词，出干扰项用。
+ */
+export function buildReview(queue, lessonOf, { seed = 0, pool = [] } = {}) {
   const steps = [];
   for (const q of queue) {
     const lesson = lessonOf(q.lessonId);
-    if (q.type === 'card') steps.push({ seg: 'cards', type: 'rvCard', lesson, word: q.word, key: q.key });
+    if (q.type === 'card') steps.push({ seg: 'cards', type: 'rvCard', lesson, word: q.word, key: q.key, kind: kindOf(lesson, q.word, q.stage || 0, seed), seed, pool });
+    else if (q.type === 'pack') steps.push({ seg: 'cards', type: 'rvPack', lesson, group: q.group, key: q.key, kind: (q.stage || 0) % 2 ? 'hear' : 'match' });
+    else if (q.type === 'wrong') steps.push({ seg: 'cards', type: 'ex', lesson, ex: q.ex, wrong: q.key });
     else if (q.type === 'reading') {
       steps.push({ seg: `read-${lesson.id}`, type: 'rvRead', lesson });
       steps.push({ seg: `read-${lesson.id}`, type: 'ex', lesson, ex: lesson.reading.question, read: lesson.id });
     } else steps.push({ seg: 'check', type: 'speak', lesson, item: q.item, check: lesson.id });
   }
   return steps;
+}
+/** 没做对的那一题，今天这一轮的最后再来一次（只来一次，不算进 15 题，也不改排期）。 */
+export function askAgain(steps, step) {
+  if (step.again || step.seg !== 'cards') return false;
+  steps.splice(steps.findLastIndex(x => x.seg === 'cards') + 1, 0, { ...step, again: true, seed: (step.seed || 0) + 1 });
+  return true;
 }
 
 const OTHER_SEGS = { cards: '复习', check: '开口', table: '总表', quiz: '小测' };

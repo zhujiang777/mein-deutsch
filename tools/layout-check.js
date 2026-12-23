@@ -1,6 +1,7 @@
 // 排版检查：把每一课、每次小测的每一屏都打开一遍，找出横向溢出、字压字、中文竖排、被底部按钮挡住的内容。
 // 在本机预览里跑（见 docs/engineering.md）：打开 /heft/，把窗口调到要查的宽度，在页面里执行
 //   const { check } = await import('/tools/layout-check.js'); await check()
+// 复习题和词卡另跑：const { checkWords } = await import('/tools/layout-check.js'); await checkWords()
 // 会临时改学习进度（全部学完才看得到每一屏），查完还原。check({ only: ['sl-06'] }) 只查几课。
 import { course, blank, save, load, completeLesson, completeQuiz, partOf } from '../heft/js/store.js';
 import { buildLesson, buildQuiz } from '../heft/js/flow.js';
@@ -63,4 +64,32 @@ export function seed() {
   const s = blank(), D = 86400000; let t = Date.now() - 90 * D;
   for (const it of course()) { t += D; it.kind === 'quiz' ? completeQuiz(s, it.unit, [], t) : completeLesson(s, it.lesson, t); }
   save(s); localStorage.setItem('md.heft.intro', '1'); location.reload();
+}
+
+/** 每个重点词的每一种复习题、答完翻到的词卡、每一组词包，都画一遍查一次。 */
+export async function checkWords({ pause = 12 } = {}) {
+  const { STORY_LESSONS } = await import('../data/story-lessons.js');
+  const { packGroups, picOfWord, entry } = await import('../heft/js/flow.js');
+  const { RENDER } = await import('../heft/js/screens.js'); await import('../heft/js/screens2.js');
+  const { hydrate } = await import('../heft/js/art.js');
+  const play = HTMLMediaElement.prototype.play, app = document.querySelector('.hf-page').parentNode, was = app.innerHTML, out = []; let n = 0;
+  HTMLMediaElement.prototype.play = () => Promise.reject(new Error('排版检查时不放声音'));
+  const pool = STORY_LESSONS.flatMap(l => (l.words || []).map(word => ({ lesson: l, word })));
+  const draw = async (type, step, name) => {
+    app.innerHTML = '<div class="md-page hf-page"><header class="md-top" style="height:52px"></header><div class="hf-body"></div><div class="hf-foot"></div></div>';
+    const page = app.firstChild, footEl = page.querySelector('.hf-foot'), body = page.querySelector('.hf-body');
+    let tap = null;
+    const foot = (label, fn, { sec } = {}) => { tap = fn; footEl.innerHTML = label ? `<button type="button" class="md-btn wide ${sec ? 'sec' : ''}">${label}</button>` : ''; };
+    const see = async part => { hydrate(page); await wait(pause); document.getAnimations().forEach(a => { try { a.finish(); } catch { /* 循环动画 */ } }); n++; for (const b of inspect(page)) out.push(`${name} ${part}  ${b}`); };
+    await RENDER[type]({ step, lesson: step.lesson, body, foot, next() {}, result() {}, cleanup() {} }); await see('题');
+    if (type === 'rvCard' && step.kind === 'mean') { tap(); await see('词卡'); }
+  };
+  try {
+    for (const { lesson, word } of pool) for (const kind of ['mean', 'hear', 'pic', 'gap', 'art', 'type']) {
+      if ((kind === 'pic' && !picOfWord(lesson, word)) || (kind === 'art' && !entry(word.de).art)) continue;
+      await draw('rvCard', { lesson, word, kind, pool, seed: 0 }, `${lesson.id} ${word.de} ${kind}`);
+    }
+    for (const l of STORY_LESSONS) for (const g of packGroups(l)) for (const kind of ['match', 'hear']) await draw('rvPack', { lesson: l, group: g, kind }, `${g.key} ${kind}`);
+  } finally { HTMLMediaElement.prototype.play = play; app.innerHTML = was; }
+  return { width: innerWidth, screens: n, bad: out };
 }

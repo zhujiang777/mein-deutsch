@@ -53,6 +53,14 @@ python3 -m http.server 8423 --bind 127.0.0.1
 
 要造一份学习进度来看后面的课：在页面里 `import('./js/store.js')`，用 `completeLesson` / `completeDay1` / `completeQuiz` 往前推，再 `save`。清空用 `localStorage.removeItem('md.heft.v1')`。
 
+## 复习怎么排（2026-12-23）
+
+- `store.js` 的 `reviewQueue` 出今天的题：词 `cards`、词包组 `packs`、做错的练习 `wrong` 合在一起，每天最多 `DAILY`（15）题；错过的在前，其次是拖得最久的。今天做了几题记在 `rv`。
+- 词分 0–3 级，一级一种考法（`flow.js` 的 `LEVELS`）。做对升级；最多错过一次的词跳过第 2 级；没做对级别不变、明天再来，这一轮最后也再问一次（`askAgain`，不改排期）。
+- 两天课第 2 天练过、没做错的词算复习过一次，所以学第 2 天之前不出这一课的词。
+- 上课做错：考词的记到词上，其余原题留到明天（`mistake`）。`gram` 按课累计语法题对错，给以后手帐的“薄弱点”用，现在还没有画面。
+- 改间隔之前先看测试“每天最多 15 题……”：答对率 75% 时积压不能一直涨。
+
 ## 排版检查（每次上线前必跑）
 
 在本机预览里把窗口调到 412 和 360 宽，各跑一遍：
@@ -60,6 +68,7 @@ python3 -m http.server 8423 --bind 127.0.0.1
 ```js
 const { seed } = await import('/tools/layout-check.js'); seed();            // 造一份“全部学完”的进度并刷新（会盖掉本机进度）
 const { check } = await import('/tools/layout-check.js'); await check();    // 逐屏查溢出、字压字、中文竖排、被底部按钮挡住
+const { checkWords } = await import('/tools/layout-check.js'); await checkWords(); // 每个词的每种复习题、词卡、词包组
 ```
 
 查不到答完题之后、录完音之后的画面和手帐页，这些要自己看。

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STORY_LESSONS, STORY_UNIT_SUMMARIES } from '../data/story-lessons.js';
-import { blank, needsIntro, exportCode, importCode, course, today, reviewQueue, findItem, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, dayNum, CARD_GAPS } from '../heft/js/store.js';
+import { DAILY, migrate, addWrong, rateWrong, ratePack, noteMissed, noteGrammar, blank, needsIntro, exportCode, importCode, course, today, reviewQueue, findItem, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, dayNum, CARD_GAPS } from '../heft/js/store.js';
 import { execFileSync } from 'node:child_process';
-import { spotAt, keyLine, keyGaps, buildLesson, buildQuiz, buildReview, rulerOf, correct, closest, pieces, entry, sameText, clozeAt, quizOutcome, albumOf } from '../heft/js/flow.js';
+import { packGroups, findExercise, reviewOptions, kindOf, mistake, askAgain, spotAt, keyLine, keyGaps, buildLesson, buildQuiz, buildReview, rulerOf, correct, closest, pieces, entry, sameText, clozeAt, quizOutcome, albumOf } from '../heft/js/flow.js';
 
 const DAY = 86400000, T0 = new Date(2026, 10, 12, 9).getTime();
 const L1 = STORY_LESSONS[1];
@@ -69,7 +69,7 @@ test('学完的课隔天进复习：卡 + 课后小材料 + 隔天检查', () =>
   assert.equal(today(s, T0 + DAY).cards, L1.words.length);
 });
 
-test('复习卡：记住往后推，没记住明天再来，四次记住毕业', () => {
+test('复习：做对往后推，没做对明天再来，做到第 3 级毕业', () => {
   const s = blank(); completeLesson(s, L1, T0);
   const [a, b] = reviewQueue(s, T0 + DAY).filter(x => x.type === 'card');
   rateCard(s, a.key, true, T0 + DAY); rateCard(s, b.key, false, T0 + DAY);
@@ -124,12 +124,13 @@ test('两天课（第 2 单元起）：第 1 天预习、听、精读、词包�
   assert.equal(s.lessons['sl-05'].done, undefined);
   t = today(s, D + DAY);
   assert.equal(t.kind, 'go'); assert.equal(t.item.id, 'sl-05'); assert.equal(partOf(s, L5), 2);
-  assert.equal(reviewQueue(s, D + DAY).filter(x => x.lessonId === 'sl-05' && x.type === 'card').length, L5.words.length, '第 2 天开头先复习昨天的词');
-  assert.equal(reviewQueue(s, D + DAY).filter(x => x.lessonId === 'sl-05' && x.type !== 'card').length, 0, '小材料和隔天检查等整课学完');
+  assert.equal(reviewQueue(s, D + DAY).filter(x => x.lessonId === 'sl-05').length, 0, '昨天的词第 2 天上课就练，开头不重复出');
   assert.equal(albumOf(s).words.filter(x => x.l === L5).length, L5.words.length, '第 1 天学完就收进手帐');
   rateCard(s, `sl-05:${L5.words[0].de}`, true, D + DAY);
   completeLesson(s, L5, D + DAY);
   assert.equal(s.cards[`sl-05:${L5.words[0].de}`].stage, 1, '学完第 2 天不重置已经复习过的卡');
+  assert.equal(s.cards[`sl-05:${L5.words[1].de}`].stage, 1, '第 2 天练过、没做错的词算复习过一次');
+  assert.equal(s.cards[`sl-05:${L5.words[1].de}`].due, dayNum(D + DAY) + CARD_GAPS[1]);
   assert.equal(partOf(s, L5), 0); assert.equal(today(s, D + DAY).kind, 'rest');
 });
 
@@ -262,7 +263,7 @@ test('单元小测：总表 → 表格练习 → 新听力 → 开口；每条�
   assert.equal(out[1].model, 'Ich komme aus Singapur.');
 });
 
-test('复习卡选「模糊」：不往后推也不清零，明天再来', () => {
+test('拼写只差一两个字母：级别不动，明天再来', () => {
   const s = blank(); completeLesson(s, L1, T0);
   const key = Object.keys(s.cards)[0];
   rateCard(s, key, true, T0 + DAY);
@@ -333,4 +334,79 @@ test('只写重点词：每一屏都有空可填，不重复同一句；换不�
 test('再听一遍只放答案那几句：每道听力题都写了 from，下标有效', () => {
   for (const l of STORY_LESSONS.filter(l => l.lines)) for (const q of [l.listenQuestion, ...(l.listenMore || [])]) assert.ok(q.from?.length && q.from.every(i => l.lines[i]), `${l.id}/${q.id}`);
   for (const u of STORY_UNIT_SUMMARIES) for (const q of u.quiz.questions) assert.ok(q.from?.length && q.from.every(i => u.quiz.listen.lines[i]), `unit-${u.unit}/${q.id}`);
+});
+
+/* ---------- 复习答题（2026-12-23） ---------- */
+const TWO = STORY_LESSONS.filter(l => l.days > 1);
+/** 一个学习者照课程往前学 days 天：练习、复习的答对率是 p。返回每天出几题、当天排不上几题。 */
+function learner(p, days, seed) {
+  let r = seed; const rnd = () => (r = r * 48271 % 2147483647) / 2147483647;
+  const ls = [...STORY_LESSONS]; for (let k = 0; ls.length < 40; k++) ls.push({ ...TWO[k % TWO.length], id: `${TWO[k % TWO.length].id}x${k}` });
+  const s = blank(), asked = [], left = []; let i = 0, quiz = false;
+  for (let d = 0; d < days; d++) {
+    const ts = T0 + d * DAY, all = [s.cards, s.packs, s.wrong].flatMap(x => Object.entries(x)).filter(([k, c]) => !c.grad && c.due <= dayNum(ts) && s.lessons[k.split(':')[0]]?.done != null).length; // 第 2 天还没上的课，词留给上课练
+    const q = reviewQueue(s, ts, ls), ask = q.filter(x => ['card', 'pack', 'wrong'].includes(x.type));
+    asked.push(ask.length); left.push(all - ask.length);
+    for (const x of q) { const ok = rnd() < p; x.type === 'card' ? rateCard(s, x.key, ok, ts) : x.type === 'pack' ? ratePack(s, x.key, ok, ts) : x.type === 'wrong' ? rateWrong(s, x.key, ok, ts) : x.type === 'reading' ? markRead(s, x.lessonId, ts) : submitCheck(s, x.lessonId, ok, ts); }
+    assert.equal(reviewQueue(s, ts, ls).filter(x => ['card', 'pack', 'wrong'].includes(x.type)).length, Math.min(all - ask.length, DAILY - ask.length), '今天做完了就不再冒新的');
+    if (quiz) { quiz = false; continue; }
+    const l = ls[i]; if (partOf(s, l) === 1) { completeDay1(s, l, ts); continue; }
+    for (const ex of l.exercises || []) if (rnd() > p) { if (ex.type === 'match') noteMissed(s, l.id, [l.words[0].de]); else { const m = mistake(l, { type: 'ex', ex }); if (m.keep) addWrong(s, l.id, ex.id, ts); noteMissed(s, l.id, m.words); } }
+    completeLesson(s, l, ts); i++; quiz = i === 5 || (i > 5 && (i - 5) % 3 === 0);
+  }
+  return { asked, left };
+}
+test('每天最多 15 题；答对率 75% 时排不上的题也不会越积越多', () => {
+  const avg = (runs, from) => runs.reduce((n, r) => n + r.left.slice(from, from + 10).reduce((a, b) => a + b, 0) / 10, 0) / runs.length;
+  for (const [p, most] of [[0.75, 45], [0.85, 20]]) {
+    const runs = [11, 222, 3333, 44444, 5555, 666, 77, 8].map(seed => learner(p, 60, seed));
+    assert.ok(runs.every(r => Math.max(...r.asked) <= DAILY), '一天超过 15 题');
+    assert.ok(avg(runs, 50) < most, `答对率 ${p}：第 50–60 天平均积压 ${avg(runs, 50).toFixed(0)} 题`);
+    assert.ok(avg(runs, 50) - avg(runs, 30) < DAILY, `答对率 ${p}：积压还在涨`);
+  }
+});
+
+test('词包词进复习：每个词包都分成 3–5 个一组，不重复排重点词；老进度打开时补上，一天两组', () => {
+  const groups = STORY_LESSONS.flatMap(packGroups), own = new Set(STORY_LESSONS.flatMap(l => (l.words || []).map(w => w.de)));
+  groups.forEach(g => { assert.ok(g.items.length >= 3 && g.items.length <= 5, `${g.key} 有 ${g.items.length} 个`); assert.equal(new Set(g.items.map(i => i.zh)).size, g.items.length, `${g.key} 中文重复，没法连线`); });
+  for (const l of STORY_LESSONS) for (const i of l.wordPack?.items || []) assert.ok(own.has(i.de) || groups.some(g => g.items.some(x => x.de === i.de)), `${l.id} ${i.de} 从不复习`);
+  const s = blank(); STORY_LESSONS.forEach((l, i) => completeLesson(s, l, T0 + i * DAY)); s.packs = {};
+  const T = T0 + 20 * DAY; migrate(s, T);
+  assert.equal(Object.keys(s.packs).length, groups.length);
+  assert.equal(Object.values(s.packs).filter(c => c.due === dayNum(T) + 1).length, 2);
+  const due = JSON.stringify(s.packs); migrate(s, T + DAY); assert.equal(JSON.stringify(s.packs), due, '补过的不再动');
+});
+
+test('上课做错的练习隔天原题再来，做对就移出；考词的记到词上；考课文细节的不留', () => {
+  const s = blank(); completeLesson(s, L1, T0);
+  const gap = L1.exercises.find(x => x.type === 'choice' && x.prompt.includes('___')), detail = L1.exercises.find(x => x.detail);
+  assert.deepEqual(mistake(L1, { type: 'ex', ex: gap }), { words: [], keep: true });
+  assert.deepEqual(mistake(L1, { type: 'ex', ex: detail }), { words: [], keep: false });
+  addWrong(s, L1.id, gap.id, T0);
+  assert.equal(reviewQueue(s, T0).length, 0);
+  const x = reviewQueue(s, T0 + DAY)[0];
+  assert.equal(x.type, 'wrong', '错过的排最前'); assert.equal(x.ex.id, gap.id);
+  rateWrong(s, x.key, false, T0 + DAY); assert.ok(s.wrong[x.key]);
+  rateWrong(s, x.key, true, T0 + 2 * DAY); assert.equal(s.wrong[x.key], undefined);
+  for (const l of [...STORY_LESSONS, ...STORY_UNIT_SUMMARIES]) for (const e of l.exercises || []) if (e.type !== 'match') assert.ok(findExercise(l.id || `unit-${l.unit}`, e.id), `${l.id || l.unit}/${e.id} 找不回原题`);
+  noteGrammar(s, L1.id, true); noteGrammar(s, L1.id, false); assert.deepEqual(s.gram[L1.id], { ok: 1, no: 1 });
+});
+
+test('四级题型：每个重点词每一级都出得了题，选项不重复、只有一个对', () => {
+  const pool = STORY_LESSONS.flatMap(l => (l.words || []).map(word => ({ lesson: l, word }))), first = pool.slice(0, L1.words.length);
+  const posOf = w => entry(w.de).art ? 'n.' : w.pos || 'v.';
+  for (const from of [pool, first]) for (const { lesson, word } of from) for (const kind of ['mean', 'hear', 'pic', 'gap', ...(entry(word.de).art ? ['art'] : [])]) for (const seed of [0, 1, 2]) {
+    const { options, answer } = reviewOptions(kind, lesson, word, from, posOf, seed);
+    assert.ok(options.length >= 3 && options.length <= 4, `${word.de} ${kind} 只有 ${options.length} 个选项`);
+    assert.equal(new Set(options.map(o => o.toLowerCase())).size, options.length, `${word.de} ${kind} 选项重复：${options}`);
+    assert.ok(answer >= 0, `${word.de} ${kind} 没有正确项`);
+  }
+  assert.equal(kindOf(L1, L1.words[0], 3), 'type'); assert.equal(kindOf(L1, L1.words[0], 0), 'mean');
+});
+
+test('没做对的那题，这一轮最后再来一次，只来一次', () => {
+  const s = blank(); completeLesson(s, L1, T0);
+  const steps = buildReview(reviewQueue(s, T0 + DAY), id => findItem(id).lesson), n = steps.length, k = steps.filter(x => x.seg === 'cards').length;
+  assert.equal(askAgain(steps, steps[0]), true); assert.equal(steps.length, n + 1);
+  assert.equal(steps[k].again, true); assert.equal(steps[k].key, steps[0].key); assert.equal(askAgain(steps, steps[k]), false);
 });

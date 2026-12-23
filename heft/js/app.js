@@ -1,6 +1,6 @@
 // 试学课入口：首页手帐本 → 一课一屏一屏走 → 完成页。产品规则见 docs/product.md，界面规范见设计系统 README。
-import { load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=24';
-import { buildLesson, buildQuiz, buildReview, rulerOf } from './flow.js';
+import { migrate, addWrong, noteMissed, noteGrammar, ratePack, rateWrong, load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=25';
+import { buildLesson, buildQuiz, buildReview, rulerOf, askAgain, mistake, isGrammar } from './flow.js';
 import { hydrate, lessonRuler, artReady, sceneOf, seal, ico, avatar } from './art.js';
 import { RENDER } from './screens.js';
 import { STORY_LESSONS } from '../../data/story-lessons.js';
@@ -10,7 +10,7 @@ import { checkAssessmentConnection, assessmentConfigured, assessmentErrorMessage
 import { loadManifest, stop, sfx } from './audio.js';
 
 const app = document.getElementById('app');
-let state = load();
+let state = load(); migrate(state, clock(state));
 const now = () => clock(state);
 const commit = () => save(state);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -88,7 +88,7 @@ function home() {
     ? `${scene.svg}${(scene.labels || []).map(l => `<span class="note" style="left:${l.x * 100}%;top:${l.y * 100}%">${l.art ? `<b class="md-art ${l.art}">${l.art}</b> ` : ''}${esc(l.de.replace(/^(der|die|das) /, ''))}</span>`).join('')}`
     : '<svg viewBox="0 0 300 158" style="height:174px"><use href="#scene" width="300" height="190"/></svg>';
   const resume = item.kind === 'lesson' && placeOf(state, item.id) > 0;
-  const label = reviewOnly ? (t.cards ? `复习 ${t.cards} 张卡` : '复习') : t.reviews ? (t.cards ? `先复习 ${t.cards} 张卡` : '先复习') : resume ? '接着学' : '开始今天的课';
+  const label = reviewOnly ? (t.cards ? `复习 ${t.cards} 题` : '复习') : t.reviews ? (t.cards ? `先复习 ${t.cards} 题` : '先复习') : resume ? '接着学' : '开始今天的课';
   const plan = reviewOnly ? '复习<i>·</i>约 5 分钟' : planOf(item, t.reviews > 0);
   const stamped = t.kind === 'rest' && t.item; // 今天真的学完了一课，才盖日期章
   const lp = item.kind === 'lesson' && item.lesson.days > 1 ? state.lessons[item.id] || {} : null; // 两天课：名签上写第几天
@@ -145,31 +145,26 @@ addEventListener('resize', fitStage);
 // keep：中途退出记住停在哪一步（只有课文课需要）。onStep(step, ok)：离开一步时把这一步的结果交出去（复习用它记卡片）。
 function run({ id, steps, lesson = null, unit = null, start = 0, keep = false, back = '#/', onStep, onFinish }) {
   let at = Math.min(start, steps.length - 1), cleanups = [], detour = [];
-  const results = {}, flags = {};
+  const results = {}, misses = {}, flags = {};
   app.innerHTML = `<div class="md-page hf-page"><div class="md-top"><button type="button" class="x" aria-label="关闭" data-i="x"></button><div class="hf-rul"></div></div>
     <div class="hf-body"></div><div class="hf-foot"></div></div>`;
   const page = app.firstChild, body = page.querySelector('.hf-body'), footEl = page.querySelector('.hf-foot'), rul = page.querySelector('.hf-rul');
   const R = lessonRuler(rul, rulerOf(steps, 0).marks);
   const leave = () => { cleanups.forEach(f => f()); cleanups = []; stop(); };
   page.querySelector('.x').addEventListener('click', () => { leave(); if (keep) { savePlace(state, id, at); commit(); } location.hash = back; });
-  function foot(label, fn, { arrow = false, off = false } = {}) {
+  function foot(label, fn, { arrow = false, off = false, sec = false } = {}) {
     if (!label) { footEl.innerHTML = ''; return; }
-    footEl.innerHTML = `<button type="button" class="md-btn wide" ${off ? 'disabled' : ''}>${label}${arrow ? ` ${ico('arrow')}` : ''}</button>`;
+    footEl.innerHTML = `<button type="button" class="md-btn wide ${sec ? 'sec' : ''}" ${off ? 'disabled' : ''}>${label}${arrow ? ` ${ico('arrow')}` : ''}</button>`;
     hydrate(footEl);
     footEl.firstChild.addEventListener('click', () => { if (fn) fn(); }, { once: true });
   }
-  // 两个并排的按钮（复习卡的「没记住 / 记住了」）：左边白、右边蓝
-  // 三个并排、不偏向哪一个的选择（复习词卡：认识 / 模糊 / 不认识）
-  function foot3(list) {
-    footEl.innerHTML = `<div class="hf-three-btn">${list.map(([t]) => `<button type="button" class="md-btn sec">${t}</button>`).join('')}</div>`;
-    list.forEach(([, fn], i) => footEl.querySelectorAll('button')[i].addEventListener('click', fn, { once: true }));
-  }
+  // 两个并排的按钮：左边白、右边蓝
   function foot2(a, b) {
     footEl.innerHTML = `<div class="md-two"><button type="button" class="md-btn sec">${a[0]}</button><button type="button" class="md-btn">${b[0]}</button></div>`;
     [a, b].forEach(([, fn], i) => footEl.querySelectorAll('button')[i].addEventListener('click', fn, { once: true }));
   }
   function next() {
-    leave(); onStep?.(steps[at], results[at]);
+    leave(); onStep?.(steps[at], results[at], misses[at]);
     if (detour.length) at = detour.shift(); else at++;
     if (at >= steps.length) { onFinish(results); return; }
     if (keep) { savePlace(state, id, at); commit(); }
@@ -184,24 +179,35 @@ function run({ id, steps, lesson = null, unit = null, start = 0, keep = false, b
     rul.style.visibility = step.type === 'finish' || step.type === 'quizResult' ? 'hidden' : ''; R.set(r.p, r.name);
     footEl.innerHTML = ''; page.dataset.step = step.type; scrollTo(0, 0);
     const mine = at;
-    await RENDER[step.type]({ lesson: step.lesson || lesson, unit, step, body: fresh, foot, foot2, foot3, redo, next: () => { if (mine === at) next(); }, flags: (flags[at] ||= {}), result: ok => { results[at] = ok; }, results, steps, cleanup: f => cleanups.push(f) });
+    await RENDER[step.type]({ lesson: step.lesson || lesson, unit, step, body: fresh, foot, foot2, redo, next: () => { if (mine === at) next(); }, flags: (flags[at] ||= {}), result: (ok, miss) => { results[at] = ok; misses[at] = miss; }, results, steps, cleanup: f => cleanups.push(f) });
     hydrate(page);
   }
   show();
 }
 
+/** 上课、做总表练习时记下没做对的：词早点再来，别的题明天原题再做；语法题累计对错。 */
+const learn = (id, lesson) => (step, ok, miss) => {
+  if (ok == null || step.counts) return;
+  if (isGrammar(step)) noteGrammar(state, id, ok);
+  if (!ok && step.type === 'ex') {
+    const m = mistake(lesson, step), words = miss?.length ? (lesson?.words || []).filter(w => miss.includes(w.de)).map(w => w.de) : m.words;
+    if (m.keep) addWrong(state, id, step.ex.id, now());
+    if (words.length && state.lessons[id]?.done == null) noteMissed(state, id, words);
+  }
+  commit();
+};
 function lessonPage(id, at) {
   const item = findItem(id); if (!item) { location.hash = '#/'; return; }
   const lesson = item.lesson, done = state.lessons[id]?.done != null, part = partOf(state, lesson);
   run({
-    id, lesson, keep: true, steps: buildLesson(lesson, part), start: at != null ? +at : done ? 0 : placeOf(state, id), // #/lesson/sl-01/12 直接跳到第 12 步（调试用）
+    id, lesson, keep: true, onStep: learn(id, lesson), steps: buildLesson(lesson, part), start: at != null ? +at : done ? 0 : placeOf(state, id), // #/lesson/sl-01/12 直接跳到第 12 步（调试用）
     onFinish: () => { if (!done) sessionStorage.setItem('hf.stamp', '1'); (part === 1 ? completeDay1 : completeLesson)(state, lesson, now()); commit(); location.hash = '#/'; },
   });
 }
 function quizPage(id, at) {
   const item = findItem(id); if (!item) { location.hash = '#/'; return; }
   const steps = buildQuiz(item.unit);
-  run({ id, unit: item.unit, steps, start: +at || 0, onFinish: results => { completeQuiz(state, item.unit, steps.map((s, i) => s.counts ? results[i] ?? null : undefined).filter(x => x !== undefined), now()); commit(); location.hash = '#/'; } });
+  run({ id, unit: item.unit, steps, start: +at || 0, onStep: learn(id, null), onFinish: results => { completeQuiz(state, item.unit, steps.map((s, i) => s.counts ? results[i] ?? null : undefined).filter(x => x !== undefined), now()); commit(); location.hash = '#/'; } });
 }
 
 /* ================= 记录、我的 ================= */
@@ -209,7 +215,7 @@ const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周�
 function logPage() {
   const days = Object.keys(state.log).sort().reverse(), todayK = dayKey(now());
   const entry = e => {
-    if (e.type === 'review') return `<div class="e"><span class="ic"><svg viewBox="0 0 34 34"><use href="#cards"/></svg></span><div>${e.n ? `复习 ${esc(e.n)} 张卡` : '复习'}</div></div>`;
+    if (e.type === 'review') return `<div class="e"><span class="ic"><svg viewBox="0 0 34 34"><use href="#cards"/></svg></span><div>${e.n ? `复习 ${esc(e.n)} 题` : '复习'}</div></div>`;
     const it = findItem(e.id); if (!it) return '';
     return `<div class="e"><span class="ic">${seal(numOf(it), 'md-mini-seal')}</span><div>${it.kind === 'quiz' ? esc(titleOf(it)) : `${shortOf(it)} · ${esc(it.lesson.title)}`}</div></div>`;
   };
@@ -275,7 +281,7 @@ function mePage() {
   importForm.addEventListener('submit', e => {
     e.preventDefault();
     let imported;
-    try { imported = importCode(input.value); }
+    try { imported = importCode(input.value); migrate(imported, clock(imported)); }
     catch { progressStatus.textContent = '口令不对'; return; }
     progressStatus.textContent = '';
     if (!confirm('用这段口令替换本机进度？')) return;
@@ -308,11 +314,19 @@ function reviewPage() {
   const queue = reviewQueue(state, now());
   const after = () => { const t = today(state, now()); location.replace(t.kind === 'go' ? `#/${t.item.kind}/${t.item.id}` : '#/'); };
   if (!queue.length) { after(); return; }
+  const pool = course().filter(i => i.kind === 'lesson' && state.lessons[i.id]?.done != null).flatMap(i => (i.lesson.words || []).map(word => ({ lesson: i.lesson, word })));
+  const steps = buildReview(queue, id => findItem(id).lesson || {}, { seed: Math.floor(now() / 86400000), pool });
   run({
-    id: 'review', steps: buildReview(queue, id => findItem(id).lesson), onFinish: after,
+    id: 'review', steps, onFinish: after,
     onStep: (step, ok) => {
-      if (step.type === 'rvCard') { if (ok != null) rateCard(state, step.key, ok, now()); }
-      else if (step.read) markRead(state, step.read, now());
+      if (step.again) return; // 最后再来一次的题：只练，不改排期
+      if (ok != null) {
+        if (step.type === 'rvCard') rateCard(state, step.key, ok, now());
+        else if (step.type === 'rvPack') ratePack(state, step.key, ok, now());
+        else if (step.wrong) rateWrong(state, step.wrong, ok, now());
+        if (ok !== true) askAgain(steps, step);
+      }
+      if (step.read) markRead(state, step.read, now());
       else if (step.check) submitCheck(state, step.check, ok !== false, now()); // 评分连不上不算没过
       commit();
     },

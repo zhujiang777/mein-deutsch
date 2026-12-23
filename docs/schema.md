@@ -91,7 +91,7 @@
 | `cards[].pics` | 发音卡的口型图（名字同第 0 课小抄的 `pic`）。一张图就写一个；和 `pairs` 一一对应时，点哪个词换哪张图（如第 1 课 ich / ach） |
 | `cards[].drill` | 语法卡「先做后讲」的小题，一道点亮表里一格：`{ line, de, zh, v, no, sj, row, col? }`——`line` 课文第几句（必须不晚于这张卡的 `after`），`de` 那句里用来挖空的半句，`v` 正确的动词（按句中写法），`no` 干扰项，`sj` 主语（按句中写法），`row`/`col` 对应表里哪一格（`col` 默认 1）。语法卡必须有 `drill`；`body` 是最后留下的那句规则，用规范术语 |
 | `cards[].table.labels` / `drill[].say` `hint` | 不是“主语 + 动词”的语法点（冠词、否定）：表的行头留空，行名写在 `table.labels`（阳性 / 阴性 / 中性），一格就是“冠词 + 名词”；小题的 `no` 可以是数组（三选一），`say` 是这一格怎么念（`'das Brot'`），`hint` 是答错后的提示 |
-| `exercises` | 轻快练习，顺序即出题顺序。类型：`choice`、`listenChoice`（带 `voice`、`audioText`，可带 `say`）、`match`、`assemble` |
+| `exercises` | 轻快练习，顺序即出题顺序。类型：`choice`、`listenChoice`（带 `voice`、`audioText`，可带 `say`）、`match`、`assemble`。`detail: true` 标出考课文细节的题：做错了不进隔天复习（脱离课文答不了） |
 | `speak` | 开口回应场景：`{ prompt, cue?: { who, de }, answers, model }`。`cue` 是对方先说的话，用该角色的声音 |
 | `wordPack` | ? 词包：`{ title, items: [{ n, de }], refs, inText, exercises }`。`refs` 是词库里对应的词条，`inText` 是课文里真的出现的成员 |
 | `wordPack.groups` | ? 有规律的成套词（数字 13–100）拆成几组，一组一屏：`{ title, rule }`，`rule` 是一两句讲解。这时 `items[]` 每条带 `g`（第几组）和 `mark`（方括号标出这一组共同的那一段，如 `drei[zehn]`）；小题带 `g` 的紧跟在那一组后面，不带的放最后 |

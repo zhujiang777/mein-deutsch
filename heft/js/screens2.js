@@ -5,14 +5,18 @@ import { RENDER, EX, esc, lower, row, wordEntry, acts, choiceUI, listenUI, hlCla
 import { player, timelineHtml, controlsHtml } from './player.js';
 import { key, q, tick, seal, hydrate, picOf, avatar, NAME } from './art.js';
 import { play, playLine, playWord, sfx, duration, sayOf } from './audio.js';
-import { pieces, entry, clozeAt, quizOutcome } from './flow.js';
+import { pieces, entry, clozeAt, quizOutcome, reviewOptions, picOfWord, correct } from './flow.js';
 
 const artDe = de => { const e = entry(de); return `${e.art ? `<em class="md-art ${e.art}">${e.art}</em> ` : ''}${esc(e.lemma)}`; };
 
-/* ---------- 复习词卡：一张索引卡。正面只有词，先回忆（认识 / 模糊 / 不认识）；背面是词性信息、课文原句、搭配、例句 ---------- */
+/* ---------- 复习：先答一题（四级题型），再翻到完整的词卡：贴纸、词性、复数或变位、课文原句、搭配、例句 ---------- */
 let vocabById = null;
 // 词库 17 万字，用到复习卡时才取；取不到就只少了复数和变位，卡照常出
 const vocabOf = async id => { if (!id) return null; try { vocabById ||= Object.fromEntries((await import('../../data/vocab.js')).VOCAB.map(v => [v.id, v])); } catch { vocabById = {}; } return vocabById[id] || null; };
+const POS = { 'v.': '动词', 'adj.': '形容词', 'adv.': '副词', 'prep.': '介词', 'konj.': '连词', 'pron.': '代词', 'num.': '数词', 'interj.': '感叹词', phrase: '短语' };
+/** 词性。词库没加载时只认得名词和课里自带词性的词。 */
+const posOf = w => entry(w.de).art ? 'n.' : vocabById?.[w.id]?.pos || w.pos || 'phrase';
+const posName = w => posOf(w) === 'n.' ? '名词' : POS[posOf(w)] || '';
 const lemmaHtml = e => `<p class="md-lm">${e.art ? `<em class="md-art ${e.art}">${e.art}</em> ` : ''}<span class="md-hl ${e.art || 'word'}">${esc(e.lemma)}</span>${key('a-spk', { cls: 's', act: 'word', aria: '听', r: 5 })}</p>`;
 /** 词卡背面（复习时翻过来看的、手帐页单词签里点开的，是同一张）。喇叭的 data-act：word 读词，say 读课文原句，ex 读搭配和例句。 */
 export async function wordBack(lesson, word) {
@@ -21,28 +25,100 @@ export async function wordBack(lesson, word) {
   const stem = e.lemma.replace(/e?n$/, '');
   const gr = v?.pl ? `<div class="gr"><span>复数 <em class="md-art pl">die</em> <b>${esc(v.pl)}</b></span></div>`
     : v?.forms?.ich ? `<div class="cj">${[['ich', v.forms.ich], ['du', v.forms.du], ['er / sie', v.forms.er]].filter(x => x[1]).map(([p, f]) => `<div><span>${p}</span><b>${f.startsWith(stem) ? `${esc(stem)}<i>${esc(f.slice(stem.length))}</i>` : esc(f)}</b></div>`).join('')}</div>` : '';
-  const more = word.more || {};
+  const more = word.more || {}, pic = picOf(picOfWord(lesson, word));
   const list = (items, cl) => items.map(([de, zh], i) => `<div class="ex"><p class="${cl}">${esc(de)}<small>${esc(zh)}</small></p>${key('a-spk', { cls: 's', act: 'ex', aria: '听', r: i % 2 ? 4 : -3 }).replace('data-act="ex"', `data-act="ex" data-say="${esc(de)}"`)}</div>`).join('');
-  return `<div class="hf-kk back"><span class="md-tape"></span><div class="hd">${lemmaHtml(e)}<p class="mn">${esc(word.zh)}</p>${gr}</div>
+  return `<div class="hf-kk back"><span class="md-tape"></span><div class="hd ${pic ? 'pic' : ''}"><div>${lemmaHtml(e)}<p class="mn"><small>${posName(word)}</small>${esc(word.zh)}</p>${gr}</div>${pic ? `<div class="hf-kpic">${pic}</div>` : ''}</div>
     <div class="sec"><p class="lb">第 ${lesson.n} 课 <em>·</em> ${esc(lesson.title)}</p>${row(line, { html: mark(line.de, word.form, e.art || 'word') })}</div>
     ${more.col?.length ? `<div class="sec"><p class="lb">搭配</p>${list(more.col, 'cl')}</div>` : ''}${more.ex?.length ? `<div class="sec"><p class="lb">例句</p>${list(more.ex, '')}</div>` : ''}<div class="rule"></div></div>`;
 }
 export const wordActs = (lesson, word) => ({ word: () => playWord(word.de), say: () => playLine(lesson.lines[word.line]), ex: b => playWord(b.dataset.say) });
-RENDER.rvCard = async ({ step, body, foot, foot3, next, result }) => {
-  const { lesson, word } = step, backHtml = await wordBack(lesson, word);
+const ASKS = { mean: '是什么意思？', hear: '听到的是什么意思？', pic: '德语怎么说？', gap: '空里填什么？', art: 'der、die 还是 das？', type: '把空着的词写出来' };
+RENDER.rvCard = async ({ step, body, foot, next, result }) => {
+  const { lesson, word, kind } = step, backHtml = await wordBack(lesson, word), line = lesson.lines[word.line], e = entry(word.de);
+  const say = () => playWord(word.de);
+  let over = false, timer = null;
   const back = () => {
+    clearTimeout(timer); if (!body.isConnected) return;
     body.innerHTML = backHtml;
     body.classList.add('hf-kkbody');
-    hydrate(body);
+    hydrate(body); scrollTo(0, 0);
     foot('继续', () => { body.classList.remove('hf-kkbody'); next(); }, { arrow: true });
-    playLine(lesson.lines[word.line]);
+    playLine(line);
   };
-  body.innerHTML = `<p class="hf-task">想一想是什么意思</p><div class="hf-kk front"><span class="md-tape"></span>${lemmaHtml(entry(word.de))}</div>`;
-  hydrate(body); fitEntry(body);
+  // 答对了自己翻过去；答错了停一下，看清楚再翻
+  const settle = ok => { over = true; result(ok); sfx(ok === true ? 'ok' : 'no'); if (ok === true) { foot('', null); timer = setTimeout(back, 750); } else foot('继续', back, { arrow: true }); };
+  const giveUp = () => { over = true; result(false); sfx('tap'); back(); };
+  const g = clozeAt(line.de, word.form);
+  const sentence = blank => `<div class="hf-gq"><div class="md-ln">${avatar(line.who)}<div><span class="md-name">${NAME[line.who]}</span>
+    <p class="gf">${q(`${esc(line.de.slice(0, g.at))}${blank}${esc(line.de.slice(g.at + g.len))}`)}</p><p class="md-zh">${esc(line.zh)}</p></div></div></div>`;
+  const task = `<p class="hf-task">${ASKS[kind]}</p>`;
   acts(body, wordActs(lesson, word));
-  const pick = r => () => { result(r); sfx('tap'); back(); };
-  foot3([['认识', pick(true)], ['模糊', pick('fuzzy')], ['不认识', pick(false)]]);
-  playWord(word.de);
+
+  if (kind === 'type') {
+    body.innerHTML = `${task}<p class="hf-rvzh">${esc(word.zh)}</p><div class="hf-rvtype">${sentence(`<span class="hf-gapin" style="--w:${Math.max(3, g.len) + 1}ch"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${ASKS.type}"></span>`)}</div>
+      <div class="md-umlaut hf-acc">${['ä', 'ö', 'ü', 'ß'].map(c => `<button type="button" class="md-paper u" data-act="ch">${c}</button>`).join('')}<button type="button" class="md-btn" data-act="check">检查</button></div>`;
+    hydrate(body);
+    const input = body.querySelector('input'), want = line.de.slice(g.at, g.at + g.len);
+    const check = () => {
+      if (over || !input.value.trim()) return;
+      const r = correct(input.value, want), ok = r.ok ? true : r.items.every(o => o.t === 'ok' || o.t === 'fix') ? 'fuzzy' : false;
+      input.parentNode.outerHTML = ok === true ? `<span class="hf-gapok">${esc(want)}</span>${tick('hf-tick')}` : `<span class="hf-gapno"><s>${esc(input.value.trim())}</s> <u>${esc(want)}</u></span>`;
+      body.querySelector('.hf-acc').remove(); say(); settle(ok);
+    };
+    acts(body, { ch: b => { const s0 = input.selectionStart ?? input.value.length, e0 = input.selectionEnd ?? s0; input.setRangeText(b.textContent, s0, e0, 'end'); input.focus(); }, check });
+    input.addEventListener('keydown', ev => { if (ev.key === 'Enter') check(); });
+    foot('看答案', giveUp, { sec: true });
+    return;
+  }
+
+  const { options, answer, words } = reviewOptions(kind, lesson, word, step.pool || [], posOf, step.seed);
+  const top = kind === 'mean' ? `<div class="hf-rvq">${lemmaHtml(e)}</div>`
+    : kind === 'hear' ? `<div class="hf-ctl top hf-rvq">${key('a-spk', { label: '播放', act: 'word', r: -5 })}</div>`
+    : kind === 'pic' ? `<div class="hf-rvq"><div class="hf-pic">${picOf(picOfWord(lesson, word))}</div><p class="hf-rvzh">${esc(word.zh)}</p></div>`
+    : kind === 'art' ? `<div class="hf-rvq"><p class="big">${esc(e.lemma)}</p><p class="hf-rvzh">${esc(word.zh)}</p></div>`
+    : sentence('<span class="md-gap"></span>');
+  const wide = kind === 'mean' || kind === 'hear';
+  const text = (o, i) => wide ? `<span>${esc(o)}</span><small>${posName(words[i])}</small>` : kind === 'art' ? `<em class="md-art ${o}">${o}</em>` : kind === 'pic' ? artDe(o) : esc(o);
+  body.innerHTML = `${task}${top}<div class="hf-chs hf-rvo ${wide ? '' : 'short'}">${options.map((o, i) => `<button type="button" class="md-paper md-opt ${wide ? 'wide' : ''}" style="--r:${[-0.6, 0.5, -0.3, 0.7][i]}deg" data-act="pick" data-i="${i}">${text(o, i)}</button>`).join('')}</div>`;
+  hydrate(body);
+  const lm = body.querySelector('.hf-rvq .md-lm'); if (lm) for (let size = 40; size > 22 && lm.scrollWidth > lm.clientWidth + 1; size -= 2) lm.style.fontSize = `${size - 2}px`;
+  const btns = [...body.querySelectorAll('.hf-rvo .md-opt')];
+  acts(body, {
+    pick: b => {
+      if (over) return;
+      const i = +b.dataset.i, ok = i === answer;
+      btns.forEach((x, k) => { x.disabled = true; if (k === answer) x.classList.add(ok ? 'ok' : 'tick'); else if (k === i) x.classList.add('no'); });
+      const gap = body.querySelector('.md-gap'); if (gap) { gap.textContent = line.de.slice(g.at, g.at + g.len); gap.classList.add('filled'); }
+      if (!wide) say();
+      settle(ok);
+    },
+  });
+  foot('看答案', giveUp, { sec: true });
+  if (wide) say();
+};
+
+/* ---------- 词包词：5 个一组，连线或听音点意思 ---------- */
+RENDER.rvPack = ctx => {
+  const { step, body, foot, next, result } = ctx, items = step.group.items;
+  if (step.kind === 'match') return EX.match({ ...ctx, step: { ...step, ex: { type: 'match', pairs: items } } });
+  const order = items.map((_, i) => i).sort((a, b) => (items[a].de.length * 7 + a * 3) % 5 - (items[b].de.length * 7 + b * 3) % 5), tiles = [...items.keys()].sort((a, b) => items[a].zh.localeCompare(items[b].zh));
+  body.innerHTML = `<p class="hf-task">听到哪个，点哪个</p><div class="hf-ctl top">${key('a-spk', { label: '播放', act: 'say', r: -5 })}</div>
+    <div class="hf-rvtiles">${tiles.map((i, k) => `<button type="button" class="md-paper hf-mc" style="--r:${[-0.8, 0.7, -0.4, 0.9, -0.6][k % 5]}deg" data-act="tile" data-i="${i}">${esc(items[i].zh)}</button>`).join('')}</div><p class="hf-rvheard" aria-live="polite"></p>`;
+  hydrate(body);
+  let n = 0, clean = true, busy = false;
+  const say = () => playWord(items[order[n]].de);
+  acts(body, {
+    say: () => { if (n < order.length) say(); },
+    tile: b => {
+      if (busy || n >= order.length || b.classList.contains('done')) return;
+      const it = items[order[n]];
+      if (+b.dataset.i !== order[n]) { clean = false; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 380); sfx('no'); setTimeout(() => body.isConnected && say(), 420); return; }
+      b.classList.add('done', 'tick'); b.innerHTML = `${esc(it.zh)}<small>${artDe(it.de)}</small>`; sfx('ok'); n++;
+      if (n === order.length) { result?.(clean); foot('继续', next, { arrow: true }); } else { busy = true; setTimeout(() => { busy = false; if (body.isConnected) say(); }, 520); }
+    },
+  });
+  foot('继续', next, { off: true, arrow: true });
+  say();
 };
 
 /* ---------- 课后小材料：读一读，点词看意思 ---------- */
