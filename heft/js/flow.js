@@ -1,9 +1,9 @@
 // 把一课的数据排成一屏一屏的步骤。纯逻辑，不碰页面。
 // 一天课做全套（2026-11-11 定，2026-11-14 改听的顺序）：预习 → 带字幕听（不考）→ 精读 → 词包 → 练习 → 不看字幕再听并答题 → 听写 → 跟读 → 复述 → 开口回应 → 完成页。
 // 每一步带 seg（属于哪一环节）：顶部是整课一条进度尺，刻度是各环节的分界，尺下写当前环节的名字。
-import { STORY_LESSONS, STORY_UNIT_SUMMARIES, STORY_SYLLABUS, SOUNDS } from '../../data/story-lessons.js';
+import { STORY_LESSONS, STORY_UNIT_SUMMARIES } from '../../data/story-lessons.js';
 
-export const SEGMENTS = { sound: '发音', preview: '预习', listen: '听', read: '精读', pack: '词包', practice: '练习', relisten: '再听', dictation: '听写', shadow: '跟读', retell: '复述', speak: '开口', finish: '' };
+export const SEGMENTS = { sound: '发音', preview: '预习', listen: '听', read: '精读', pack: '词包', practice: '练习', relisten: '再听', dictation: '听写', shadow: '跟读', retell: '复述', speak: '开口', finish: '', 'nb-listen': '听课文', 'nb-cards': '看讲解', 'nb-drill': '练一条', 'nb-words': '常错的词' };
 
 /** 连线题一屏最多 5 对（多了线会乱）：超过的平均拆成几屏。 */
 export const splitMatch = ex => {
@@ -194,7 +194,7 @@ const OTHER_SEGS = { cards: '复习', check: '开口', table: '总表', quiz: '�
  * 返回 { p: 走到哪了 0–1, marks: 各环节的分界 0–1, name: 现在这一环节叫什么 }。完成页不占格。
  */
 export function rulerOf(steps, at) {
-  const last = steps.at(-1).type, n = Math.max(1, last === 'finish' || last === 'quizResult' ? steps.length - 1 : steps.length), marks = [0];
+  const last = steps.at(-1).type, n = Math.max(1, last === 'finish' || last === 'quizResult' || last === 'nbOver' ? steps.length - 1 : steps.length), marks = [0];
   for (let i = 1; i < n; i++) if (steps[i].seg !== steps[i - 1].seg) marks.push(i / n);
   marks.push(1);
   const seg = steps[at].seg;
@@ -313,27 +313,4 @@ export function quizOutcome(unit, steps, results) {
     const mine = steps.map((s, at) => ({ s, at })).filter(x => x.s.counts && x.s.ex.can === i);
     return { text, failed: mine.filter(x => results[x.at] === false).map(x => x.at), model: mine.map(x => x.s.ex).find(e => e.type === 'response')?.model || '' };
   });
-}
-
-/* ---------- 手帐页的内容 ---------- */
-const shelfOf = c => c.kind === 'grammar' ? 'gm' : c.kind === 'pron' ? 'pr' : c.shelf === 'grammar' ? 'gm' : c.shelf === 'pron' ? 'pr' : 'tp';
-const G_TOTAL = STORY_SYLLABUS.flatMap(u => u[1]).filter(([, name]) => name).length;
-
-/** 手帐页：学过的内容里发音 / 语法 / 文化各有什么（state 只用到哪几课、哪几次小测做完了）。 */
-export function albumOf(state) {
-  const done = l => (state.lessons[l.id]?.done ?? state.lessons[l.id]?.d1) != null; // 两天课学完第 1 天就收进手帐
-  const texts = STORY_LESSONS;
-  const cards = STORY_LESSONS.filter(done).flatMap(l => l.cards.map(c => ({ c, l, shelf: shelfOf(c) })));
-  // 拼读小抄：三个发音小节各一张，跟着那一课收进来（旧进度学过第 0 课的也算）
-  const cribs = SOUNDS.map(x => ({ s: { title: x.title, rows: x.steps.filter(s => s.type === 'sound').flatMap(s => s.words.map((w, i) => ({ s: i ? '' : s.s, w: w.w, zh: w.zh, c: s.c, pic: s.pic }))) }, got: done({ id: x.lesson }) || done({ id: 'sl-00' }) }));
-  const units = STORY_SYLLABUS.map(([name, list], u) => {
-    const sum = STORY_UNIT_SUMMARIES.find(x => x.unit === u + 1);
-    return { n: u + 1, name, sum, sumGot: !!sum && state.quiz[`unit-${u + 1}`]?.done != null,
-      lessons: list.map(([n, plan]) => { const l = texts.find(x => x.n === n), got = !!l && done(l);
-        return { n, plan, got, main: got ? cards.find(x => x.l === l && x.c.kind === 'grammar') : null, extra: got ? cards.filter(x => x.l === l && x.shelf === 'gm' && x.c.kind !== 'grammar') : [] }; }) };
-  });
-  // 单词：学过的课的重点词；最近一次复习没选「认识」的算不熟
-  const words = STORY_LESSONS.filter(done).flatMap(l => l.words.map(w => ({ w, l, weak: !!state.cards[`${l.id}:${w.de}`]?.weak })));
-  return { cribs, pron: cards.filter(x => x.shelf === 'pr'), tips: cards.filter(x => x.shelf === 'tp'), units, words,
-    count: { pr: cribs.filter(x => x.got).length + cards.filter(x => x.shelf === 'pr').length, gm: cards.filter(x => x.c.kind === 'grammar').length, gmAll: G_TOTAL, tp: cards.filter(x => x.shelf === 'tp').length, wd: words.length, weak: words.filter(x => x.weak).length } };
 }

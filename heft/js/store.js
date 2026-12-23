@@ -13,7 +13,7 @@ export const PACK_GAPS = [2, 9]; // 词包词 5 个一组，一组算一题
 export const WRONG_GAPS = [1]; // 做错的练习：隔天原题再来，做对就移出（当天没做对的，第二天还来）
 export const CHECK_GAPS = [1, 4]; // 隔天检查：学完第 2 天一次，过了再隔 4 天一次
 
-export const blank = () => ({ lessons: {}, cards: {}, checks: {}, quiz: {}, log: {}, packs: {}, wrong: {}, gram: {}, shift: 0 });
+export const blank = () => ({ lessons: {}, cards: {}, checks: {}, quiz: {}, log: {}, packs: {}, wrong: {}, gram: {}, pts: {}, shift: 0 });
 export function needsIntro(state, seen) {
   return !seen && Object.keys(state.lessons).length === 0 && Object.keys(state.quiz).length === 0;
 }
@@ -37,7 +37,7 @@ export function importCode(text) {
   const parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
   const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   if (!isObject(parsed)) throw new Error('口令不对');
-  for (const key of ['lessons', 'cards', 'checks', 'quiz', 'log', 'packs', 'wrong', 'gram']) {
+  for (const key of ['lessons', 'cards', 'checks', 'quiz', 'log', 'packs', 'wrong', 'gram', 'pts']) {
     if (Object.hasOwn(parsed, key) && !isObject(parsed[key])) throw new Error('口令不对');
   }
   return { ...blank(), ...parsed };
@@ -137,7 +137,7 @@ export function partOf(s, lesson) {
 export function completeDay1(s, lesson, ts) {
   const d = dayNum(ts), p = s.lessons[lesson.id] ||= {};
   if (p.d1 != null || p.done != null) return s;
-  p.d1 = d; delete p.at;
+  p.d1 = d; delete p.at; s.fresh = lesson.id; // 下次打开手帐，这一课的铅笔稿涂上颜色
   for (const word of lesson.words || []) s.cards[cardKey(lesson.id, word)] = { due: d + CARD_GAPS[0], stage: 0 };
   logDay(s, ts, { type: 'lesson', id: lesson.id });
   return s;
@@ -200,7 +200,13 @@ export function rateWrong(s, key, ok, ts) {
   use(s, ts, 'q'); logDay(s, ts, { type: 'review', id: 'cards' }, 1);
   return s;
 }
-/** 每课一个语法点：这个点的小空、填空、拼句累计对了几次、错了几次（手帐标薄弱点用）。 */
+const KEEP = 12; // 一条语法记最近几题
+/** 手帐的「常错」：一道题的对错记到它考的那一条上（'sl-09.akk'），只留最近 12 题，练好了自然会下榜。 */
+export function notePoint(s, id, ok) { s.pts[id] = [...(s.pts[id] || []), ok ? 1 : 0].slice(-KEEP); return s; }
+/** 练一轮全对：从常错里拿走，重新记。 */
+export function clearPoint(s, id) { delete s.pts[id]; return s; }
+export function clearWords(s, keys) { for (const k of keys) if (s.cards[k]) Object.assign(s.cards[k], { weak: false, miss: 0 }); return s; }
+/** 旧的按课累计（一课几条语法分不开）。2026-12-23 起「常错」看 pts，这里留着不丢，也不拿来猜。 */
 export function noteGrammar(s, id, ok) { const g = s.gram[id] ||= { ok: 0, no: 0 }; g[ok ? 'ok' : 'no']++; return s; }
 /** 两天课第 2 天练习里没做对的重点词，学完这课时用。 */
 export function noteMissed(s, id, words) { const p = s.lessons[id] ||= {}; p.miss = [...new Set([...(p.miss || []), ...words])]; return s; }

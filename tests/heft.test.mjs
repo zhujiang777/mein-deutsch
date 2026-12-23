@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STORY_LESSONS, STORY_UNIT_SUMMARIES, SOUNDS } from '../data/story-lessons.js';
-import { DAILY, migrate, addWrong, rateWrong, ratePack, noteMissed, noteGrammar, blank, needsIntro, exportCode, importCode, course, today, reviewQueue, findItem, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, dayNum, CARD_GAPS } from '../heft/js/store.js';
+import { STORY_LESSONS, STORY_UNIT_SUMMARIES, SOUNDS, NOTES, NOTE_LINKS, TESTS } from '../data/story-lessons.js';
+import { DAILY, migrate, addWrong, rateWrong, ratePack, noteMissed, noteGrammar, notePoint, clearPoint, clearWords, blank, needsIntro, exportCode, importCode, course, today, reviewQueue, findItem, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, dayNum, CARD_GAPS } from '../heft/js/store.js';
 import { execFileSync } from 'node:child_process';
-import { packGroups, findExercise, reviewOptions, kindOf, mistake, askAgain, spotAt, keyLine, keyGaps, buildLesson, buildQuiz, buildReview, rulerOf, correct, closest, pieces, entry, sameText, clozeAt, quizOutcome, albumOf, tableGroups } from '../heft/js/flow.js';
+import { UNITS, TOTAL, nodesOf, nodeOf, got, learnt, linked, pointOf, weakPoint, weakPoints, weakWords, drillOf, cribs } from '../heft/js/graph.js';
+import { packGroups, findExercise, reviewOptions, kindOf, mistake, askAgain, spotAt, keyLine, keyGaps, buildLesson, buildQuiz, buildReview, rulerOf, correct, closest, pieces, entry, sameText, clozeAt, quizOutcome, tableGroups } from '../heft/js/flow.js';
 
 const DAY = 86400000, T0 = new Date(2026, 10, 12, 9).getTime();
 const L1 = STORY_LESSONS[0];
@@ -65,7 +66,7 @@ test('旧进度：第 0 课没有了，学习记录还认得；第 1–4 课学�
   assert.equal(findItem('sl-00').lesson.title, '发音入门'); assert.ok(!course().some(i => i.id === 'sl-00'));
   assert.equal(s.lessons['sl-02'].at, undefined); assert.equal(s.lessons['sl-01'].done, 2);
   s.lessons['sl-02'].at = 5; migrate(s, T0); assert.equal(s.lessons['sl-02'].at, 5, '只清一次');
-  assert.ok(albumOf(s).cribs.every(c => c.got), '学过第 0 课的，小抄都在');
+  assert.ok(cribs(s).every(c => c.got), '学过第 0 课的，小抄都在');
 });
 
 test('学完的课隔天进复习：卡 + 课后小材料 + 隔天检查', () => {
@@ -135,7 +136,7 @@ test('一课两天：第 1 天预习、听、精读、词包，词当天进复�
   t = today(s, D + DAY);
   assert.equal(t.kind, 'go'); assert.equal(t.item.id, 'sl-05'); assert.equal(partOf(s, L5), 2);
   assert.equal(reviewQueue(s, D + DAY).filter(x => x.lessonId === 'sl-05').length, 0, '昨天的词第 2 天上课就练，开头不重复出');
-  assert.equal(albumOf(s).words.filter(x => x.l === L5).length, L5.words.length, '第 1 天学完就收进手帐');
+  assert.ok(got(s, 5) && !learnt(s, 5), '第 1 天学完就收进手帐，整课学完才算学了一课');
   rateCard(s, `sl-05:${L5.words[0].de}`, true, D + DAY);
   completeLesson(s, L5, D + DAY);
   assert.equal(s.cards[`sl-05:${L5.words[0].de}`].stage, 1, '学完第 2 天不重置已经复习过的卡');
@@ -311,30 +312,43 @@ test('拼写只差一两个字母：级别不动，明天再来', () => {
   assert.equal(s.cards[key].due, dayNum(T0 + 4 * DAY) + 1);
 });
 
-test('手帐页：学到哪亮到哪；语法 29 个点，小贴士按发音 / 语法 / 文化分开', () => {
-  const empty = albumOf(blank());
-  assert.deepEqual(empty.count, { pr: 0, gm: 0, gmAll: 29, tp: 0, wd: 0, weak: 0 });
-  assert(empty.units.every(u => u.lessons.every(x => !x.got)) && empty.cribs.every(c => !c.got));
-  const s = blank();
-  STORY_LESSONS.slice(0, 4).forEach((l, i) => completeLesson(s, l, T0 + i * DAY));
-  const a = albumOf(s);
-  assert.equal(a.count.gm, 4);
-  assert.equal(a.count.pr, 3 + a.pron.length);
-  assert(a.pron.some(x => x.c.title === 'China') && a.tips.every(x => !x.c.shelf));
-  const u1 = a.units[0];
-  assert.deepEqual(u1.lessons.map(x => x.main.c.kind), ['grammar', 'grammar', 'grammar', 'grammar']);
-  assert(u1.lessons[0].extra.some(x => x.c.title === 'der · die · das'));
-  assert.equal(u1.sumGot, false);
-  completeQuiz(s, STORY_UNIT_SUMMARIES[0], [], T0 + 6 * DAY);
-  assert.equal(albumOf(s).units[0].sumGot, true);
-  // 单词签：学过的课的重点词都在；复习时没选「认识」的进「不熟」，再选「认识」就摘掉
-  assert.equal(a.count.wd, STORY_LESSONS.slice(0, 4).reduce((n, l) => n + l.words.length, 0));
-  const key = Object.keys(s.cards)[0];
-  rateCard(s, key, 'fuzzy', T0 + 7 * DAY);
-  assert.equal(albumOf(s).count.weak, 1);
-  rateCard(s, key, true, T0 + 8 * DAY);
-  assert.equal(albumOf(s).count.weak, 0);
-  assert(a.units.slice(1).every(u => u.lessons.every(x => !x.got && (x.plan || x.n === 30))));
+test('手帐的知识网：每条讲解有固定编号，补的数据和线都对得上，主语法排第一', () => {
+  const ids = new Set();
+  for (const l of STORY_LESSONS) {
+    l.cards.forEach(c => { const id = `${l.id}.${c.key}`; assert.ok(c.key && !ids.has(id), id); ids.add(id); });
+    const nd = nodesOf(l.n); assert.ok(nd[0].main, l.id); assert.equal(nd.filter(x => x.main).length, 1);
+    nd.forEach(x => { assert.equal(nodeOf(x.id).id, x.id); if (x.kind !== 'tp') assert.ok([...x.name].length <= 20, `${x.id} 名字太长，网里放不下：${x.name}`); });
+  }
+  for (const k of [...Object.keys(NOTES), ...Object.keys(TESTS)]) assert.ok(ids.has(k), k);
+  NOTE_LINKS.forEach(([a, b]) => { assert.ok(nodeOf(a) && nodeOf(b), `${a} → ${b}`); assert.ok(nodeOf(a).n <= nodeOf(b).n, `${a} → ${b} 倒着接了`); });
+  assert.equal(TOTAL, UNITS.reduce((n, u) => n + u.ls.length, 0)); assert.deepEqual(linked('sl-09.akk').from, ['sl-06.ein', 'sl-08.mein', 'sl-09.haben']);
+});
+
+test('每道练习最多记到一条上，题号都存在；填空和拼句基本都标了考哪一条', () => {
+  const all = Object.values(TESTS).flat(); assert.equal(new Set(all).size, all.length, '同一道题记了两条');
+  all.forEach(k => { const [id, ex] = k.split(':'); assert.ok(findExercise(id, ex), k); });
+  assert.equal(pointOf('sl-09', { type: 'ex', ex: { id: 'x2' } }), 'sl-09.akk'); assert.equal(pointOf(null, { type: 'ex', wrong: 'unit-3:z5', ex: { id: 'z5' } }), 'sl-09.akk');
+  assert.equal(pointOf('sl-09', { type: 'card', part: 'q', card: STORY_LESSONS[8].cards.find(c => c.kind === 'grammar') }), 'sl-09.akk'); assert.equal(pointOf('sl-09', { type: 'ex', ex: { id: 'x12' } }), null);
+});
+
+test('常错：做满 5 题、错三成以上才算；只看最近 12 题；练一轮全对就拿走；旧的按课累计留着不猜', () => {
+  const s = blank(), id = 'sl-09.akk'; s.gram = { 'sl-09': { ok: 1, no: 9 } };
+  assert.equal(weakPoints(s).length, 0, '旧数据分不清是哪一条，不拿来猜'); assert.deepEqual(s.gram, { 'sl-09': { ok: 1, no: 9 } });
+  for (const ok of [false, false, true, true]) notePoint(s, id, ok); assert.equal(weakPoint(s, id), null, '不满 5 题');
+  notePoint(s, id, true); assert.deepEqual(weakPoint(s, id), { no: 2, of: 5 });
+  notePoint(s, 'sl-07.kein', false); for (let i = 0; i < 4; i++) notePoint(s, 'sl-07.kein', false); assert.deepEqual(weakPoints(s).map(o => o.x.id), ['sl-07.kein', id], '错得多的在前');
+  for (let i = 0; i < 12; i++) notePoint(s, id, true); assert.equal(weakPoint(s, id), null); assert.equal(s.pts[id].length, 12);
+  clearPoint(s, 'sl-07.kein'); assert.equal(weakPoints(s).length, 0);
+  completeLesson(s, L1, T0); const key = Object.keys(s.cards)[0]; rateCard(s, key, false, T0 + DAY); assert.equal(weakWords(s).length, 0, '错一次不算');
+  rateCard(s, key, false, T0 + 2 * DAY); assert.deepEqual(weakWords(s).map(o => o.key), [key]); clearWords(s, [key]); assert.equal(weakWords(s).length, 0);
+});
+
+test('练一条：每条主语法都凑得满 5 题，不重复；小语法点至少 2 题；填空的答案填回去是原句', () => {
+  for (const l of STORY_LESSONS) for (const x of nodesOf(l.n)) {
+    const d = drillOf(x.id); if (x.main) assert.equal(d.length, 5, x.id); else if (x.kind === 'gm' && x.more.drill) assert.ok(d.length >= 2, x.id);
+    if (!x.pack) assert.equal(new Set(d.map(e => `${e.type}${e.answer}${e.prompt}${e.audioText || ''}`)).size, d.length, `${x.id} 有重复的题`);
+    d.filter(e => e.id?.startsWith('d')).forEach(e => { assert.ok(e.prompt.includes('___') && e.options.length >= 2, `${x.id} ${e.prompt}`); assert.ok(l.lines[e.line].de.toLowerCase().includes(e.prompt.replace('___', e.options[0]).replace(/[.]$/, '').toLowerCase()), `${x.id} ${e.prompt}`); });
+  }
 });
 
 test('应用引用的每个本地文件都在仓库里（2026-11-15 清理时误删过录音文件，本机有、线上没有，开口题一直评不了分）', async () => {

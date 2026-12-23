@@ -87,7 +87,7 @@
 1. **读大纲**：`docs/course-outline.md` 里这一课的安排和“还不能用”。整个单元一起起草（三课之间要连成一条线，共用一个梗）。
 2. **起草**：写成一份给人看的草稿（Markdown，放 `lab/drafts/unit-N.md`，样板是 `docs/examples/unit-2-draft.md`）。每课包括：课文逐句带中文、预习词、新词、整体短语、词包、语法卡（先做的小空 + 规则 + 表）、发音卡、小贴士、练习表、第 2 天的安排（盲听题、听写句、跟读句、开口题、隔天检查）、课后小材料、每个重点词的 2 条搭配和 2 条例句；最后是单元总表和小测的提纲。开头 5 行以内说清三课各发生什么、各教什么；结尾列“要作者定的事”，最多 5 条，每条写上自己的倾向。
 3. **自查，再给作者审**：过一遍下面的“内容自查清单”。作者点头之前不进数据、不录音。
-4. **做进数据**：`data/story-lessons.js` 里加课、加 `WORD_MORE`、加进 `STORY_LESSONS`；单元最后一课之后加 `STORY_UNIT_SUMMARIES`。`tests/heft.test.mjs` 里的课程顺序要跟着加。
+4. **做进数据**：每条讲解起一个 `key`，并填 `NOTES`、`NOTE_LINKS`、`TESTS`（手帐的知识网和「常错」用，见 `docs/schema.md`）。`data/story-lessons.js` 里加课、加 `WORD_MORE`、加进 `STORY_LESSONS`；单元最后一课之后加 `STORY_UNIT_SUMMARIES`。`tests/heft.test.mjs` 里的课程顺序要跟着加。
 5. **要画**：每课 5–6 张预习贴纸、1 张首页封面场景；有新角色再加头像。做法见 `docs/design.md`。画没到之前可以先往下做（没有贴纸的词会自动用无图版式）。
 6. **录音**：`node tools/voice-script.mjs` → `python3 tools/gen_story_audio.py --dry` 看条数和额度 → 去掉 `--dry` 生成。一课约 90–110 条、1800–2000 额度。
 7. **测试**：`npm test` 全绿（含“先教后考”“每条要念的字都有录音”）。

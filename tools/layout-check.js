@@ -19,7 +19,7 @@ function textBoxes(root) {
   }
   return out;
 }
-export function inspect(page) {
+export function inspect(page, stay = false) {
   const bad = [], W = document.documentElement.clientWidth, view = page.querySelector('.hf-body')?.getBoundingClientRect();
   // 滚出去、被裁掉的字不算
   const boxes = textBoxes(page).map(b => ({ ...b, rects: b.rects.filter(r => !view || !b.el.closest('.hf-body') || (r.bottom > view.top + 2 && r.top < view.bottom - 2)).map(r => view && b.el.closest('.hf-body') ? new DOMRect(r.x, Math.max(r.y, view.top), r.width, Math.min(r.bottom, view.bottom) - Math.max(r.y, view.top)) : r) })).filter(b => b.rects.length);
@@ -36,7 +36,7 @@ export function inspect(page) {
   }
   // 滚到底，最后一样内容还被底部按钮压着
   const foot = page.querySelector('.hf-foot'), body = page.querySelector('.hf-body');
-  if (foot?.offsetHeight && body) {
+  if (foot?.offsetHeight && body && !stay) {
     if (body.scrollWidth > body.clientWidth + 1) bad.push(`内容能左右拖（${body.scrollWidth} > ${body.clientWidth}）`);
     if (foot.getBoundingClientRect().bottom > innerHeight + 1) bad.push('底部按钮出屏');
     if (body.clientHeight < 90) bad.push(`中间只剩 ${body.clientHeight} 高`);
@@ -113,4 +113,24 @@ export async function checkWords({ pause = 12 } = {}) {
     for (const l of STORY_LESSONS) for (const g of packGroups(l)) for (const kind of ['match', 'hear']) await draw('rvPack', { lesson: l, group: g, kind }, `${g.key} ${kind}`);
   } finally { undo(); HTMLMediaElement.prototype.play = play; app.innerHTML = was; }
   return { width: innerWidth, screens: n, bad: out };
+}
+
+/** 手帐：第一屏、每个单元、每一条、每一课、四个目录、每个词，各画一遍查一次。先跑 seed()。 */
+export async function checkBook({ pause = 60 } = {}) {
+  const { UNITS, nodesOf, PLAN, lessonOf } = await import('../heft/js/graph.js'), undo = still(), play = HTMLMediaElement.prototype.play, out = []; let n = 0;
+  HTMLMediaElement.prototype.play = () => Promise.reject(new Error('排版检查时不放声音'));
+  const ls = Object.keys(PLAN).map(Number), e = encodeURIComponent;
+  const pages = ['', ...UNITS.map(u => `u/${u.n}`), ...['gm', 'wd', 'pr', 'tp'].map(k => `i/${k}`), 'c/0', 'c/1', 'c/2', 't/1', 't/2', 't/3', 't/4', ...ls.map(k => `l/${k}`), ...ls.flatMap(k => nodesOf(k).map(x => `p/${e(x.id)}`)), ...ls.flatMap(k => (lessonOf(k)?.words || []).map((_, i) => `w/${k}/${i}`)), 's/9/listen', 's/9/cards/', 's/12/dict', 's/12/shadow'];
+  try {
+    for (const h of pages) {
+      const want = `#/heft${h ? `/${h}` : ''}`; let page = null;
+      document.querySelector('.hf-page')?.setAttribute('data-old', '1'); location.hash = want; await wait(pause);
+      for (let k = 0; k < 40 && (!(page = document.querySelector('.hf-page:not([data-old])')) || location.hash !== want); k++) { await wait(200); if (location.hash !== want) location.hash = want; }
+      if (!page) { out.push(`${h} 没画出来`); continue; }
+      document.getAnimations().forEach(a => { try { a.finish(); } catch { /* 循环动画 */ } }); n++;
+      const body = page.querySelector('.hf-body');
+      for (let y = 0; ; y += body.clientHeight - 40) { body.scrollTop = y; for (const b of inspect(page, true)) out.push(`${h || '第一屏'}  ${b}`); if (y + body.clientHeight >= body.scrollHeight - 2) break; }
+    }
+  } finally { undo(); HTMLMediaElement.prototype.play = play; location.hash = '#/'; }
+  return { width: innerWidth, screens: n, bad: [...new Set(out)] };
 }

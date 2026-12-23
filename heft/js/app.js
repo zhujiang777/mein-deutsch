@@ -1,5 +1,5 @@
 // 试学课入口：首页手帐本 → 一课一屏一屏走 → 完成页。产品规则见 docs/product.md，界面规范见设计系统 README。
-import { migrate, addWrong, noteMissed, noteGrammar, ratePack, rateWrong, load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=28';
+import { migrate, addWrong, noteMissed, noteGrammar, notePoint, ratePack, rateWrong, load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=29';
 import { buildLesson, buildQuiz, buildReview, rulerOf, askAgain, mistake, isGrammar } from './flow.js';
 import { hydrate, lessonRuler, artReady, sceneOf, seal, ico, avatar } from './art.js';
 import { bigTick, fx } from './feel.js';
@@ -8,7 +8,9 @@ import { coverCard } from './pages.js';
 import { showSlip } from './play.js';
 import './sounds.js';
 import { STORY_LESSONS } from '../../data/story-lessons.js';
-import { albumPage, calendar } from './album.js';
+import { calendar } from './album.js';
+import { notebook, leaveNotebook, segment, drill, drillWords, did } from './notebook.js';
+import { pointOf } from './graph.js';
 import { getAssessmentSecrets, setAssessmentSecrets } from '../../js/secrets.js';
 import { checkAssessmentConnection, assessmentConfigured, assessmentErrorMessage } from '../../js/pronunciation-assessment.js';
 import { loadManifest, stop, sfx, playWord } from './audio.js';
@@ -151,7 +153,7 @@ addEventListener('resize', fitStage);
 
 /* ================= 一课：一屏一屏走 ================= */
 // keep：中途退出记住停在哪一步（只有课文课需要）。onStep(step, ok)：离开一步时把这一步的结果交出去（复习用它记卡片）。
-function run({ id, steps, lesson = null, unit = null, start = 0, keep = false, back = '#/', onStep, onFinish }) {
+function run({ id, steps, lesson = null, unit = null, start = 0, keep = false, back = '#/', onStep, onFinish = () => {} }) {
   let at = Math.min(start, steps.length - 1), cleanups = [], detour = [];
   const results = {}, misses = {}, flags = {};
   app.innerHTML = `<div class="md-page hf-page hf-run"><div class="md-top"><button type="button" class="x" aria-label="关闭" data-i="x"></button><div class="hf-rul"></div></div>
@@ -190,19 +192,22 @@ function run({ id, steps, lesson = null, unit = null, start = 0, keep = false, b
     const fresh = body.cloneNode(false); page.replaceChild(fresh, page.querySelector('.hf-body')); page.className = 'md-page hf-page hf-run';
     const fade = () => fresh.classList.toggle('more', fresh.scrollHeight - fresh.scrollTop - fresh.clientHeight > 6);
     fresh.addEventListener('scroll', fade, { passive: true }); const ro = new ResizeObserver(fade), mo = new MutationObserver(fade); ro.observe(fresh); mo.observe(fresh, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); cleanups.push(() => { ro.disconnect(); mo.disconnect(); });
-    rul.style.visibility = step.type === 'finish' || step.type === 'quizResult' ? 'hidden' : ''; R.set(r.p, r.name);
+    rul.style.visibility = step.type === 'finish' || step.type === 'quizResult' || step.type === 'nbOver' ? 'hidden' : ''; R.set(r.p, r.name);
     footEl.innerHTML = ''; page.dataset.step = step.type;
     const mine = at;
-    await RENDER[step.type]({ lesson: step.lesson || lesson, unit, step, body: fresh, foot, foot2, footHtml, slip, bump, footEl, skin: (cls = '') => { page.className = `md-page hf-page hf-run p34 ${cls}`; }, redo, next: () => { if (mine === at) next(); }, flags: (flags[at] ||= {}), exit: () => { leave(); if (keep) { savePlace(state, id, at + 1); commit(); } location.hash = back; }, result: (ok, miss) => { results[at] = ok; misses[at] = miss; }, results, steps, cleanup: f => cleanups.push(f) });
+    await RENDER[step.type]({ back, state, save: commit, again: route, lesson: step.lesson || lesson, unit, step, body: fresh, foot, foot2, footHtml, slip, bump, footEl, skin: (cls = '') => { page.className = `md-page hf-page hf-run p34 ${cls}`; }, redo, next: () => { if (mine === at) next(); }, flags: (flags[at] ||= {}), exit: () => { leave(); if (keep) { savePlace(state, id, at + 1); commit(); } location.hash = back; }, result: (ok, miss) => { results[at] = ok; misses[at] = miss; }, results, steps, cleanup: f => cleanups.push(f) });
     hydrate(page);
   }
   show();
 }
 
+/** 这道题考的是哪一条语法，就把对错记到那一条上（手帐的「常错」）。 */
+const notedPoint = (id, step, ok) => { const p = pointOf(id, step); if (p && ok != null) notePoint(state, p, ok === true); };
 /** 上课、做总表练习时记下没做对的：词早点再来，别的题明天原题再做；语法题累计对错。 */
 const learn = (id, lesson) => (step, ok, miss) => {
   if (ok == null || step.counts || step.seg === 'sound' || step.seg === 'preview') return; // 发音和预习只是先见一面，不记错
   if (isGrammar(step)) noteGrammar(state, id, ok);
+  notedPoint(id, step, ok);
   if (!ok && step.type === 'ex') {
     const m = mistake(lesson, step), words = miss?.length ? (lesson?.words || []).filter(w => miss.includes(w.de)).map(w => w.de) : m.words;
     if (m.keep) addWrong(state, id, step.ex.id, now());
@@ -337,7 +342,7 @@ function reviewPage() {
       if (ok != null) {
         if (step.type === 'rvCard') rateCard(state, step.key, ok, now());
         else if (step.type === 'rvPack') ratePack(state, step.key, ok, now());
-        else if (step.wrong) rateWrong(state, step.wrong, ok, now());
+        else if (step.wrong) { rateWrong(state, step.wrong, ok, now()); notedPoint(null, step, ok); }
         if (ok !== true) { askAgain(steps, step); if (step.type === 'rvCard') again.add(step.word.de); }
       }
       if (step.read) markRead(state, step.read, now());
@@ -360,22 +365,33 @@ function nextUp(item, again) {
   app.querySelector('.sec').onclick = () => { location.replace('#/'); };
 }
 
+/* ================= 手帐：看的几页在 notebook.js，练习和“只挑一个环节”走上课那一套 ================= */
+function heftPage(parts) {
+  const [k, a, b] = parts.map(decodeURIComponent), job = k === 'drill' ? drill(state, a) : k === 'words' ? drillWords(state, Math.floor(now() / 86400000)) : k === 's' ? segment(state, +a, b) : null;
+  if (['drill', 'words', 's'].includes(k) && !job) { location.replace('#/heft'); return; }
+  if (!job) { notebook(app, state, parts, commit); return; }
+  run({ id: 'heft', ...job,
+    onStep: k === 's' ? learn(job.lesson.id, job.lesson) : (step, ok) => { if (ok == null || step.type !== 'ex') return; notedPoint(job.from, step, ok); commit(); },
+    onFinish: () => { if (k === 's') did.add(`${a}/${b}`); location.replace(job.back); } });
+}
+
 /* ================= 路由 ================= */
 function route() {
   document.querySelector('.md-pull')?.remove();
   stop();
-  const [, name, id, at] = location.hash.split('/');
+  const [, name, id, at] = location.hash.split('/'), parts = location.hash.split('/').slice(2).filter(Boolean);
+  if (name !== 'heft' || ['drill', 'words', 's'].includes(id)) leaveNotebook();
   app.onclick = null;
   if (needsIntro(state, localStorage.getItem(INTRO_KEY) === '1')) {
     setTab('');
     introPage();
     return;
   }
-  setTab(!name ? 'today' : name === 'heft' ? 'heft' : name === 'log' || (name === 'me' && id !== 'score') ? 'me' : '');
+  setTab(!name ? 'today' : name === 'heft' ? (parts.length || state.fresh ? '' : 'heft') : name === 'log' || (name === 'me' && id !== 'score') ? 'me' : '');
   if (name === 'lesson') lessonPage(id, at);
   else if (name === 'quiz') quizPage(id, at);
   else if (name === 'log') logPage();
-  else if (name === 'heft') albumPage(app, state, now(), { numOf, findItem });
+  else if (name === 'heft') heftPage(parts);
   else if (name === 'me') (id === 'score' ? scoreTest : mePage)();
   else if (name === 'review') reviewPage();
   else home();
