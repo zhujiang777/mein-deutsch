@@ -41,9 +41,16 @@ export const drillSay = d => d.say || `${d.sj === 'Sie' && d.row === 5 ? 'Sie' :
 /** 例词里去掉标读音的方括号：'der K[ä]se' → 'der Käse'。页面和配音清单共用。 */
 export const plainWord = w => w.replace(/[[\]]/g, '');
 /** 一音一屏。name / say：字母名和配音念法（字母合在一起的没有名字）；c：嘴怎么动，不用拼音、英语做类比；words：例词，[ ] 里是这个读音。 */
-const S = (id, s, name, say, c, words, pic) => ({ type: 'sound', id, s, ...(name ? { name, say } : {}), c, words: words.map(([w, zh]) => ({ w, zh })), ...(pic ? { pic } : {}) });
-/** 听辨：先并排听两个，再盲听连猜。about：这一组考的是哪几屏。 */
-const P2 = (about, a, b) => ({ type: 'pair', about, items: [a, b].map(([w, zh, say]) => ({ w, zh: zh || '', say: say || plainWord(w) })) });
+const S = (id, s, name, say, c, words) => ({ type: 'sound', id, s, ...(name ? { name, say } : {}), c, words: words.map(([w, zh]) => ({ w, zh })) });
+/** 听辨时每个词看哪个口型（heft/js/mouth.js 里的名字）、一句话说差在哪。键 = 要放的那条录音。 */
+const CUE = {
+  Eh: ['E', '嘴张大一点'], Ih: ['I', '嘴角拉得更开'], Oh: ['O', '嘴唇收圆'], Uh: ['U', '收得更小'], Emm: ['M', '双唇闭上'], Enn: ['N', '嘴唇张开'], wir: ['W', '喉咙振动'], vier: ['V', '喉咙不振动'],
+  so: ['S', '喉咙振动'], 'der Zoo': ['Z', '先出 t，再出 s'], schon: ['O', '直接收圆'], schön: ['Ö', '先摆 e，再收圆'], für: ['Ü', '嘴唇收圆'], reisen: ['S', '喉咙振动'], reißen: ['ß', '喉咙不振动'],
+  Wien: ['ie', '长长的 i'], 'der Wein': ['ei', '从 a 滑到 i'], nein: ['ei', '从 a 滑到 i'], neun: ['eu', '从 o 滑到 i'], 'die Küche': ['ich', '摆 i 的嘴形，送气'], 'der Kuchen': ['ach', '气从最里面擦出来'], 'die Kirche': ['ich', '嘴唇不往前伸'], 'die Kirsche': ['sch', '嘴唇往前伸'],
+  bitte: ['-e', '嘴微微张开'], bitter: ['-er', '嘴张大一点'],
+};
+/** 听辨：先并排听两个，再盲听连猜。about：这一组考的是哪几屏。第 4 项可以给这一组单独写口型和差别。 */
+const P2 = (about, a, b) => ({ type: 'pair', about, items: [a, b].map(([w, zh, say, cue]) => { const v = say || plainWord(w), [mouth, tip] = cue || CUE[v]; return { w, zh: zh || '', say: v, mouth, tip }; }) });
 const HEAR = (id, name, say, options) => ({ type: 'ex', ex: listen(id, 'Lena', [...name.toUpperCase()].join(' – '), '拼的是哪个名字？', options, { say, detail: true }) });
 const BELL = blind => ({ type: 'stop', stop: { blind: blind.map(([de, zh, say]) => ({ de, zh, ...(say ? { say } : {}) })) } });
 export const SOUNDS = [
@@ -67,8 +74,8 @@ export const SOUNDS = [
       S('T', 'T t', 'te', 'Teh', '舌尖顶住上牙后面，送一口气', [['der [T]ag', '天']]),
       S('D', 'D d', 'de', 'Deh', '位置和 t 一样，气要轻，别送出来', [['[d]anke', '谢谢']]),
       S('B', 'B b', 'be', 'Beh', '双唇闭上再打开，气要轻', [['[b]itte', '请']]),
-      S('W', 'W w', 'we', 'Weh', '上牙轻碰下唇，喉咙振动。嘴唇别收圆', [['[w]o', '在哪里']], 'm-wv'),
-      S('V', 'V v', 'vau', 'Fau', '大多数词里读 f，喉咙不振动', [['[v]ier', '四']], 'm-wv'),
+      S('W', 'W w', 'we', 'Weh', '上牙轻碰下唇，喉咙振动。嘴唇别收圆', [['[w]o', '在哪里']]),
+      S('V', 'V v', 'vau', 'Fau', '大多数词里读 f，喉咙不振动', [['[v]ier', '四']]),
       P2(['W', 'V'], ['[w]ir', '我们'], ['[v]ier', '四']),
       HEAR('a2', 'Tim', 'Teh, Ih, Emm.', ['Tim', 'Tom', 'Tin']), HEAR('a3', 'Lena', 'Ell, Eh, Enn, Ah.', ['Lena', 'Lina', 'Lene']),
       BELL([['Tom', '你的室友'], ['Lena', '你的室友'], ['Lin', '你']]),
@@ -84,16 +91,16 @@ export const SOUNDS = [
       S('P', 'P p', 'pe', 'Peh', '双唇闭上再打开，送一口气', [['der [P]apa', '爸爸']]),
       S('J', 'J j', 'jot', 'Jott', '先摆 i 的嘴形，马上接后面的元音', [['[j]a', '是']]),
       S('Q', 'Q q', 'ku', 'Kuh', '后面总跟着 u，qu 读 kw', [['die [Qu]ittung', '收据']]),
-      S('R', 'R r', 'er', 'Err', '舌尖贴着下牙不动，舌头后部抬高，喉咙振动。舌尖别卷', [['[r]ot', '红']], 'm-r'),
+      S('R', 'R r', 'er', 'Err', '舌尖贴着下牙不动，舌头后部抬高，喉咙振动。舌尖别卷', [['[r]ot', '红']]),
       S('X', 'X x', 'ix', 'Iks', '读 ks', [['das Ta[x]i', '出租车']]),
-      S('Z', 'Z z', 'zett', 'Zett', 't 和 s 连成一个音，要短', [['das [Z]immer', '房间']], 'm-z'),
+      S('Z', 'Z z', 'zett', 'Zett', 't 和 s 连成一个音，要短', [['das [Z]immer', '房间']]),
       P2(['S', 'Z'], ['[s]o', '这样'], ['der [Z]oo', '动物园']),
-      S('Ä', 'Ä ä', 'ä', 'Ä', '先发 e，嘴再张大一点', [['der K[ä]se', '奶酪']], 'm-ae'),
-      S('Ö', 'Ö ö', 'ö', 'Ö', '先发 e，舌头不动，嘴唇收圆', [['sch[ö]n', '美、好']], 'm-oe'),
-      S('Ü', 'Ü ü', 'ü', 'Ü', '先发 i，舌头不动，嘴唇收圆', [['Tsch[ü]ss!', '拜拜']], 'm-ue'),
+      S('Ä', 'Ä ä', 'ä', 'Ä', '先发 e，嘴再张大一点', [['der K[ä]se', '奶酪']]),
+      S('Ö', 'Ö ö', 'ö', 'Ö', '先发 e，舌头不动，嘴唇收圆', [['sch[ö]n', '美、好']]),
+      S('Ü', 'Ü ü', 'ü', 'Ü', '先发 i，舌头不动，嘴唇收圆', [['Tsch[ü]ss!', '拜拜']]),
       S('Y', 'Y y', 'ypsilon', 'Ypsilon', '在这个词里读 ü', [['der T[y]p', '家伙']]),
       S('ß', 'ß', 'Eszett', 'Eszett', '和词尾的 s 一样，喉咙不振动。只出现在元音后面', [['die Stra[ß]e', '街']]),
-      P2(['O', 'Ö'], ['sch[o]n', '已经'], ['sch[ö]n', '美、好']), P2(['Ü'], ['v[ie]r', '四'], ['f[ü]r', '为了']), P2(['S', 'ß'], ['rei[s]en', '旅行'], ['rei[ß]en', '撕']),
+      P2(['O', 'Ö'], ['sch[o]n', '已经'], ['sch[ö]n', '美、好']), P2(['Ü'], ['v[ie]r', '四', '', ['ie', '嘴角拉开']], ['f[ü]r', '为了']), P2(['S', 'ß'], ['rei[s]en', '旅行'], ['rei[ß]en', '撕']),
       { type: 'echo', w: '', prompt: '把你自己的名字拼一遍' },
       { type: 'card', card: { kind: 'tip', title: '拼写', points: [['名词的第一个字母要大写，放在句子中间也一样。', 'Das ist der **B**us.', '这是公交车。'], 'ä、ö、ü 的两点别漏。schon 是“已经”，schön 是“美”。'] } },
       BELL([['Vogel', 'Lena 的姓'], ['Zürich', '苏黎世（瑞士城市）'], ['Japan', '日本']]),
@@ -107,9 +114,9 @@ export const SOUNDS = [
       S('eu', 'eu', '', '', '从 o 滑到 i', [['n[eu]', '新的']]),
       S('au', 'au', '', '', '从 a 滑到 u', [['[au]s', '来自']]),
       P2(['ei', 'ie'], ['W[ie]n', '维也纳'], ['der W[ei]n', '葡萄酒']), P2(['ei', 'eu'], ['n[ei]n', '不'], ['n[eu]n', '九']),
-      S('ich', 'ch', '', '', 'i、e、ä、ö、ü 后面：摆好 i 的嘴形，不出声，只送气', [['i[ch]', '我']], 'm-ich'),
-      S('ach', 'ch', '', '', 'a、o、u 后面：舌头后部抬高，气从嘴的最里面擦出来', [['au[ch]', '也']], 'm-ach'),
-      S('sch', 'sch', '', '', '嘴唇收圆往前伸，舌尖别卷', [['[sch]ön', '美、好']], 'm-sch'),
+      S('ich', 'ch', '', '', 'i、e、ä、ö、ü 后面：摆好 i 的嘴形，不出声，只送气', [['i[ch]', '我']]),
+      S('ach', 'ch', '', '', 'a、o、u 后面：舌头后部抬高，气从嘴的最里面擦出来', [['au[ch]', '也']]),
+      S('sch', 'sch', '', '', '嘴唇收圆往前伸，舌尖别卷', [['[sch]ön', '美、好']]),
       P2(['ich', 'ach'], ['die Kü[ch]e', '厨房'], ['der Ku[ch]en', '蛋糕']), P2(['ich', 'sch'], ['die Kir[ch]e', '教堂'], ['die Kir[sch]e', '樱桃']),
       S('-e', '-e', '', '', '在词尾：轻轻带过，别读重', [['bitt[e]', '请']]),
       S('-er', '-er', '', '', '在词尾：读成很轻的 a，听不到 r', [['imm[er]', '总是']]),
@@ -192,7 +199,7 @@ const LESSON_1 = {
       ] },
     { key: 'frage', after: 1, kind: 'tip', shelf: 'grammar', title: '问句', points: [['你是新来的：', 'Du bist neu hier.'], ['问“你是新来的吗”，把 bist 放到最前面。', '**Bist** du neu hier?'], '德语没有“吗”。听到动词在最前面，就知道对方在问你。'] },
     { key: 'artikel', after: 5, kind: 'tip', shelf: 'grammar', title: 'der · die · das', points: ['德语名词有三种性：阳性用 der，阴性用 die，中性用 das。', '性很难猜。背“咖啡”的时候，直接背 der Kaffee。'], words: ['der Kaffee', 'die Küche', 'das Zimmer'] },
-    { key: 'ch', after: 9, kind: 'pron', title: 'ich 和 ach 里的 ch', points: ['ich：摆好 i 的嘴形，停住，只送气。', 'ach：舌头后部抬高，气从嘴的最里面擦出来。', '读 ich 时嘴唇别收圆，收圆就成了 sch。'], pairs: ['ich', 'Ach so.'], example: 'Ich bin Lin.', pics: ['m-ich', 'm-ach'] },
+    { key: 'ch', after: 9, kind: 'pron', title: 'ich 和 ach 里的 ch', points: ['ich：摆好 i 的嘴形，停住，只送气。', 'ach：舌头后部抬高，气从嘴的最里面擦出来。', '读 ich 时嘴唇别收圆，收圆就成了 sch。'], pairs: ['ich', 'Ach so.'], mouths: ['ich', 'ach'], example: 'Ich bin Lin.' },
   ],
   exercises: [
     match('x1', [['neu', '新的'], ['hier', '这里'], ['der Kaffee', '咖啡'], ['der Bus', '公交车'], ['immer', '总是'], ['willkommen', '欢迎']]),
@@ -308,7 +315,7 @@ const LESSON_2 = {
         { line: 12, de: 'du wohnst auch hier!', zh: '你也住这儿！', v: 'wohnst', no: 'wohne', sj: 'du', row: 1, col: 2 },
       ] },
     { key: 'zweite', after: 12, kind: 'tip', shelf: 'grammar', title: '动词在第二位', points: [['疑问词放第一，动词放第二。别说成 Du wohnst wo?', 'Wo **wohnst** du?'], ['普通的句子，动词也在第二。', 'Ich **wohne** hier.'], ['und 和 aber 不算在内，从它们后面开始数。', 'Aber ich **komme** aus Köln.']] },
-    { key: 'lang', after: 11, kind: 'pron', title: '长音和短音', points: ['wohnen：o 后面有 h，o 读长，h 不发音。', 'kommen：o 后面有两个 m，o 读短。'], pairs: ['wohnen', 'kommen'], example: 'Ich wohne hier. Aber ich komme aus Köln.' },
+    { key: 'lang', after: 11, kind: 'pron', title: '长音和短音', points: ['wohnen：o 后面有 h，o 读长，h 不发音。', 'kommen：o 后面有两个 m，o 读短。'], pairs: ['wohnen', 'kommen'], mouths: ['o:', 'o.'], example: 'Ich wohne hier. Aber ich komme aus Köln.' },
     { key: 'china', after: 2, kind: 'tip', shelf: 'pron', title: 'China', points: ['开头的 Ch 和 ich 里的 ch 读法一样。', '在德国南部，也有人读成 k。'] },
   ],
   exercises: [
@@ -423,7 +430,7 @@ const LESSON_3 = {
         { line: 4, de: 'Er studiert schon sechs Jahre!', zh: '他都读了六年了！', v: 'studiert', no: 'studierst', sj: 'Er', row: 2, col: 1 },
         { line: 9, de: 'Er kocht gut.', zh: '他做饭确实好。', v: 'kocht', no: 'koche', sj: 'Er', row: 2, col: 2 },
       ] },
-    { key: 'stsp', after: 2, kind: 'pron', title: '词首的 st、sp', points: ['st 在词的开头，s 读成 sch：studieren。', 'sp 也一样：der Sport（运动）。', 'st 在词尾，s 照常读：du kommst。'], pairs: ['studieren', 'der Sport', 'Stimmt.', 'du kommst'], example: 'Was studierst du?', pics: ['m-sch'] },
+    { key: 'stsp', after: 2, kind: 'pron', title: '词首的 st、sp', points: ['st 在词的开头，s 读成 sch：studieren。', 'sp 也一样：der Sport（运动）。', 'st 在词尾，s 照常读：du kommst。'], pairs: ['studieren', 'der Sport', 'Stimmt.', 'du kommst'], mouths: ['sch', 'sch', 'sch', 'ß'], example: 'Was studierst du?' },
     { key: 'bwl', after: 2, kind: 'tip', title: 'BWL', points: ['BWL 是企业管理。在德国，学会计的人读的也是这个专业。', ['三个字母分开读：Be-We-El。', 'Ich studiere BWL.', '我学企业管理。']] },
   ],
   // 词包：整套给全，课文里只出现其中一两个
@@ -560,7 +567,7 @@ const LESSON_4 = {
         { line: 3, de: 'Wohnen Sie in Zimmer drei?', zh: '您住三号房间？', v: 'Wohnen', no: 'Wohnst', sj: 'Sie', row: 5, col: 2 },
       ],
       contrast: [['Bist du neu hier?', 'Sind Sie neu hier?'], ['Wohnst du hier?', 'Wohnen Sie hier?'], ['Tschüss!', 'Auf Wiedersehen!']], example: 'Sind Sie neu hier? Wohnen Sie in Zimmer drei?' },
-    { key: 'z', after: 3, kind: 'pron', title: 'z 和 s', points: ['Zimmer 的 z：舌尖抵住上牙龈，松开时 t 和 s 连着发出来，要短。', 'Sie 的 s 在元音前：气从舌尖和上牙龈之间擦出来，喉咙同时振动。', '手放在喉咙上试：发 s 有振动，发 z 没有。'], pairs: ['das Zimmer', 'Sie', 'zehn', 'so'], example: 'Wohnen Sie in Zimmer drei?', pics: ['m-z'] },
+    { key: 'z', after: 3, kind: 'pron', title: 'z 和 s', points: ['Zimmer 的 z：舌尖抵住上牙龈，松开时 t 和 s 连着发出来，要短。', 'Sie 的 s 在元音前：气从舌尖和上牙龈之间擦出来，喉咙同时振动。', '手放在喉咙上试：发 s 有振动，发 z 没有。'], pairs: ['das Zimmer', 'Sie', 'zehn', 'so'], mouths: ['Z', 'S', 'Z', 'S'], example: 'Wohnen Sie in Zimmer drei?' },
     { key: 'janein', after: 7, kind: 'tip', shelf: 'grammar', title: '一般疑问句：动词在句首', points: [['问“是不是”“在不在”，把动词放到句首。', '**Ist** Lena da?', 'Lena 在吗？'], ['主语跟在动词后面。', 'Wohnen **Sie** in Zimmer drei?', '您住三号房间吗？'], '回答先说 ja 或 nein。'] },
     { key: 'du', after: 9, kind: 'tip', title: 'du 和 Sie', points: ['同学、室友之间说 du。', '对管理员、老师、店员、办事窗口的人说 Sie。', '拿不准就先说 Sie。'] },
   ],
@@ -683,7 +690,7 @@ const LESSON_5 = {
         { line: 4, de: 'Der Kuchen ist heute sehr gut!', zh: '今天的蛋糕特别好！', v: 'Der', no: ['Die', 'Das'], sj: 'Kuchen', row: 0, col: 1, say: 'der Kuchen', hint: 'Kuchen 是阳性名词，用 der' },
       ],
       example: 'Das Brot und die Brezel, bitte.' },
-    { key: 'ig', after: 6, kind: 'pron', title: '词尾 -ig', points: ['-ig 在词尾，g 读成 ich 里的 ch。', '先发 i，嘴形别动，接着只送气。', '气别堵住，堵住就读成 k 了。'], pairs: ['zwanzig', 'neunzig', 'dreißig', 'richtig'], example: 'Das Brot kostet drei Euro zwanzig.', pics: ['m-ich'] },
+    { key: 'ig', after: 6, kind: 'pron', title: '词尾 -ig', points: ['-ig 在词尾，g 读成 ich 里的 ch。', '先发 i，嘴形别动，接着只送气。', '气别堵住，堵住就读成 k 了。'], pairs: ['zwanzig', 'neunzig', 'dreißig', 'richtig'], mouths: ['-ig', '-ig', '-ig', '-ig'], example: 'Das Brot kostet drei Euro zwanzig.' },
   ],
   wordPack: {
     id: 'zahlen-13-100', title: '数字 13–100', refs: ['w413', 'w039', 'w040', 'w041'], inText: ['zwanzig', 'neunzig', 'vierzehn'],
@@ -821,7 +828,7 @@ const LESSON_6 = {
   },
   cards: [
     { key: 'moechte', after: 5, kind: 'tip', shelf: 'grammar', title: 'ich möchte', points: [['点单说 ich möchte，后面接想要的东西。', '**Ich möchte** eine Tasse Kaffee.', '我要一杯咖啡。'], '句末加一个 bitte，更客气。'] },
-    { key: 'oe', after: 5, kind: 'pron', title: 'ö', points: ['先发 e，舌头停在那儿别动。', '再把嘴唇收圆，往前伸。', '嘴唇收得不够圆，听起来就还是 e。'], pairs: ['möchte', 'schön', 'Köln', 'zwölf'], example: 'Ich möchte eine Tasse Kaffee.', pics: ['m-oe'] },
+    { key: 'oe', after: 5, kind: 'pron', title: 'ö', points: ['先发 e，舌头停在那儿别动。', '再把嘴唇收圆，往前伸。', '嘴唇收得不够圆，听起来就还是 e。'], pairs: ['möchte', 'schön', 'Köln', 'zwölf'], mouths: ['Ö', 'Ö', 'Ö', 'Ö'], example: 'Ich möchte eine Tasse Kaffee.' },
     { key: 'ein', after: 6, kind: 'grammar', title: '不定冠词 ein · eine', points: [['说“一个”，用不定冠词。阳性用 ein。', '**ein** Kaffee', '一杯咖啡'], ['阴性加 -e，用 eine。', '**eine** Tasse', '一个杯子'], ['中性和阳性一样，用 ein。', '**ein** Stück', '一块'], ['第一次提到用 ein、eine。两个人都知道是哪一个，用 der、die、das。', 'Wo ist **der** Kuchen?', '蛋糕在哪？']], table: ARTIKEL_6, on: [0, 1, 2],
       drill: [
         { line: 3, de: 'Was kostet ein Kaffee?', zh: '一杯咖啡多少钱？', v: 'ein', no: ['eine'], sj: 'Kaffee', row: 0, col: 2, say: 'ein Kaffee', hint: 'Kaffee 是阳性名词（der），用 ein' },
@@ -953,7 +960,7 @@ const LESSON_7 = {
     flaschen: 'die Flaschen 瓶子（Flasche 的复数）', zwanzig: '二十', ordnung: 'die Ordnung 秩序；in Ordnung = 可以、合规', bitte: '请', bringen: '拿、带；zurückbringen = 拿回去', sie: 'Sie（大写）= 您',
   },
   cards: [
-    { key: 'pf', after: 7, kind: 'pron', title: 'pf', points: ['先闭紧双唇，把气憋住。', '双唇一松，上牙马上碰下唇，把气送出去。', 'p 和 f 连成一个音，中间别停。'], pairs: ['Pfand', 'Pfand zurück', 'der Pfandautomat'], example: 'Das Pfand kommt zurück.' },
+    { key: 'pf', after: 7, kind: 'pron', title: 'pf', points: ['先闭紧双唇，把气憋住。', '双唇一松，上牙马上碰下唇，把气送出去。', 'p 和 f 连成一个音，中间别停。'], pairs: ['Pfand', 'Pfand zurück', 'der Pfandautomat'], mouths: ['pf', 'pf', 'pf'], example: 'Das Pfand kommt zurück.' },
     { key: 'pfand', after: 9, kind: 'tip', title: 'Pfand', points: ['在德国买瓶装、罐装的饮料，大多要付押金。', '一次性塑料瓶和易拉罐，一个 25 分。', '空瓶拿到超市，放进退瓶机。机器出一张小票，结账时抵钱。'] },
     { key: 'kein', after: 11, kind: 'grammar', title: 'kein · nicht', points: [['名词带 ein 或者不带冠词，用 kein 否定。', 'Das ist **kein** Fehler.', '这不是错误。'], ['kein 的词尾和 ein 一样，阴性加 -e。', 'kein**e** Panik', '别慌'], ['否定形容词，用 nicht。', 'Das ist **nicht** richtig.', '这不对。'], ['否定动词，也用 nicht。', 'Ich verstehe das **nicht**.', '我不明白。']], table: NEG_7, on: [0, 1, 2, 3],
       drill: [
@@ -1073,7 +1080,7 @@ const LESSON_8 = {
     wirklich: '真的', lena: '人名', 'käse': 'der Käse 奶酪', butter: 'die Butter 黄油', voll: '满的',
   },
   cards: [
-    { key: 'eiie', after: 1, kind: 'pron', title: 'ei 和 ie', points: ['mein 的 ei：嘴先张开，再滑到 i 的嘴形。', 'hier 的 ie：嘴角往两边拉开，发长长的 i，嘴形不动。', '拼写时看清哪个字母在前：mein 是 e 在前，hier 是 i 在前。'], pairs: ['mein', 'dein', 'nein', 'die', 'hier', 'Bier'], example: 'Hier ist mein Joghurt.' },
+    { key: 'eiie', after: 1, kind: 'pron', title: 'ei 和 ie', points: ['mein 的 ei：嘴先张开，再滑到 i 的嘴形。', 'hier 的 ie：嘴角往两边拉开，发长长的 i，嘴形不动。', '拼写时看清哪个字母在前：mein 是 e 在前，hier 是 i 在前。'], pairs: ['mein', 'dein', 'nein', 'die', 'hier', 'Bier'], mouths: ['ei', 'ei', 'ei', 'ie', 'ie', 'ie'], example: 'Hier ist mein Joghurt.' },
     { key: 'kuehl', after: 4, kind: 'tip', title: '合租公寓的冰箱', points: ['合租公寓的冰箱常常一人一格，贴着名字。', '想拿别人格子里的东西，先问一声。'] },
     { key: 'mein', after: 7, kind: 'grammar', title: '物主代词 mein · dein', points: [['“我的”是 mein。阳性、中性名词前面不加词尾。', '**mein** Joghurt', '我的酸奶'], ['阴性名词前面加 -e。', 'mein**e** Milch', '我的牛奶'], ['“你的”是 dein，词尾和 mein 一样。', 'dein**e** Milch', '你的牛奶'], ['词尾看名词的性，不看说话的人。Lena 是女生，这里也说 mein。', '**Mein** Joghurt ist weg!', '我的酸奶不见了！']], table: MEIN_8, on: [0, 1, 2],
       drill: [
@@ -1207,7 +1214,7 @@ const LESSON_9 = {
     liebe: 'Liebe Grüße = 爱你的（信末问候）', 'grüße': 'Liebe Grüße = 爱你的（信末问候）', mama: 'die Mama 妈妈（口语）',
   },
   cards: [
-    { key: 'er', after: 2, kind: 'pron', title: '词尾 -er', points: ['Bruder 的 -er：嘴微微张开，发一个很轻、很短的 a。', 'r 不单独发出来，舌头别卷。'], pairs: ['Bruder', 'Schwester', 'Mutter', 'Vater'], example: 'Das ist meine Mutter, und das ist mein Vater.' },
+    { key: 'er', after: 2, kind: 'pron', title: '词尾 -er', points: ['Bruder 的 -er：嘴微微张开，发一个很轻、很短的 a。', 'r 不单独发出来，舌头别卷。'], pairs: ['Bruder', 'Schwester', 'Mutter', 'Vater'], mouths: ['-er', '-er', '-er', '-er'], example: 'Das ist meine Mutter, und das ist mein Vater.' },
     { key: 'haben', after: 3, kind: 'tip', shelf: 'grammar', title: 'haben：habe · hast · hat', points: [['ich 后面用 habe。', 'ich **habe**'], ['du 后面用 hast，没有 b。', '**Hast** du Geschwister?', '你有兄弟姐妹吗？'], ['er / sie 后面用 hat，也没有 b。', 'er **hat**']] },
     { key: 'akk', after: 4, kind: 'grammar', title: 'haben + 第四格', points: [['谁在做、谁有，就用第一格，也就是主语。这里是 ich。', '**Ich** habe einen Bruder.', '我有一个兄弟。'], ['haben 后面的“有什么”，用第四格。Bruder 是阳性，ein 变成 einen。', 'Ich habe **einen** Bruder.', '我有一个兄弟。'], ['阴性、中性的第四格不变，还是 eine、ein。', 'Ich habe **eine** Schwester.', '我有一个姐妹。'], ['Das ist 后面用第一格，阳性也不变。', 'Das ist Tom, **ein** Freund.', '这是 Tom，一个朋友。']], table: AKK_9, on: [0, 1, 2],
       drill: [
@@ -1341,7 +1348,7 @@ const LESSON_10 = {
     'fahrräder': 'die Fahrräder 自行车（Fahrrad 的复数）', nicht: '不', ordnung: 'in Ordnung = 可以、合规', bitte: '请', keller: 'der Keller 地下室', herr: '先生', becker: '人名（Tom 姓 Becker）', ihr: 'Ihr（大写）= 您的', krause: '人名',
   },
   cards: [
-    { key: 'kurz', after: 2, kind: 'pron', title: '长元音和短元音', points: ['长元音：嘴形保持不动，把音拉长。', '短元音：发得短，马上接后面的辅音。', '元音后面只有一个辅音，多半读长：rot、gut、Rad。', '元音后面有两个以上辅音，多半读短：alt、schnell。'], pairs: ['Rad', 'rot', 'gut', 'alt', 'schnell', 'kaputt'], example: 'Das Fahrrad ist rot und alt.' },
+    { key: 'kurz', after: 2, kind: 'pron', title: '长元音和短元音', points: ['长元音：嘴形保持不动，把音拉长。', '短元音：发得短，马上接后面的辅音。', '元音后面只有一个辅音，多半读长：rot、gut、Rad。', '元音后面有两个以上辅音，多半读短：alt、schnell。'], pairs: ['Rad', 'rot', 'gut', 'alt', 'schnell', 'kaputt'], mouths: ['a:', 'o:', 'u:', 'a.', 'e.', 'u.'], example: 'Das Fahrrad ist rot und alt.' },
     { key: 'es', after: 2, kind: 'tip', shelf: 'grammar', title: 'er · sie · es 指东西', points: ['说东西也用 er、sie、es，看名词的性来选。', ['Fahrrad 是中性，用 es。', 'Das Fahrrad ist alt, aber **es** ist schnell.', '这辆自行车很旧，但是很快。'], 'Löffel 是阳性，用 er。Klingel 是阴性，用 sie。'], words: ['der Löffel', 'die Klingel', 'das Fahrrad'] },
     { key: 'plural', after: 6, kind: 'grammar', title: '复数', points: [['复数的定冠词都是 die，动词用 sind。', '**Die** Bremsen **sind** kaputt.', '刹车坏了。'], ['很多阴性名词加 -n 或 -en。', 'die Flasche**n**', '瓶子'], ['阳性、中性名词常加 -e 或 -er，a、u 常变成 ä、ü。', 'zwei R**ä**d**er**', '两个轮子'], ['Auto 这样的外来词，多半加 -s。', 'die Auto**s**', '汽车']], table: PLURAL_10, on: [0, 2, 3, 4],
       drill: [
@@ -1480,7 +1487,7 @@ const LESSON_11 = {
   },
   cards: [
     { key: 'halb', after: 1, kind: 'tip', title: 'halb neun', points: [['halb neun 是 8:30，别听成 9:30。', 'Es ist **halb neun**.', '现在八点半。'], '说几点半，用下一个整点。8:30 用 neun，9:30 用 zehn。'] },
-    { key: 'v', after: 4, kind: 'pron', title: 'v 读 f', points: ['vier 的 v 和 f 读法一样，大多数德语词都是这样。', '上牙轻轻碰下唇，只送气，喉咙不振动。'], pairs: ['vier', 'Viertel', 'vor', 'Vater'], example: 'Um acht Uhr vierzig.' },
+    { key: 'v', after: 4, kind: 'pron', title: 'v 读 f', points: ['vier 的 v 和 f 读法一样，大多数德语词都是这样。', '上牙轻轻碰下唇，只送气，喉咙不振动。'], pairs: ['vier', 'Viertel', 'vor', 'Vater'], mouths: ['V', 'V', 'V', 'V'], example: 'Um acht Uhr vierzig.' },
     { key: 'zeit', after: 11, kind: 'grammar', title: '动词在第二位：时间放句首', points: [['时间放句首，动词还在第二位，主语放到动词后面。别说 Heute ich habe Zeit。', 'Um neun Uhr **habe** ich Prüfung.', '我九点有考试。'], 'Um neun Uhr 有三个词，合起来只占第一位。', ['主语放句首，动词也在第二位。', 'Der Bus **kommt** um acht Uhr.', '公交八点来。'], ['疑问词放句首，也一样。', 'Wann **kommt** der Bus?', '公交什么时候来？']], table: POS2_11, on: [1, 2, 3, 4],
       drill: [
         { line: 2, de: 'Um neun Uhr habe ich Prüfung!', zh: '我九点有考试！', v: 'habe', no: ['ich', 'hat'], sj: 'ich', row: 1, col: 1, hint: 'Um neun Uhr 在第一位，动词 habe 在第二位，ich 放在动词后面' },
@@ -1756,7 +1763,7 @@ const LESSON_13 = {
   },
   cards: [
     { key: 'ruhe', after: 0, kind: 'tip', title: 'Ruhezeit', points: ['很多楼的住户守则写着：晚上 22 点到早上 6 点或 7 点要安静。', '星期天全天安静。', '吸尘、开洗衣机、大声放音乐都不行。'] },
-    { key: 'ae', after: 3, kind: 'pron', title: 'ä', points: ['先发长长的 e，舌头放平。', '嘴再张大一点，就是 schläft 里的长音 ä。'], pairs: ['schläft', 'fährt', 'spät', 'Käse'], example: 'Frau Vogel schläft um zehn.' },
+    { key: 'ae', after: 3, kind: 'pron', title: 'ä', points: ['先发长长的 e，舌头放平。', '嘴再张大一点，就是 schläft 里的长音 ä。'], pairs: ['schläft', 'fährt', 'spät', 'Käse'], mouths: ['Ä', 'Ä', 'Ä', 'Ä'], example: 'Frau Vogel schläft um zehn.' },
     { key: 'umlaut', after: 9, kind: 'grammar', title: '换音动词', points: [['只有 du 和 er / sie 换元音。ich 不换。', 'Ich schl**a**fe nie vor zwei.', '我两点前从来不睡。'], ['第一组，a 变 ä：schlafen。', 'Frau Vogel schl**ä**ft um zehn.', 'Vogel 女士十点睡觉。'], ['第二组，e 变 i：essen、sprechen。', 'Tom spr**i**cht laut.', 'Tom 说话很大声。'], ['lesen 也在第二组，e 变 ie。词干以 s 结尾，du 只加 -t。', 'L**ie**st du?', '你在看书吗？']], table: UMLAUT_13, on: [0, 1, 2, 3],
       drill: [
         { line: 9, de: 'Sie schläft auch nie vor zwei!', zh: '她两点前也从来不睡！', v: 'schläft', no: ['schlaft', 'schlafe'], sj: 'Sie', row: 0, col: 2, hint: '主语是 sie，schlafen 的 a 变成 ä' },

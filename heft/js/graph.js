@@ -59,4 +59,4 @@ export function drillOf(id) {
 }
 
 /** 拼读小抄：三个发音小节各一张。 */
-export const cribs = s => SOUNDS.map(x => { const l = STORY_LESSONS.find(y => y.id === x.lesson); return { title: x.title, rows: x.steps.filter(y => y.type === 'sound').flatMap(y => y.words.map((w, i) => ({ s: i ? '' : y.s, w: w.w, zh: w.zh, c: y.c, pic: y.pic }))), got: got(s, l.n) || s.lessons['sl-00']?.done != null }; });
+export const cribs = s => SOUNDS.map(x => { const l = STORY_LESSONS.find(y => y.id === x.lesson); return { title: x.title, rows: x.steps.filter(y => y.type === 'sound').flatMap(y => y.words.map((w, i) => ({ s: i ? '' : y.s, w: w.w, zh: w.zh, c: y.c, mouth: y.id }))), got: got(s, l.n) || s.lessons['sl-00']?.done != null }; });

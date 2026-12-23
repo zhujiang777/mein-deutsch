@@ -1,0 +1,124 @@
+/* 每一屏的上下排布（设计第 37 轮，2026-12-23 作者定稿）。三条对齐线从页面顶边量起（不含手机状态栏）：
+   标题线 68 · 题面线 124 · 作答线 240；矮屏（680 以下）60 · 108 · 204。打字的屏两种高度都用同一组，键盘弹出来时什么都不动。
+   改数字只改这几个变量。放在 play.css 后面。 */
+.hf-run>*,.hf-run::after{--pad:12px;--h1:44px;--g1:12px;--mat:104px;--g2:12px;--op:64px;--wordcard:340px;--rv:248px;--now:204px;--say:150px;
+  --l1:calc(56px + var(--pad));--l2:calc(var(--l1) + var(--h1) + var(--g1));--l3:calc(var(--l2) + var(--mat) + var(--g2))}
+
+/* ---- 顶栏一样高，正文从同一处开始 ---- */
+.hf-run>.md-top,.hf-run.p34.bt>.md-top,.hf-run.p34.dn>.md-top{height:56px}
+.hf-run>.hf-body,.hf-run.p34>.hf-body,.hf-run.p34.dn>.hf-body,.hf-run.p34.bt>.hf-body{padding-top:var(--pad);justify-content:flex-start}
+
+/* ---- 标题线：不管字号多大、右边有没有东西，都占同样一行 ---- */
+.hf-run .hf-body :is(.tline,.sx-head,.hf-castdots,.rdone>.hd),
+.hf-run .hf-body>:is(.task,.hf-task,.hf-gname,.nm,.fin),
+.hf-run .hf-body>div>.hf-gname{display:flex;align-items:center;min-height:var(--h1);margin:0 0 var(--g1);padding:0}
+.hf-run .hf-body .tline>*,.hf-run .hf-body .sx-head>*{margin:0}
+.hf-run .tline,.hf-run .sx-head{justify-content:space-between;gap:12px}
+.hf-run .tline .hp{flex:none;gap:6px;min-height:44px;margin-block:-2px;font-size:15px}
+.hf-run .tline .see{flex:none;align-self:center}
+.hf-run .hf-body .tline .hp svg{width:40px;height:40px}
+
+/* ---- 题面线和作答线 ---- */
+.hf-run .mat{min-height:var(--mat);margin-bottom:var(--g2)}
+.hf-run .mat>:first-child{margin-top:0}
+.hf-run .mat .hf-quote+*{margin-top:12px}
+.hf-run .ears{justify-content:flex-start;align-items:center;gap:28px;margin:0}
+.hf-run .ears .md-key,.hf-run .ears .md-key.l,.hf-run .ears .md-key.m{flex-direction:row;gap:8px;font-size:16px}
+.hf-run .ears .md-key svg{width:var(--size-key-l);height:var(--size-key-l)}
+.p34 .kk .ears .md-key.xl{flex-direction:column}.p34 .kk .ears .md-key.xl svg{width:96px;height:96px}
+
+/* ---- 选一个 ---- */
+.hf-run.p34 .hf-body .ops{margin-top:0}
+.hf-run.p34 .ops.c1 .op{min-height:var(--op)}
+.p34.qz .mat .cz.big1{margin-top:0;line-height:42px}
+.p34.tight .ask.side{margin-top:0}
+.p34.tight .hf-gslot{margin-top:14px}.hf-gslot .r.flash{scroll-margin-bottom:38px}.p34.tight .hf-gslot .hf-btbl{margin-top:0}
+.hf-run .hf-rvtiles{margin-top:0}
+.hf-run .hf-pr2{margin-top:0}
+/* 复习：题面是一张卡，一样高；选项跟在卡下面 */
+.p34.rv .flipbox{margin-top:0}
+.p34.rv .flipbox:has(.front){flex:none;max-height:none;margin-bottom:24px}
+.p34.rv .kk.front{min-height:var(--rv);padding:22px 16px 18px;gap:8px}
+.p34.rv .kk.front .pc.xl{width:104px}
+.p34 .ask .cb{display:flex;flex-direction:column;gap:10px;min-width:0}
+/* 原句挖空、打空着的词：头像在左、句子在右，两种题同一个位置 */
+.p34.rv .kk.front:has(.ask.side){align-items:stretch;text-align:left}.p34.rv .kk.front .ask.side{margin:0}.p34.rv .kk.front .ask.side .cb{gap:2px}
+/* 打字的那张卡从上往下排，键盘弹出前后不变 */
+.p34.rv .kk.front:has(input){min-height:172px;justify-content:flex-start}
+.p34.rv .kk.front:has(input) .ask.side :is(.md-pt,.md-zh){display:block}
+.p34.rv .kk.front:has(input) .mz{padding-left:60px}
+
+/* ---- 打字写：第一行的横线就在作答线上 ---- */
+.hf-body>div:has(>.wr,>.wl){display:flex;flex-direction:column}
+.p34.qz .ears+.wr,.p34.qz .ears+.wl{margin-top:calc(var(--l3) - var(--l2) - var(--size-key-l) - 44px)}
+.p34 .wr{padding:0;min-height:88px}.p34 .wr::after{display:none}
+.wl1{display:block;height:0}
+.p34 .wr .wl1{position:absolute;left:0;right:0;border-top:1.6px solid var(--line-strong);filter:url(#rough-box);pointer-events:none}
+.p34 .wr .wl1:nth-of-type(1){top:43px}.p34 .wr .wl1:nth-of-type(2){top:87px}.p34 .wr .wl1:nth-of-type(3){top:131px}.p34 .wr .wl1:nth-of-type(4){top:175px}
+.p34 .wr textarea{position:relative;display:block;width:100%;height:44px;margin:0;padding:0;border:0;outline:0;background:none;resize:none;overflow:hidden;font:500 26px/44px var(--font-sans);color:var(--tinte);caret-color:var(--tinte)}
+.p34 .wr:has(.wt){min-height:0;padding-bottom:6px}.p34 .wr:has(.wt)::after{display:block}
+.p34.qz .ears+.wl{line-height:44px}
+
+/* ---- 摆一摆：几行句子就先留几行，每行一条线 ---- */
+.p34.mq .mt{margin-top:0}.p34 .mc{min-height:var(--op)}
+.p34.qz .zhq{margin:0}
+.p34.qz .hf-sb{align-content:flex-start;gap:10px;min-height:calc(var(--rows,2)*62px);margin-top:14px;padding:2px 0 0}.p34.qz .hf-sb::after{display:none}
+.p34 .hf-sb .wl1{position:absolute;left:0;right:0;border-top:1.6px solid var(--line-strong);filter:url(#rough-box);pointer-events:none}
+.p34 .hf-sb .wl1:nth-of-type(1){top:57px}.p34 .hf-sb .wl1:nth-of-type(2){top:117px}.p34 .hf-sb .wl1:nth-of-type(3){top:177px}.p34 .hf-sb .wl1:nth-of-type(4){top:237px}
+.p34.qz .hf-bank{margin-top:22px}
+
+/* ---- 看懂一句、按住说：要看 / 要说的这一句，淡蓝框从同一条线开始 ---- */
+.hf-page[data-step=line] .hf-ctx:not(:empty){display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(var(--now) - var(--l2) - 6px);margin:0 0 6px}
+.hf-page[data-step=line] .hf-ctx:empty{display:none}
+.hf-page[data-step=line] .md-cur{margin-top:0}
+.p34.sp .talk>div{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(var(--say) - var(--l1) - 10px)}
+.p34.sp .talk:has(>div:empty){display:none}
+.p34.sp .talk+.me{margin-top:10px}.p34.sp .talk:has(>div:empty)+.me{margin-top:0}
+.p34.sp .talk .ears{margin-top:2px;gap:20px}.p34.sp .talk .ears .md-key svg{width:48px;height:48px}
+.hf-page[data-step=shadow] .me .md-de{font-size:25px;line-height:35px}
+.p34 .dock.lead{display:grid;grid-template-columns:1fr auto 1fr;align-items:end}.p34 .dock.lead [data-act=orig]{justify-self:center;margin-bottom:4px}
+.hf-gsrc{margin-top:0}
+
+/* ---- 听整篇：头像在题面线，字幕（或问题）在中间，时间线和播放键贴着底部 ---- */
+.hf-page[data-step] .sx-cast{margin-top:0}
+.hf-page:is([data-step=watch],[data-step=listen],[data-step=quizListen]) .hf-body{padding-bottom:12px}
+.hf-page .sx-sub{margin-top:26px}
+.sx-sub .prev{display:flex;flex-direction:column;justify-content:flex-end}
+.sx-sub .hf-pre{margin:0}.sx-sub .hf-qq{margin:2px 0 0;font:600 25px/35px var(--font-sans)}.sx-sub .hf-flash{margin-top:26px;text-align:left}
+.hf-page[data-step=watch] .hf-foot{margin:0}
+
+/* ---- 看讲解 ---- */
+.hf-run .hf-body .hf-grule{margin-top:0}
+.hf-run .hf-body :is(.hf-pts,.pts){margin-top:0}.hf-run .hf-note .hf-pts{margin-top:12px}
+.hf-run .tline+.hf-btbl,.hf-run .tline+.hf-pack,.hf-run .tline+.pks,.hf-run .tline+.hf-prule,.hf-run .md-rule{margin-top:0}
+.hf-run .hf-body>.hf-note:first-child{margin-top:0}
+.p34 .hf-body>.nm+.stage,.p34 .hf-body>.nm+.tvs{margin-top:0}.p34 .stage+.pts{margin-top:22px}
+
+/* ---- 先见一面 ---- */
+.hf-castdots{justify-content:center;gap:12px}
+.hf-who{margin-top:0}
+.p34.pv .kk{flex:none;height:var(--wordcard);min-height:0;margin-top:0}
+.p34.pv .kk>.md-key{position:absolute;left:0;right:0;bottom:16px;margin:auto}.p34.pv .kk.front{padding-bottom:64px}
+.p34.pv .kk .pc.xl{width:128px}
+.p34 .pvs{margin-top:0;padding-top:22px}
+.hf-door{margin:0 auto}
+
+/* ---- 过渡和学完 ---- */
+.p34.bt .turn{margin:12px 0 0}.p34.bt .again+*,.p34.bt .rdone:has(.again)+.turn{margin-top:24px}.p34.bt .lesson .scn{width:min(100%,40cqh)}.p34.bt .rdone .hd{font-size:28px}
+.p34.bt .rdone .again{margin:0 0 6px}
+.p34.dn .hero{margin-top:0}
+.hf-rh{margin-top:0}.hf-res{margin-top:16px}
+
+/* ---- 矮屏：三条线一起往上收；打字的屏（.ty）不收：键盘弹出来页面也会变矮，收了就会跳 ---- */
+@container phone (max-height:680px){
+.hf-run:not(.ty)>*,.hf-run:not(.ty)::after{--pad:4px;--h1:40px;--g1:8px;--mat:84px;--op:56px;--wordcard:304px;--rv:196px;--now:184px;--say:138px}
+.hf-run:not(.ty) .ops{gap:10px}
+.p34.qz .mat .cz.big1{line-height:37px}
+.p34.rv:not(.ty) .flipbox:has(.front){margin-bottom:16px}
+.p34.pv .kk.front{padding-top:16px;gap:4px}.p34.pv .kk .pc.xl{width:92px}
+.p34.bt .fi.col{flex-direction:row-reverse}
+.p34.rv:not(.ty) .kk.front{padding-block:16px 12px}.p34.rv:not(.ty) .kk.front .pc.xl{width:84px}
+}
+@container phone (max-height:460px){
+.p34.ty .ears .md-key svg{width:var(--size-key-l);height:var(--size-key-l)}
+}

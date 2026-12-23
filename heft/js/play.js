@@ -58,11 +58,11 @@ async function judge(btns, sel, good, ok, { gap = null, bump }) {
 const opHtml = (o, i, cls = '') => `<button type="button" class="md-paper op ${cls}" data-act="pick" data-i="${i}" data-t="${esc(o.t)}">${o.html || esc(o.t)}</button>`;
 
 /* ---------- 选择题（听后答题、练习、听音选、小材料） ---------- */
-export function choiceUI(ctx, { ex, head, after = '', replay }) {
+export function choiceUI(ctx, { ex, head, mat = '', replay }) {
   const { body, foot, result, slip, skin, bump } = ctx, gap = ex.prompt.includes('___');
   const opts = shuffle(ex.options.map((t, i) => ({ t, right: i === ex.answer }))), longest = Math.max(...ex.options.map(t => [...t].reduce((n, c) => n + (/[\u4e00-\u9fff]/.test(c) ? 2 : 1), 0)));
   skin('qz');
-  body.innerHTML = `${head}<div class="ops ${gap || longest <= 9 ? 'flow' : 'c1'} keep">${opts.map((o, i) => opHtml(o, i, longest <= 14 ? 'one' : '')).join('')}</div>${after}`;
+  body.innerHTML = `${head}<div class="mat">${mat}</div><div class="ops c1 keep">${opts.map((o, i) => opHtml(o, i, longest <= 14 ? 'one' : '')).join('')}</div>`;
   const btns = [...body.querySelectorAll('.op')]; let sel = null, done = false;
   const check = async () => {
     if (done) return; done = true; stop();
@@ -86,7 +86,7 @@ export function drillUI(ctx, { d, line, hint, slot }) {
   const opts = shuffle([{ t: d.v, right: true }, ...[].concat(d.no).map(t => ({ t }))]);
   skin('qz tight');
   body.innerHTML = `<p class="task">选一个填进去</p>
-    <div class="ask side">${avatar(line.who)}<div><p class="cz">${q(`${esc(d.de.slice(0, at))}<span class="gap"></span>${esc(d.de.slice(at + d.v.length))}`)}</p><p class="md-zh">${esc(d.zh || line.zh)}</p></div></div>
+    <div class="mat"><div class="ask side">${avatar(line.who)}<div><p class="cz">${q(`${esc(d.de.slice(0, at))}<span class="gap"></span>${esc(d.de.slice(at + d.v.length))}`)}</p><p class="md-zh">${esc(d.zh || line.zh)}</p></div></div></div>
     <div class="ops flow keep">${opts.map((o, i) => opHtml(o, i, 'one')).join('')}</div><div class="hf-gslot">${slot(false)}</div>`;
   const btns = [...body.querySelectorAll('.op')]; let sel = null, done = false;
   const check = async () => {
@@ -95,6 +95,8 @@ export function drillUI(ctx, { d, line, hint, slot }) {
     result?.(ok);
     await judge(btns, sel, good, ok, { gap: body.querySelector('.gap'), bump }); if (!body.isConnected) return;
     const s = body.querySelector('.hf-gslot'); s.innerHTML = slot(true); hydrate(s);
+    // 批改条升起来以后，刚点亮的那一行要看得见
+    setTimeout(() => s.querySelector('.r.flash')?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }), calm() ? 0 : 340);
     slip({ ok, bad: ok ? '' : o.t, good: ok ? '' : d.v, why: ok ? '' : hint, de: mark(d.de, d.v, 'word'), zh: d.zh || line.zh, say: () => playLine(line) });
   };
   acts(body, { pick: b => { if (done) return; sel?.classList.remove('sel'); sel = b; b.classList.add('sel'); feel('tap'); foot('检查', check); } });
@@ -135,7 +137,7 @@ export function matchUI(ctx, { pairs, task = '把词和意思配对' }) {
 /** 德语字母行 + 检查：在底部那一块里，键盘弹出时跟着上来。input()：现在光标在哪个框。 */
 export function keysRow({ footHtml }, input, check, extra = '') {
   const el = footHtml(`${extra}<div class="um">${['ä', 'ö', 'ü', 'ß'].map(c => `<button type="button" class="md-paper u">${c}</button>`).join('')}<button type="button" class="md-btn">检查</button></div>`);
-  el.querySelectorAll('.u').forEach(b => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => { const i = input(), s = i.selectionStart ?? i.value.length; i.setRangeText(b.textContent, s, i.selectionEnd ?? s, 'end'); i.focus(); fx('tap'); }; });
+  el.querySelectorAll('.u').forEach(b => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => { const i = input(), s = i.selectionStart ?? i.value.length; i.setRangeText(b.textContent, s, i.selectionEnd ?? s, 'end'); i.dispatchEvent(new Event('input')); i.focus(); fx('tap'); }; });
   el.querySelector('.md-btn').onclick = check;
   const shift = on => el.querySelectorAll('.u').forEach(u => { if (u.textContent !== 'ß') u.textContent = on ? u.textContent.toUpperCase() : u.textContent.toLowerCase(); });
   input().closest('.hf-body').addEventListener('keydown', e => { if (e.key === 'Shift') shift(true); });
@@ -152,9 +154,11 @@ export const INPUT = 'type="text" autocomplete="off" autocapitalize="off" autoco
 
 export function typing(ctx, { task, target, zh = '', say, opt = '' }) {
   const { body, result, slip, skin, bump } = ctx;
-  skin('qz');
-  body.innerHTML = `<div class="tline"><p class="task">${task}</p>${opt}</div>${ears}<div class="wr keep"><input ${INPUT} enterkeyhint="done" aria-label="${task}"></div>`;
-  const input = body.querySelector('input'); let done = false;
+  skin('qz ty');
+  body.innerHTML = `<div class="tline"><p class="task">${task}</p>${opt}</div>${ears}<div class="wr keep"><i class="wl1"></i><i class="wl1"></i><textarea rows="1" ${INPUT.replace('type="text" ', '')} enterkeyhint="done" aria-label="${task}"></textarea></div>`;
+  const input = body.querySelector('textarea'), wr = body.querySelector('.wr');
+  const grow = () => { if (/\n/.test(input.value)) input.value = input.value.replace(/\n+/g, ' '); input.style.height = 'auto'; input.style.height = `${input.scrollHeight}px`; const n = Math.max(2, Math.round(input.scrollHeight / 44)); while (wr.querySelectorAll('.wl1').length < n) wr.insertAdjacentHTML('afterbegin', '<i class="wl1"></i>'); };
+  input.addEventListener('input', grow); let done = false;
   const check = async () => {
     if (done) return;
     if (!input.value.trim()) return input.focus();
@@ -180,7 +184,7 @@ export function gapTyping(ctx, { line, gaps, opt, say }) {
   let html = '', at = 0;
   gaps.forEach((g, k) => { html += `${esc(de.slice(at, g.at))}<span class="gapin" style="--w:${Math.max(3, g.len) + 1}ch"><input ${INPUT} data-k="${k}" enterkeyhint="${k === gaps.length - 1 ? 'done' : 'next'}" aria-label="第 ${k + 1} 个空"></span>`; at = g.at + g.len; });
   html += esc(de.slice(at));
-  skin('qz');
+  skin('qz ty');
   body.innerHTML = `<div class="tline"><p class="task">听写空着的词</p>${opt}</div>${ears}<p class="cz wl keep">${html}</p>`;
   const inputs = [...body.querySelectorAll('.gapin input')]; let last = inputs[0], done = false;
   const check = async () => {
@@ -215,10 +219,10 @@ export function graded(de, words) {
 }
 export const askHtml = (lab, t) => `<p class="ask1">${lab}</p><p class="ask2">${esc(t)}</p>`;
 /** who 开口的人；before 前面的对话；ask 台词框里的任务；answers 可接受的说法；ref 原声；zh 中文；cue() 开头放的那一句。 */
-export function speakUI(ctx, { who = 'Lin', before = '', ask, answers, ref, zh = '', cue = null, onBody = {} }) {
+export function speakUI(ctx, { who = 'Lin', before = '', lead = '', ask, answers, ref, zh = '', cue = null, onBody = {} }) {
   const { body, foot, footHtml, next, result, skin, bump } = ctx;
   skin('sp');
-  body.innerHTML = `<div class="talk">${before}</div><div class="me keep">${avatar(who)}<div class="tx"><span class="md-name">你</span>${ask}</div></div>`;
+  body.innerHTML = `<div class="talk"><div>${before}</div></div><div class="me keep">${avatar(who)}<div class="tx"><span class="md-name">你</span>${ask}</div></div>`;
   acts(body, onBody);
   const me = body.querySelector('.me'), tx = body.querySelector('.tx');
   let ctl = null, starting = false, downAt = 0, sticky = false, lastUrl = null, tries = 0, timer = null, busy = false, gone = false;
@@ -268,6 +272,6 @@ export function speakUI(ctx, { who = 'Lin', before = '', ask, answers, ref, zh =
     m.addEventListener('pointerup', up); m.addEventListener('pointercancel', up);
     m.addEventListener('contextmenu', e => e.preventDefault());
   }
-  bind(footHtml(`<div class="dock">${micHtml}</div>`).querySelector('.mic'));
+  const first = footHtml(`<div class="dock ${lead ? 'lead' : ''}">${lead}${micHtml}</div>`); bind(first.querySelector('.mic')); if (lead) first.querySelector('[data-act=orig]').onclick = () => play(ref.who, ref.text);
   if (cue) cue();
 }

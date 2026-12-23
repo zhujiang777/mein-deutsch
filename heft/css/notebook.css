@@ -324,7 +324,7 @@
 .nb>.hf-body{animation:none}.hf-run.nb>.hf-body{padding:14px 20px 26px}.nb.ov>.hf-body{justify-content:center}
 .nb a.md-btn.wide{display:flex;align-items:center;justify-content:center}
 .nb .k1{margin:0 0 6px}.nb .hf-pts{margin-top:4px}.nb .hf-btbl{margin-top:24px}
-.nb .hf-mouth{width:min(260px,70vw);margin:20px auto 0}.nb .prs small{display:block;font:500 13px/17px var(--font-sans);color:var(--muted)}
+.nb .prs small{display:block;font:500 13px/17px var(--font-sans);color:var(--muted)}
 .nb .hf-contrast .md-paper{box-shadow:var(--shadow-sticker)}
 .nb .un .here,.nb .un .here svg{width:28px;height:28px}
 .nb .pk span{text-align:right}

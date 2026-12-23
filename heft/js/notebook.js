@@ -3,6 +3,7 @@
 import { STORY_LESSONS, rowSay } from '../../data/story-lessons.js';
 import { RENDER, esc, artDe, acts, buildTbl, pointsHtml, picFor, hlClass } from './screens.js';
 import { cribHtml, bindCrib, wordBack, wordActs } from './screens2.js';
+import { mouthHtml, bindMouth } from './sounds.js';
 import { avatar, hydrate, ico, sceneOf, picOf } from './art.js';
 import { playLine, playWord, stop } from './audio.js';
 import { splitMatch, reviewOptions, entry } from './flow.js';
@@ -162,13 +163,12 @@ const GEN = { der: '阳性', die: '阴性', das: '中性' };
 function bodyOf(x) {
   if (x.pack) return packList(x.pack);
   const c = x.c, lit_ = new Set((c.drill || []).map(d => `${d.row}:${d.col || 1}`));
-  return `${pointsHtml(c)}${c.pics ? `<div class="md-mouth hf-mouth"><svg viewBox="0 0 240 180"><use href="#${c.pics[0]}"/></svg></div>` : ''}${c.pairs ? `<div class="prs">${c.pairs.map((p, i) => `<button type="button" class="md-paper" data-say="${esc(p)}" ${c.pics?.[i] ? `data-pic="${c.pics[i]}"` : ''}>${esc(p)}</button>`).join('')}</div>` : ''}${c.words ? `<div class="prs">${c.words.map(w => `<button type="button" class="md-paper" data-say="${esc(w)}"><small>${GEN[hlClass(w)] || ''}</small>${artDe(w)}</button>`).join('')}</div>` : ''}${c.contrast ? `<div class="hf-contrast">${c.contrast.map(([a, b]) => `<div class="pr"><button type="button" class="md-paper" data-say="${esc(a)}">${esc(a)}</button><button type="button" class="md-paper" data-say="${esc(b)}">${esc(b)}</button></div>`).join('')}</div>` : ''}${c.table && c.drill ? buildTbl(c, lit_, { full: true }) : ''}`;
+  return `${pointsHtml(c)}${mouthHtml(c.mouths)}${c.pairs ? `<div class="prs">${c.pairs.map((p, i) => `<button type="button" class="md-paper" data-say="${esc(p)}" data-i="${i}">${esc(p)}</button>`).join('')}</div>` : ''}${c.words ? `<div class="prs">${c.words.map(w => `<button type="button" class="md-paper" data-say="${esc(w)}"><small>${GEN[hlClass(w)] || ''}</small>${artDe(w)}</button>`).join('')}</div>` : ''}${c.contrast ? `<div class="hf-contrast">${c.contrast.map(([a, b]) => `<div class="pr"><button type="button" class="md-paper" data-say="${esc(a)}">${esc(a)}</button><button type="button" class="md-paper" data-say="${esc(b)}">${esc(b)}</button></div>`).join('')}</div>` : ''}${c.table && c.drill ? buildTbl(c, lit_, { full: true }) : ''}`;
 }
-/** 表里点一行就念一行；口型图跟着点的那个词换。 */
+/** 表里点一行就念一行。 */
 function bindBody(root, tables) {
   let run = 0;
   root.addEventListener('click', async e => {
-    const p = e.target.closest('[data-pic]'); if (p) root.querySelector('.hf-mouth use')?.setAttribute('href', `#${p.dataset.pic}`);
     const r = e.target.closest('[data-act=row]'); if (!r) return;
     const t = tables[[...root.querySelectorAll('.hf-btbl')].indexOf(r.closest('.hf-btbl'))]; if (!t) return;
     const row = t.rows[+r.dataset.row], me = ++run; for (let k = 1; k < row.length; k++) if (me !== run || !await playWord(rowSay(row, k))) return;
@@ -183,7 +183,7 @@ function point(app, s, id) {
     ${on ? bodyOf(x) : '<p class="none">还没学</p>'}
     ${from.length || to.length ? `<div class="lks">${side(from, '先学过')}${side(to, '接着学')}</div>` : ''}`,
     foot: on && n ? `<a class="md-btn wide" href="${link('drill', id)}">${x.pack ? '配对' : `练 ${n} 题`}</a>` : '' });
-  if (x.c?.table) bindBody(pg.bd, [x.c.table]); else if (x.c?.pics) bindBody(pg.bd, []);
+  if (x.c?.table) bindBody(pg.bd, [x.c.table]); if (x.c?.mouths) bindMouth(pg.bd, x.c.mouths);
 }
 function crib(app, s, i) { const x = cribs(s)[i]; if (!x?.got) return index(app, s, 'pr'); const pg = leaf(app, { back: link('i', 'pr'), label: '发音', cls: 'cr', body: cribHtml(x) }); bindCrib(pg.bd, x); }
 function unitTable(app, s, n) {

@@ -52,7 +52,9 @@ async function answer(page) {
   const $ = s => page.querySelector(s), go = () => page.querySelector('.hf-foot .fi .md-btn');
   if ($('.op')) { [...page.querySelectorAll('.op')].at(-1).click(); if (page.querySelector('.see')) { await wait(60); return true; } go().click(); }
   else if ($('.hf-bank')) { [...page.querySelectorAll('.hf-bank button')].reverse().forEach(b => b.click()); go().click(); }
-  else if ($('.hf-body input')) { page.querySelectorAll('.hf-body input').forEach(i => { i.value = 'Wiedersehn'; }); page.querySelector('.um .md-btn').click(); }
+  else if ($('.nmi input')) { const i = $('.nmi input'); i.value = 'Jörg Weiß'; i.dispatchEvent(new Event('input')); }
+  else if ($('.um')) { page.querySelectorAll('.hf-body :is(input,textarea)').forEach(i => { i.value = i.matches('textarea') ? 'Auf Wiedersehn und bis morgen früh um halb acht' : 'Wiedersehn'; i.dispatchEvent(new Event('input')); }); page.querySelector('.um .md-btn').click(); }
+  else if ($('.hf-pr2')) go().click();
   else return false;
   await wait(60); return true;
 }

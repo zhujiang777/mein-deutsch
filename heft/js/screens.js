@@ -54,10 +54,10 @@ export const RENDER = {};
 RENDER.who = ({ lesson, step, body, foot, next }) => {
   const c = STORY_CAST[step.who], parts = c.zh.split(' · ')[1].split('，'), d2 = parts.pop();
   const all = [...(lesson.cast || []), lesson.role];
-  body.innerHTML = `<div class="md-who hf-who">${avatar(step.who)}<h2>${step.who === 'Lin' ? `你 · ${step.who}` : NAME[step.who]}</h2>
+  body.innerHTML = `<div class="md-cast hf-castdots">${all.map(w => avatar(w, w === step.who ? 'on' : '')).join('')}</div>
+    <div class="md-who hf-who">${avatar(step.who)}<h2>${step.who === 'Lin' ? `你 · ${step.who}` : NAME[step.who]}</h2>
     ${lesson.major?.[step.who] ? `<p class="mj"><b>${esc(lesson.major[step.who][0])}</b> ${esc(lesson.major[step.who][1])}</p>` : ''}<p class="d">${esc(parts.join(' · '))}</p><p class="d2">${esc(d2)}</p>
-    <div class="md-hi">${key('a-spk', { act: 'hi', aria: '听声音', r: -4 })}<p class="md-ctx">${q(esc(c.hi))}</p></div></div>
-    <div class="md-cast hf-castdots">${all.map(w => avatar(w, w === step.who ? 'on' : '')).join('')}</div>`;
+    <div class="md-hi">${key('a-spk', { act: 'hi', aria: '听声音', r: -4 })}<p class="md-ctx">${q(esc(c.hi))}</p></div></div>`;
   const hi = () => play(step.who, c.hi);
   acts(body, { hi });
   foot('继续', next, { arrow: true });
@@ -101,16 +101,16 @@ RENDER.pvMatch = ctx => {
 /* ---------- 带着一个问题听全文 ---------- */
 export const TL_COLOR = { Lena: 'var(--illus-ochre)', Tom: 'var(--illus-sky)', Lin: 'var(--char-lin)', Krause: '#b9c7a4', Verk: '#eba595' };
 export { mmss };
-RENDER.listen = ctx => listenUI(ctx, { lesson: ctx.lesson, head: `<p class="hf-task">不看字幕，把这篇课文再听一遍</p><p class="hf-pre">听完回答：</p><p class="hf-qq">${esc(ctx.lesson.listenQuestion.prompt)}</p>` });
+RENDER.listen = ctx => listenUI(ctx, { lesson: ctx.lesson, head: '<p class="hf-task">不看字幕，把这篇课文再听一遍</p>', ask: `<p class="hf-pre">听完回答：</p><p class="hf-qq">${esc(ctx.lesson.listenQuestion.prompt)}</p>` });
 /** 听一整段对话：只看谁在说，不给原文。lesson 只用到 lines 和 preview（预习词听到时闪一下）。 */
-export async function listenUI({ body, foot, next, flags }, { lesson, head }) {
+export async function listenUI({ body, foot, next, flags }, { lesson, head, ask = '' }) {
   const speakers = [...new Set(lesson.lines.map(l => l.who))];
   const durs = await Promise.all(lesson.lines.map(l => duration(l.who, sayOf(l))));
   body.innerHTML = `${head}
-    <div class="hf-cast">${speakers.map(w => `<div class="c" data-who="${w}">${avatar(w)}<span>${NAME[w]}</span><b style="background:${TL_COLOR[w]}"></b></div>`).join('')}</div>
-    <p class="hf-flash" aria-live="polite"></p>
-    ${timelineHtml(lesson.lines, durs, TL_COLOR)}${controlsHtml()}`;
-  const cast = [...body.querySelectorAll('.hf-cast .c')], flash = body.querySelector('.hf-flash'), toggle = body.querySelector('[data-act=toggle]');
+    <div class="sx-cast">${speakers.map(w => `<div class="c" data-who="${w}">${avatar(w)}<span>${NAME[w]}</span><b style="background:${TL_COLOR[w]}"></b></div>`).join('')}</div>
+    <div class="sx-sub">${ask}<p class="hf-flash" aria-live="polite"></p></div>
+    <div class="sx-ctl">${timelineHtml(lesson.lines, durs, TL_COLOR)}${controlsHtml()}</div>`;
+  const cast = [...body.querySelectorAll('.sx-cast .c')], flash = body.querySelector('.hf-flash'), toggle = body.querySelector('[data-act=toggle]');
   const p = player({
     body, lines: lesson.lines, durs,
     onToggle: on => setToggle(toggle, on),
@@ -134,8 +134,7 @@ RENDER.listenQ = ctx => {
   const { lesson } = ctx, q = ctx.step.q || lesson.listenQuestion;
   choiceUI(ctx, {
     ex: q, replay: () => replayLines(lesson.lines, q.from),
-    head: `<p class="task">听完回答</p><p class="qq">${esc(q.prompt)}</p>`,
-    after: `<p class="hf-again">${key('a-spk', { cls: 's', act: 'replay', label: '再听一遍', r: -4 })}</p>`,
+    head: `<div class="tline"><p class="task">听完回答</p>${key('a-spk', { cls: 'hp', act: 'replay', label: '再听一遍', r: -4 })}</div>`, mat: `<p class="qq">${esc(q.prompt)}</p>`,
   });
 };
 
@@ -150,7 +149,7 @@ RENDER.line = ({ lesson, step, body, foot, next }) => {
   }).join('');
   const first = words[0];
   body.innerHTML = `<p class="hf-task">看懂这一句</p>
-    <div class="hf-ctx">${lesson.lines.slice(Math.max(0, i - 2), i).map(l => row(l, { zh: false, spk: false, cls: 'prev' })).join('')}</div>
+    <div class="hf-ctx">${lesson.lines.slice(Math.max(0, i - 1), i).map(l => row(l, { zh: false, spk: false, cls: 'prev' })).join('')}</div>
     <div class="md-cur"${first && entry(first.de).art ? ` data-link="${entry(first.de).art}"` : ' data-link="pencil"'}>
       ${row(line, { html: de, big: true })}
       ${words.map(w => wordEntry(w.de, w.zh)).join('')}
@@ -235,7 +234,7 @@ function drillCard(ctx) {
   }
   const lit = litUpTo(ds.length);
   if (step.part === 'full') {
-    body.innerHTML = `<div class="hf-ph"><p class="hf-task">听一遍整张表</p>${key('a-spk', { label: '播放', act: 'all', r: -4 })}</div>${buildTbl(c, lit, { full: true, grow: true })}`;
+    body.innerHTML = `<div class="tline"><p class="hf-task">听一遍整张表</p>${key('a-spk', { cls: 'hp', label: '播放', act: 'all', r: -4 })}</div>${buildTbl(c, lit, { full: true, grow: true })}`;
     acts(body, { all: sayAll, row: b => sayRow(+b.dataset.row, lit, true) });
     foot('继续', next, { arrow: true });
     return;
@@ -260,9 +259,9 @@ function drillCard(ctx) {
 }
 RENDER.card = (ctx) => {
   if (ctx.step.part) return drillCard(ctx);
+  if (ctx.step.card.kind === 'pron') return RENDER.pron(ctx); // 发音点在 sounds.js
   const { lesson, step, body, foot, next } = ctx;
   const c = step.card, src = lesson.lines[c.after] || null;
-  const exLine = c.example ? { who: 'Lena', de: c.example, zh: '' } : null;
   let html = '';
   if (c.kind === 'tip') {
     html = `<div class="md-note hf-note"><span class="md-tape"></span><p>${esc(c.title)}</p>${c.points ? pointsHtml(c) : `<p class="b">${esc(c.body)}</p>`}${c.words ? `<p class="ws">${c.words.map(w => `<span><small>${{ der: '阳性', die: '阴性', das: '中性' }[hlClass(w)] || ''}</small><button type="button" class="md-hl ${hlClass(w)}" data-act="tw">${esc(w)}</button></span>`).join('')}</p>` : ''}</div>`;
@@ -270,20 +269,13 @@ RENDER.card = (ctx) => {
     html = `<h2 class="hf-gname">${esc(c.title)}</h2><p class="md-rule">${esc(c.body)}</p>
       <div class="hf-src">${row(src, {})}</div>${tableHtml(c.table, c.on)}
       ${c.contrast ? `<div class="hf-contrast">${c.contrast.map(([a, b]) => `<div class="pr"><button type="button" class="md-paper" data-act="con">${esc(a)}</button><button type="button" class="md-paper" data-act="con">${esc(b)}</button></div>`).join('')}</div>` : ''}`;
-  } else {
-    html = `<h2 class="hf-gname">${esc(c.title)}</h2>${c.points ? pointsHtml(c) : `<p class="md-rule">${esc(c.body)}</p>`}
-      ${c.pics ? `<div class="md-mouth hf-mouth"><svg viewBox="0 0 240 180"><use href="#${c.pics[0]}"/></svg></div>` : ''}
-      <div class="md-pair hf-pair">${c.pairs.map(p => `<button type="button" class="md-paper c" data-act="pair"><p class="w">${esc(p)}</p>${key('a-spk', { cls: 's', aria: '听', r: -3 }).replace('<button', '<span').replace('</button>', '</span>')}</button>`).join('')}</div>
-      <div class="hf-src">${exLine ? `<div class="md-ln say"><span></span><div><p class="md-ctx">${q(esc(c.example))}</p></div>${key('a-spk', { cls: 's', act: 'ex', aria: '听', r: -4 })}</div>` : ''}</div>`;
   }
   body.innerHTML = html;
   const lit = c.table ? c.on.map(i => c.table.rows[i]) : [];
   acts(body, {
     pt: b => playWord(b.dataset.say),
     say: () => playLine(src),
-    ex: () => playWord(c.example),
     row: b => { const r = lit[[...body.querySelectorAll('[data-act=row]')].indexOf(b)]; playWord(rowSay(r)); },
-    pair: b => { const i = [...body.querySelectorAll('[data-act=pair]')].indexOf(b); if (c.pics?.[i]) body.querySelector('.hf-mouth use').setAttribute('href', `#${c.pics[i]}`); playWord(c.pairs[i]); },
     con: b => playWord(b.textContent),
     tw: b => playWord(b.textContent),
   });
@@ -297,9 +289,8 @@ RENDER.pack = ({ lesson, step, body, foot, next, skin }) => {
   const grp = step.g != null ? p.groups[step.g] : null, items = grp ? p.items.filter(it => it.g === step.g) : p.items;
   const art = it => { const e = entry(it.de); return `${e.art ? `<em class="md-art ${e.art}">${e.art}</em> ` : ''}${esc(e.lemma)}`; }; // 带中文的词包（饮料与点心）：冠词上色，中文在右边
   const word = it => it.zh ? art(it) : grp ? esc(it.mark).replace(/\[(.+?)\]/g, '<span class="md-hl sound">$1</span>') : p.inText.includes(it.de) ? `<span class="md-hl word">${esc(it.de)}</span>` : esc(it.de);
-  body.innerHTML = `<p class="hf-task">${esc(grp ? grp.title : p.title)}</p>${grp?.rule ? `<p class="hf-prule">${esc(grp.rule)}</p>` : ''}
-    ${clockRows(items) || `<div class="md-pack hf-pack ${grp ? 'one' : ''} ${items[0].zh ? 'words' : ''}">${items.map((it, i) => `<button type="button" class="r ${!it.zh && it.de.length > 11 ? 'wide' : ''}" data-act="it" data-i="${i}">${it.zh ? '' : `<span class="n">${esc(it.n)}</span>`}<span class="w">${word(it)}</span>${it.zh ? `<span class="z">${esc(it.zh)}</span>` : ''}</button>`).join('')}</div>`}
-    <div class="hf-ctl">${key('a-spk', { label: '播放', act: 'all', r: -5 })}</div>`;
+  body.innerHTML = `<div class="tline"><p class="hf-task">${esc(grp ? grp.title : p.title)}</p>${key('a-spk', { cls: 'hp', label: '播放', act: 'all', r: -5 })}</div>${grp?.rule ? `<p class="hf-prule">${esc(grp.rule)}</p>` : ''}
+    ${clockRows(items) || `<div class="md-pack hf-pack ${grp ? 'one' : ''} ${items[0].zh ? 'words' : ''}">${items.map((it, i) => `<button type="button" class="r ${!it.zh && it.de.length > 11 ? 'wide' : ''}" data-act="it" data-i="${i}">${it.zh ? '' : `<span class="n">${esc(it.n)}</span>`}<span class="w">${word(it)}</span>${it.zh ? `<span class="z">${esc(it.zh)}</span>` : ''}</button>`).join('')}</div>`}`;
   let run = 0;
   acts(body, {
     it: b => { run++; playWord(items[+b.dataset.i].de); },
@@ -313,10 +304,10 @@ RENDER.ex = ctx => (EX[ctx.step.ex.type] || EX.choice)(ctx);
 export const EX = {};
 /** 小材料的题：上面贴出相关的那一句原文（ex.quote = 第几句）。 */
 const quoteHtml = ({ lesson, step: { ex } }) => ex.quote == null ? '' : `<div class="hf-quote">${row(lesson.reading.lines[ex.quote], { zh: false, spk: false })}</div>`;
-EX.choice = ctx => { const p = ctx.step.ex.prompt, gap = p.includes('___'); choiceUI(ctx, { ex: ctx.step.ex, head: `<p class="task">${gap ? '空里填什么？' : '选一个'}</p>${quoteHtml(ctx)}${gap ? gapHtml(p) : `<p class="qq">${esc(p)}</p>`}` }); };
+EX.choice = ctx => { const p = ctx.step.ex.prompt, gap = p.includes('___'); choiceUI(ctx, { ex: ctx.step.ex, head: `<p class="task">${gap ? '空里填什么？' : '选一个'}</p>`, mat: `${quoteHtml(ctx)}${gap ? gapHtml(p) : `<p class="qq">${esc(p)}</p>`}` }); };
 EX.listenChoice = ctx => {
   const { ex } = ctx.step, say = slow => play(ex.voice, ex.say || ex.audioText, { slow });
-  choiceUI(ctx, { ex, replay: () => say(false), head: `<p class="task">${esc(ex.prompt)}</p><div class="ears">${key('a-spk', { cls: 'l', label: '播放', act: 'replay', r: -5 })}${key('a-slow', { cls: 'l', label: '慢速', act: 'slowplay', r: 4 })}</div>` });
+  choiceUI(ctx, { ex, replay: () => say(false), head: `<p class="task">${esc(ex.prompt)}</p>`, mat: `<div class="ears">${key('a-spk', { cls: 'l', label: '播放', act: 'replay', r: -5 })}${key('a-slow', { cls: 'l', label: '慢速', act: 'slowplay', r: 4 })}</div>` });
   ctx.body.addEventListener('click', e => { if (e.target.closest('[data-act=slowplay]')) say(true); });
   say(false);
 };
@@ -342,6 +333,9 @@ EX.assemble = ctx => {
   const sb = body.querySelector('.hf-sb'), bankEl = body.querySelector('.hf-bank');
   const cards = [...bankEl.querySelectorAll('button.hf-wc')], slotOf = c => bankEl.querySelector(`.hf-slot[data-id="${c.dataset.id}"]`);
   const inSb = c => c.parentNode === sb, picked = () => [...sb.querySelectorAll('.hf-wc')];
+  // 正确的句子要占几行，就先留几行（至少两行）：词卡放进来时，下面的词堆不动
+  const gapW = 10, need = () => { let rows = 1, x = 0; const W = sb.clientWidth; for (const w of words) { const c = cards.find(k => k.textContent === w).offsetWidth; if (x && x + c > W) { rows++; x = 0; } x += c + gapW; } return Math.max(2, rows); };
+  sb.style.setProperty('--rows', need()); sb.insertAdjacentHTML('afterbegin', '<i class="wl1"></i>'.repeat(+sb.style.getPropertyValue('--rows')));
   let done = false, drag = null, skipClick = false;
   const EASE = 'cubic-bezier(.2,.8,.2,1)';
   // 卡片此刻「排版上」的位置：量到的位置减掉正在播的位移
@@ -449,11 +443,11 @@ const talk = (lines, last) => lines.map((l, k) => row(l, { zh: false, spk: k ===
 RENDER.shadow = ctx => {
   const { lesson, step } = ctx, line = lesson.lines[step.i], ref = { who: line.who, text: sayOf(line) };
   speakUI(ctx, { who: line.who, answers: [line.de], ref, zh: line.zh, cue: () => playLine(line), onBody: { orig: () => playLine(line) },
-    ask: `<p class="ask1">跟着说</p><p class="md-de">${q(esc(line.de))}</p><p class="md-zh">${esc(line.zh)}</p>${key('a-spk', { cls: 'm inl', label: '听一遍', act: 'orig', r: -4 })}` });
+    ask: `<p class="ask1">跟着说</p><p class="md-de">${q(esc(line.de))}</p><p class="md-zh">${esc(line.zh)}</p>`, lead: key('a-spk', { cls: 'l', label: '听一遍', act: 'orig', r: -4 }) });
 };
 RENDER.retell = ctx => {
   const { lesson, step } = ctx, i = step.i, line = lesson.lines[i], before = lesson.lines.slice(Math.max(0, i - 2), i), cue = before.at(-1);
-  speakUI(ctx, { who: line.who, before: talk(before), ask: askHtml('用德语说', line.zh), answers: [line.de], ref: { who: line.who, text: sayOf(line) }, zh: line.zh, cue: cue ? () => playLine(cue) : null, onBody: { say: () => cue && playLine(cue) } });
+  speakUI(ctx, { who: line.who, before: talk(before.slice(-1)), ask: askHtml('用德语说', line.zh), answers: [line.de], ref: { who: line.who, text: sayOf(line) }, zh: line.zh, cue: cue ? () => playLine(cue) : null, onBody: { say: () => cue && playLine(cue) } });
 };
 RENDER.speak = ctx => {
   const it = ctx.step.item, say = slow => play(it.cue.who, it.cue.de, { slow });

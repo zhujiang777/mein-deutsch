@@ -463,3 +463,16 @@ test('没做对的那题，这一轮最后再来一次，只来一次', () => {
   assert.equal(askAgain(steps, steps[0]), true); assert.equal(steps.length, n + 1);
   assert.equal(steps[k].again, true); assert.equal(steps[k].key, steps[0].key); assert.equal(askAgain(steps, steps[k]), false);
 });
+
+test('发音：每个音、每个听辨的词、每张发音卡的例词都有口型（词尾 -b -d -g 和重音卡除外）', async () => {
+  const { hasMouth } = await import('../heft/js/mouth.js');
+  const { SOUNDS, STORY_LESSONS } = await import('../data/story-lessons.js');
+  for (const s of SOUNDS.flatMap(x => x.steps)) {
+    if (s.type === 'sound' && s.id !== '-bdg') assert.ok(hasMouth(s.id), `${s.id} 没有口型`);
+    if (s.type === 'pair') for (const i of s.items) assert.ok(hasMouth(i.mouth) && i.tip, `听辨 ${i.w} 没写口型或差别`);
+  }
+  for (const l of STORY_LESSONS) for (const c of l.cards || []) if (c.mouths) {
+    assert.equal(c.mouths.length, c.pairs.length, `${l.id} 发音卡的口型和例词数目对不上`);
+    for (const m of c.mouths) assert.ok(hasMouth(m), `${l.id} 用了没有的口型 ${m}`);
+  }
+});

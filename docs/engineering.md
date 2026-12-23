@@ -23,14 +23,15 @@
 | `heft/js/play.js` | 做题：选择、配对、打字、开口，和共用的批改条 `showSlip` |
 | `heft/js/pages.js` | 完成页、课的封面卡、可分动词拆开、钟点小钟 |
 | `heft/js/feel.js` | 提示音、振动、红笔、贴纸的小动作 |
-| `heft/js/sounds.js` | 发音小节：一音一屏、听辨、名牌、小节结束 |
+| `heft/js/sounds.js` | 发音小节：一音一屏、听辨、拼名字、名牌、小节结束；每课的发音点 |
 | `heft/js/graph.js` | 手帐的知识网：有哪些点、谁接着谁、哪些算常错、练一条出哪几题（纯逻辑） |
 | `heft/js/notebook.js` | 「手帐」各页：常错 + A1 地图、单元页、一条、一课、四个目录 |
 | `heft/js/album.js` | 「我的」页上的学习日历 |
-| `heft/js/art.js`、`art-lessons.js`、`sprites*.js`、`mouth-sprites.js` | 头像、贴纸、封面场景、图标、口型图（见 `docs/design.md`） |
+| `heft/js/art.js`、`art-lessons.js`、`sprites*.js` | 头像、贴纸、封面场景、图标（见 `docs/design.md`） |
+| `heft/js/mouth.js` | 会动的口型：每个音一行时间表 |
 | `heft/js/audio.js` | 播放录音、音效 |
 | `heft/js/player.js` | 整段课文的播放器：暂停续播、拖动、慢速（带字幕听和盲听共用） |
-| `heft/css/` | `tokens.css`、`ds.css` 是设计系统拷贝；`heft.css`、`notebook.css`（手帐，都带 `.nb`）、`play.css`（做题、词卡、完成页；新样子的屏挂 `.p34`）是应用自己的 |
+| `heft/css/` | `tokens.css`、`ds.css` 是设计系统拷贝；`heft.css`、`notebook.css`（手帐，都带 `.nb`）、`play.css`（做题、词卡、完成页；新样子的屏挂 `.p34`）、`lines.css`（每一屏的三条对齐线）、`sounds.css`（发音）是应用自己的 |
 | `js/` | 录音和发音评分（应用共用） |
 | `audio/story/` | 录音文件和清单 `manifest.json` |
 | `tools/voice-script.mjs`、`tools/gen_story_audio.py` | 生成配音清单、批量录音 |
