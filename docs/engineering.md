@@ -20,12 +20,15 @@
 | `heft/js/store.js` | 学习进度：今天该学什么、复习排期、学习日志 |
 | `heft/js/app.js` | 路由、首页、「我的」、学习记录 |
 | `heft/js/screens.js`、`screens2.js` | 每一种屏怎么画（`RENDER[type]`）、每一种题怎么做（`EX[type]`） |
+| `heft/js/play.js` | 做题：选择、配对、打字、开口，和共用的批改条 `showSlip` |
+| `heft/js/pages.js` | 完成页、课的封面卡、可分动词拆开、钟点小钟 |
+| `heft/js/feel.js` | 提示音、振动、红笔、贴纸的小动作 |
 | `heft/js/sounds.js` | 发音小节：一音一屏、听辨、名牌、小节结束 |
 | `heft/js/album.js` | 「手帐」页 |
 | `heft/js/art.js`、`art-lessons.js`、`sprites*.js`、`mouth-sprites.js` | 头像、贴纸、封面场景、图标、口型图（见 `docs/design.md`） |
 | `heft/js/audio.js` | 播放录音、音效 |
 | `heft/js/player.js` | 整段课文的播放器：暂停续播、拖动、慢速（带字幕听和盲听共用） |
-| `heft/css/` | `tokens.css`、`ds.css` 是设计系统拷贝；`heft.css` 是应用自己的 |
+| `heft/css/` | `tokens.css`、`ds.css` 是设计系统拷贝；`heft.css`、`play.css`（做题、词卡、完成页；新样子的屏挂 `.p34`）是应用自己的 |
 | `js/` | 录音和发音评分（应用共用） |
 | `audio/story/` | 录音文件和清单 `manifest.json` |
 | `tools/voice-script.mjs`、`tools/gen_story_audio.py` | 生成配音清单、批量录音 |
@@ -68,11 +71,11 @@ python3 -m http.server 8423 --bind 127.0.0.1
 
 ```js
 const { seed } = await import('/tools/layout-check.js'); seed();            // 造一份“全部学完”的进度并刷新（会盖掉本机进度）
-const { check } = await import('/tools/layout-check.js'); await check();    // 逐屏查溢出、字压字、中文竖排、被底部按钮挡住
+const { check } = await import('/tools/layout-check.js'); await check();    // 逐屏查溢出、字压字、中文竖排、被底部按钮挡住；题目会随便答一下，答完的画面也查
 const { checkWords } = await import('/tools/layout-check.js'); await checkWords(); // 每个词的每种复习题、词卡、词包组
 ```
 
-查不到答完题之后、录完音之后的画面和手帐页，这些要自己看。
+查不到录完音之后的画面和手帐页，这些要自己看。跳得太快浏览器会吞掉跳转，脚本会等到真的翻到那一屏再查；一次查三五课，别全部一起跑。
 
 **预览要用从仓库导出的干净副本**，不要直接用项目文件夹：文件夹里有 OneDrive 同步回来的旧文件，会掩盖“线上缺文件”（2026-11-15 误删录音文件就是这样漏掉的，评分坏了一个多月）。`git add` 之后 `git checkout-index -a --prefix=<临时目录>/`，在那里起服务。
 

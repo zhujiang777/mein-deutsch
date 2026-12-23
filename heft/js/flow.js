@@ -24,7 +24,7 @@ export function buildLesson(lesson, day = 0) {
   // 预习：先认本课出场的人（“你”也有一屏），再认重点词，末尾一道配对
   for (const who of [...(lesson.cast || []), lesson.role]) add('preview', 'who', { who });
   lesson.preview.forEach((item, i) => add('preview', 'word', { item, i }));
-  if (lesson.previewMatch) add('preview', 'ex', { ex: lesson.previewMatch });
+  add('preview', 'pvMatch');
   // 第一遍：像看短剧一样带字幕听，不考
   add('listen', 'watch');
   // 精读：一句一屏；语法点、发音点、小贴士插在它 after 的那一句后面
@@ -34,8 +34,9 @@ export function buildLesson(lesson, day = 0) {
       if (!card.drill) return add('read', 'card', { card });
       // 语法卡先做后讲：课文原句 → 一格一道小题 → 整张表 → 规则
       add('read', 'card', { card, part: 'src' });
+      if (card.split) add('read', 'card', { card, part: 'split' }); // 可分动词：先看它怎么拆开
       card.drill.forEach((_, n) => add('read', 'card', { card, part: 'q', n }));
-      add('read', 'card', { card, part: 'full' }); add('read', 'card', { card, part: 'rule' });
+      add('read', 'card', { card, part: 'full' }); if (card.split) add('read', 'card', { card, part: 'split2' }); add('read', 'card', { card, part: 'rule' });
     });
   });
   if (lesson.wordPack) {
@@ -61,6 +62,13 @@ export function buildLesson(lesson, day = 0) {
   return steps;
 }
 
+/** 总表里的几张表：行头一样的并成一张（sein + kommen 都按人称排），行头不同的（按性排的 mein、按人称排的 haben）各占一屏。 */
+export function tableGroups(unit) {
+  const groups = [];
+  for (const t of unit.tables) { const id = JSON.stringify([t.labels || null, t.rows.map(r => r[0])]), g = groups.find(x => x.id === id); if (g) g.tables.push(t); else groups.push({ id, tables: [t] }); }
+  return groups;
+}
+
 /** 单元总表 + 小测：总表 → 表格练习 → 没见过的听力 → 开口回应 → 结果。 */
 export function buildQuiz(unit) {
   const steps = [];
@@ -70,7 +78,7 @@ export function buildQuiz(unit) {
     steps.push({ seg: 'table', type: 'card', lesson, card, part: 'src' });
     card.drill.forEach((_, n) => steps.push({ seg: 'table', type: 'card', lesson, card, part: 'q', n }));
   }
-  steps.push({ seg: 'table', type: 'unitTable' });
+  tableGroups(unit).forEach((_, g) => steps.push({ seg: 'table', type: 'unitTable', g }));
   unit.exercises.flatMap(splitMatch).forEach(ex => steps.push({ seg: 'table', type: 'ex', ex }));
   if (unit.quiz) {
     steps.push({ seg: 'quiz', type: 'quizListen' });
@@ -149,7 +157,8 @@ export function reviewOptions(kind, lesson, word, pool, posOf, seed = 0) {
   const fits = pool.map(x => x.word).filter(w => w.de !== word.de && low(show(w)) !== low(right) && !parts(w.zh).some(z => mine.has(z)));
   const uniq = list => { const seen = new Set(); return list.filter(w => !seen.has(low(show(w))) && seen.add(low(show(w)))); };
   const same = uniq(fits.filter(w => posOf(w) === posOf(word))), rest = uniq(fits.filter(w => posOf(w) !== posOf(word)));
-  const wrong = [...pick(same, 3, hash(word.de) + seed), ...pick(rest, 3, hash(word.de) + seed)].filter((w, i, a) => a.findIndex(x => low(show(x)) === low(show(w))) === i).slice(0, 3).map(show);
+  // 干扰项和答案同一个词性，不然看词性就猜出来了；同词性的凑不满 2 个才借别的
+  const wrong = [...pick(same, 3, hash(word.de) + seed), ...(same.length < 2 ? pick(rest, 3, hash(word.de) + seed) : [])].filter((w, i, a) => a.findIndex(x => low(show(x)) === low(show(w))) === i).slice(0, 3).map(show);
   const options = pick([right, ...wrong], 4, hash(word.de) + seed * 13 + 5);
   return { options, answer: options.indexOf(right), words: options.map(o => [word, ...fits].find(w => show(w) === o)) };
 }

@@ -3108,10 +3108,10 @@
      "text": "So, so."
     },
     {
-     "id": "313430f431a3",
+     "id": "e5ad036cd1f8",
      "lesson": "sl-04",
      "kind": "card",
-     "text": "Sie sind"
+     "text": "Wohnen Sie hier?"
     },
     {
      "id": "2a9397eafcf4",
@@ -3120,28 +3120,28 @@
      "text": "Sie wohnen"
     },
     {
-     "id": "0f20a2940bbe",
-     "lesson": "sl-04",
-     "kind": "card",
-     "text": "Sind Sie neu hier? Wohnen Sie in Zimmer drei?"
-    },
-    {
      "id": "4a5e73d50141",
      "lesson": "sl-04",
      "kind": "card",
      "text": "Sind Sie neu hier?"
     },
     {
+     "id": "313430f431a3",
+     "lesson": "sl-04",
+     "kind": "card",
+     "text": "Sie sind"
+    },
+    {
+     "id": "0f20a2940bbe",
+     "lesson": "sl-04",
+     "kind": "card",
+     "text": "Sind Sie neu hier? Wohnen Sie in Zimmer drei?"
+    },
+    {
      "id": "05c7f23b1eaa",
      "lesson": "sl-04",
      "kind": "card",
      "text": "Wohnst du hier?"
-    },
-    {
-     "id": "e5ad036cd1f8",
-     "lesson": "sl-04",
-     "kind": "card",
-     "text": "Wohnen Sie hier?"
     },
     {
      "id": "51ae51bd0d9e",
@@ -3492,16 +3492,16 @@
      "text": "Gern."
     },
     {
-     "id": "d091b3531633",
-     "lesson": "sl-05",
-     "kind": "card",
-     "text": "Das Brot und die Brezel, bitte."
-    },
-    {
      "id": "6ad1a5eb33a3",
      "lesson": "sl-05",
      "kind": "card",
      "text": "Das Brot kostet drei Euro zwanzig."
+    },
+    {
+     "id": "d091b3531633",
+     "lesson": "sl-05",
+     "kind": "card",
+     "text": "Das Brot und die Brezel, bitte."
     },
     {
      "id": "05d188e6693c",
@@ -4380,16 +4380,28 @@
      "text": "Pfand zurück"
     },
     {
-     "id": "615824edc2f7",
+     "id": "15b7892a97de",
      "lesson": "sl-07",
      "kind": "card",
-     "text": "kein Fehler"
+     "text": "Das ist kein Fehler."
     },
     {
      "id": "843ee50bb887",
      "lesson": "sl-07",
      "kind": "card",
      "text": "keine Panik"
+    },
+    {
+     "id": "8770568f9a40",
+     "lesson": "sl-07",
+     "kind": "card",
+     "text": "Ich verstehe das nicht."
+    },
+    {
+     "id": "615824edc2f7",
+     "lesson": "sl-07",
+     "kind": "card",
+     "text": "kein Fehler"
     },
     {
      "id": "f8a68557c7d1",
@@ -4402,18 +4414,6 @@
      "lesson": "sl-07",
      "kind": "card",
      "text": "Das ist kein Fehler. Ich verstehe das nicht."
-    },
-    {
-     "id": "15b7892a97de",
-     "lesson": "sl-07",
-     "kind": "exercise",
-     "text": "Das ist kein Fehler."
-    },
-    {
-     "id": "8770568f9a40",
-     "lesson": "sl-07",
-     "kind": "exercise",
-     "text": "Ich verstehe das nicht."
     },
     {
      "id": "d85caa045522",
@@ -4746,12 +4746,6 @@
      "text": "mein Joghurt"
     },
     {
-     "id": "b19e5a123539",
-     "lesson": "sl-08",
-     "kind": "card",
-     "text": "dein Joghurt"
-    },
-    {
      "id": "be1f91753c3d",
      "lesson": "sl-08",
      "kind": "card",
@@ -4762,6 +4756,18 @@
      "lesson": "sl-08",
      "kind": "card",
      "text": "deine Milch"
+    },
+    {
+     "id": "0380b3f56735",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "Mein Joghurt ist weg!"
+    },
+    {
+     "id": "b19e5a123539",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "dein Joghurt"
     },
     {
      "id": "0dc74f0a8bff",
@@ -4828,12 +4834,6 @@
      "lesson": "sl-08",
      "kind": "pack",
      "text": "das Obst"
-    },
-    {
-     "id": "0380b3f56735",
-     "lesson": "sl-08",
-     "kind": "exercise",
-     "text": "Mein Joghurt ist weg!"
     },
     {
      "id": "de6ab425ea13",
@@ -5262,6 +5262,18 @@
      "text": "Vater"
     },
     {
+     "id": "76b7d589d2ad",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "ich habe"
+    },
+    {
+     "id": "e2efc7bc82a7",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "er hat"
+    },
+    {
      "id": "3c892b28d4a9",
      "lesson": "sl-09",
      "kind": "card",
@@ -5676,6 +5688,18 @@
      "text": "Rad"
     },
     {
+     "id": "f2adae76ba71",
+     "lesson": "sl-10",
+     "kind": "card",
+     "text": "Das Fahrrad ist alt, aber es ist schnell."
+    },
+    {
+     "id": "407745d81bf7",
+     "lesson": "sl-10",
+     "kind": "card",
+     "text": "die Autos"
+    },
+    {
      "id": "3d140973afa1",
      "lesson": "sl-10",
      "kind": "card",
@@ -5698,12 +5722,6 @@
      "lesson": "sl-10",
      "kind": "card",
      "text": "das Auto"
-    },
-    {
-     "id": "407745d81bf7",
-     "lesson": "sl-10",
-     "kind": "card",
-     "text": "die Autos"
     },
     {
      "id": "e9d95d2ebe67",
@@ -5764,12 +5782,6 @@
      "lesson": "sl-10",
      "kind": "exercise",
      "text": "Die Tasse ist klein."
-    },
-    {
-     "id": "f2adae76ba71",
-     "lesson": "sl-10",
-     "kind": "exercise",
-     "text": "Das Fahrrad ist alt, aber es ist schnell."
     },
     {
      "id": "dc7fd5085e6e",
@@ -6190,12 +6202,6 @@
      "lesson": "sl-11",
      "kind": "card",
      "text": "Wann der Bus?"
-    },
-    {
-     "id": "76b7d589d2ad",
-     "lesson": "sl-11",
-     "kind": "card",
-     "text": "ich habe"
     },
     {
      "id": "33857a4e56d1",
@@ -6696,6 +6702,12 @@
      "text": "Um elf Uhr stehe ich auf."
     },
     {
+     "id": "7d05d1c66cb4",
+     "lesson": "sl-12",
+     "kind": "card",
+     "text": "Ich räume nie auf."
+    },
+    {
      "id": "73d38798d7f8",
      "lesson": "sl-12",
      "kind": "card",
@@ -6802,12 +6814,6 @@
      "lesson": "sl-12",
      "kind": "pack",
      "text": "trinken"
-    },
-    {
-     "id": "7d05d1c66cb4",
-     "lesson": "sl-12",
-     "kind": "exercise",
-     "text": "Ich räume nie auf."
     },
     {
      "id": "dbce0732633d",
@@ -7152,6 +7158,12 @@
      "text": "Käse"
     },
     {
+     "id": "fda60f8c68b3",
+     "lesson": "sl-13",
+     "kind": "card",
+     "text": "Ich schlafe nie vor zwei."
+    },
+    {
      "id": "5acde704fc4a",
      "lesson": "sl-13",
      "kind": "card",
@@ -7216,12 +7228,6 @@
      "lesson": "sl-13",
      "kind": "card",
      "text": "Liest du oder schläfst du?"
-    },
-    {
-     "id": "fda60f8c68b3",
-     "lesson": "sl-13",
-     "kind": "exercise",
-     "text": "Ich schlafe nie vor zwei."
     },
     {
      "id": "5e64f01d4071",
@@ -7372,12 +7378,6 @@
      "lesson": "unit-3",
      "kind": "card",
      "text": "du hast"
-    },
-    {
-     "id": "e2efc7bc82a7",
-     "lesson": "unit-3",
-     "kind": "card",
-     "text": "er hat"
     },
     {
      "id": "9744af5c82f2",

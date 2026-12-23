@@ -1,12 +1,14 @@
 // 第 0 课的小站、隔天复习、单元总表与小测。约定和 screens.js 一样；对照原型：
 // 复习卡 lab/ds-explore/round13/i-grammatik.html · 泛读/字母表/读音组/门铃 round16/l-chosen.html · 总表与小测 round15/k-chosen.html
 import { STORY_LESSONS, rowSay, plainWord } from '../../data/story-lessons.js';
-import { RENDER, EX, esc, lower, row, wordEntry, acts, choiceUI, listenUI, hlClass, fitEntry, TL_COLOR, mark, setToggle, replayLines, artDe } from './screens.js';
+import { RENDER, EX, esc, lower, row, acts, listenUI, hlClass, TL_COLOR, mark, setToggle, replayLines, artDe, lemmaHtml, picFor, nounOnce } from './screens.js';
 import { mouth } from './sounds.js';
+import { choiceUI, matchUI, keysRow, red, INPUT } from './play.js';
+import { feel, fx, wait, ring, strike, bigTick, burst, flyFrom, hop, shake, fit, calm, EASE, T } from './feel.js';
 import { player, timelineHtml, controlsHtml } from './player.js';
 import { key, q, tick, seal, hydrate, picOf, avatar, NAME } from './art.js';
 import { play, playLine, playWord, sfx, duration, sayOf } from './audio.js';
-import { pieces, entry, clozeAt, quizOutcome, reviewOptions, picOfWord, correct } from './flow.js';
+import { pieces, entry, clozeAt, quizOutcome, reviewOptions, correct, tableGroups } from './flow.js';
 
 /* ---------- 复习：先答一题（四级题型），再翻到完整的词卡：贴纸、词性、复数或变位、课文原句、搭配、例句 ---------- */
 let vocabById = null;
@@ -14,92 +16,100 @@ let vocabById = null;
 const vocabOf = async id => { if (!id) return null; try { vocabById ||= Object.fromEntries((await import('../../data/vocab.js')).VOCAB.map(v => [v.id, v])); } catch { vocabById = {}; } return vocabById[id] || null; };
 const POS = { 'v.': '动词', 'adj.': '形容词', 'adv.': '副词', 'prep.': '介词', 'konj.': '连词', 'pron.': '代词', 'num.': '数词', 'interj.': '感叹词', phrase: '短语' };
 /** 词性。词库没加载时只认得名词和课里自带词性的词。 */
-const posOf = w => entry(w.de).art ? 'n.' : vocabById?.[w.id]?.pos || w.pos || 'phrase';
+const posOf = w => entry(w.de).art || w.art ? 'n.' : vocabById?.[w.id]?.pos || w.pos || 'phrase';
 const posName = w => posOf(w) === 'n.' ? '名词' : POS[posOf(w)] || '';
-const lemmaHtml = e => `<p class="md-lm">${e.art ? `<em class="md-art ${e.art}">${e.art}</em> ` : ''}<span class="md-hl ${e.art || 'word'}">${esc(e.lemma)}</span>${key('a-spk', { cls: 's', act: 'word', aria: '听', r: 5 })}</p>`;
-/** 词卡背面（复习时翻过来看的、手帐页单词签里点开的，是同一张）。喇叭的 data-act：word 读词，say 读课文原句，ex 读搭配和例句。 */
-export async function wordBack(lesson, word) {
-  const line = lesson.lines[word.line], e = entry(word.de), v = await vocabOf(word.id);
-  // 名词给复数，动词给 ich / du / er 三个变位（词尾标蓝）
-  const stem = e.lemma.replace(/e?n$/, '');
-  const pl = word.pl || v?.pl, gr = pl ? `<div class="gr"><span>复数 <em class="md-art pl">die</em> <b>${esc(pl)}</b></span></div>`
-    : v?.forms?.ich ? `<div class="cj">${[['ich', v.forms.ich], ['du', v.forms.du], ['er / sie', v.forms.er]].filter(x => x[1]).map(([p, f]) => `<div><span>${p}</span><b>${f.startsWith(stem) ? `${esc(stem)}<i>${esc(f.slice(stem.length))}</i>` : esc(f)}</b></div>`).join('')}</div>` : '';
-  const more = word.more || {}, pic = picOf(picOfWord(lesson, word));
-  const list = (items, cl) => items.map(([de, zh], i) => `<div class="ex"><p class="${cl}">${esc(de)}<small>${esc(zh)}</small></p>${key('a-spk', { cls: 's', act: 'ex', aria: '听', r: i % 2 ? 4 : -3 }).replace('data-act="ex"', `data-act="ex" data-say="${esc(de)}"`)}</div>`).join('');
-  return `<div class="hf-kk back"><span class="md-tape"></span><div class="hd ${pic ? 'pic' : ''}"><div>${lemmaHtml(e)}<p class="mn"><small>${posName(word)}</small>${esc(word.zh)}</p>${gr}</div>${pic ? `<div class="hf-kpic">${pic}</div>` : ''}</div>
-    <div class="sec"><p class="lb">第 ${lesson.n} 课 <em>·</em> ${esc(lesson.title)}</p>${row(line, { html: mark(line.de, word.form, e.art || 'word') })}</div>
-    ${more.col?.length ? `<div class="sec"><p class="lb">搭配</p>${list(more.col, 'cl')}</div>` : ''}${more.ex?.length ? `<div class="sec"><p class="lb">例句</p>${list(more.ex, '')}</div>` : ''}<div class="rule"></div></div>`;
+const GENUS = { der: '阳性', die: '阴性', das: '中性' };
+/**
+ * 完整词卡（复习时翻过来看的、手帐页单词签里点开的，是同一张）：词 → 贴纸 + 词性 + 义项 → 复数 / 变位 → 课文原句 → 搭配 → 例句。
+ * 喇叭的 data-act：word 读词，say 读课文原句，ex 读搭配和例句。mine：刚才答错的那个词 / 打错的字（写好的 HTML）。
+ */
+export async function wordBack(lesson, word, { ok = null, mine = '' } = {}) {
+  const line = lesson.lines[word.line], e = entry(word.de), v = await vocabOf(word.id), more = word.more || {}, pic = picFor(lesson, word), senses = word.senses || null, used = new Set((senses || []).map(s => s.ex[0]));
+  const pl = word.pl || v?.pl, stem = e.lemma.replace(/e?n$/, '');
+  const spk = (act, i = 0, say = '') => key('a-spk', { cls: 's', act, aria: '听', r: i % 2 ? 4 : -3 }).replace('<button', say ? `<button data-say="${esc(say)}"` : '<button');
+  const list = items => (items || []).filter(x => !used.has(x[0])).map(([de, zh], i) => `<div class="ex"><p>${esc(de)}<small>${esc(zh)}</small></p>${spk('ex', i, de)}</div>`).join('');
+  const col = list(more.col), ex = list(more.ex);
+  return `<article class="kk back">${ok === true ? bigTick('oncard') : ''}<i class="md-tape"></i>${mine ? `<p class="mine">${mine}</p>` : ''}
+    <div class="hd"><p class="lm"><span class="t">${lemmaHtml(word.de)}</span>${spk('word', 1)}</p>
+      <div class="inf ${pic ? '' : 'nop'}">${pic ? `<div class="pc">${pic}</div>` : ''}<div><p class="pos">${posName(word)}${e.art ? ` · ${GENUS[e.art]}` : ''}</p>
+        ${senses ? `<ol class="ss short">${senses.map((s, i) => `<li><i>${i + 1}</i>${esc(s.zh)}</li>`).join('')}</ol>` : `<p class="mn">${esc(word.zh)}</p>`}
+        ${pl && e.art ? `<p class="pl">复数 <em class="md-art pl">die</em> <b>${esc(pl)}</b></p>` : ''}</div></div>
+      ${!e.art && v?.forms?.ich ? `<div class="cj">${[['ich', v.forms.ich], ['du', v.forms.du], ['er / sie', v.forms.er]].filter(x => x[1]).map(([p, f]) => `<div><span>${p}</span><b>${f.startsWith(stem) ? `${esc(stem)}<i>${esc(f.slice(stem.length))}</i>` : esc(f)}</b></div>`).join('')}</div>` : ''}</div>
+    ${senses ? `<section>${senses.map((s, i) => `<div class="ex sn"><i>${i + 1}</i><p>${esc(s.ex[0])}<small>${esc(s.ex[1])}</small></p>${spk('ex', i, s.ex[0])}</div>`).join('')}</section>` : ''}
+    <section><h4>第 ${lesson.n} 课 · ${esc(lesson.title)}</h4>${row(line, { html: mark(line.de, word.form, e.art || 'word') })}</section>
+    ${col ? `<section><h4>搭配</h4>${col}</section>` : ''}${ex ? `<section><h4>例句</h4>${ex}</section>` : ''}</article>`;
 }
 export const wordActs = (lesson, word) => ({ word: () => playWord(word.de), say: () => playLine(lesson.lines[word.line]), ex: b => playWord(b.dataset.say) });
-const ASKS = { mean: '是什么意思？', hear: '听到的是什么意思？', pic: '德语怎么说？', gap: '空里填什么？', art: 'der、die 还是 das？', type: '把空着的词写出来' };
-RENDER.rvCard = async ({ step, body, foot, next, result }) => {
-  const { lesson, word, kind } = step, backHtml = await wordBack(lesson, word), line = lesson.lines[word.line], e = entry(word.de);
-  const say = () => playWord(word.de);
-  let over = false, timer = null;
-  const back = () => {
-    clearTimeout(timer); if (!body.isConnected) return;
-    body.innerHTML = backHtml;
-    body.classList.add('hf-kkbody');
-    hydrate(body); scrollTo(0, 0);
-    foot('继续', () => { body.classList.remove('hf-kkbody'); next(); }, { arrow: true });
+const ASKS = { mean: '选意思', hear: '听录音，选意思', pic: '这是哪个词？', gap: '空里填哪个词？', art: '选冠词', type: '打出空着的词' };
+/* 题面是一张索引卡，答完整张翻过来就是完整词卡；一道题只多点一次「继续」 */
+RENDER.rvCard = async ctx => {
+  const { step, body, foot, footHtml, footEl, next, result, skin, bump, cleanup } = ctx, { lesson, word, kind } = step, line = lesson.lines[word.line], e = entry(word.de), g = clozeAt(line.de, word.form);
+  await vocabOf(word.id); if (!body.isConnected) return;
+  let over = false, left = false; cleanup(() => { left = true; });
+  const say = () => playWord(word.de), pic = picFor(lesson, word), blank = html => `<div class="ask">${avatar(line.who)}<p class="cz">${q(`${esc(line.de.slice(0, g.at))}${html}${esc(line.de.slice(g.at + g.len))}`)}</p><p class="md-zh">${esc(line.zh)}</p></div>`;
+  skin('rv');
+  // 翻过来
+  async function turn(o) {
+    const back = await wordBack(lesson, word, o), f = body.querySelector('.kk.front'); if (left || !f) return;
+    body.querySelector('.ops')?.classList.add('gone'); footEl.classList.add('gone'); fx('flip');
+    if (!calm()) await f.animate({ transform: ['perspective(1100px) rotateY(0)', 'perspective(1100px) rotateY(88deg)'] }, { duration: T.flipOut, easing: EASE.in, fill: 'forwards' }).finished.catch(() => {});
+    if (left) return;
+    body.innerHTML = `<div class="flipbox">${back}</div>`; hydrate(body); body.scrollTop = 0; fit(body.querySelector('.kk .lm .t'), 24);
+    footEl.classList.remove('gone'); foot('继续', next, { arrow: true });
+    if (!calm()) body.querySelector('.kk').animate({ transform: ['perspective(1100px) rotateY(-88deg)', 'perspective(1100px) rotateY(0)'] }, { duration: T.flipIn, easing: EASE.out });
     playLine(line);
-  };
-  // 答对了自己翻过去；答错了停一下，看清楚再翻
-  const settle = ok => { over = true; result(ok); sfx(ok === true ? 'ok' : 'no'); if (ok === true) { foot('', null); timer = setTimeout(back, 750); } else foot('继续', back, { arrow: true }); };
-  const giveUp = () => { over = true; result(false); sfx('tap'); back(); };
-  const g = clozeAt(line.de, word.form);
-  const sentence = blank => `<div class="hf-gq"><div class="md-ln">${avatar(line.who)}<div><span class="md-name">${NAME[line.who]}</span>
-    <p class="gf">${q(`${esc(line.de.slice(0, g.at))}${blank}${esc(line.de.slice(g.at + g.len))}`)}</p><p class="md-zh">${esc(line.zh)}</p></div></div></div>`;
-  const task = `<p class="hf-task">${ASKS[kind]}</p>`;
+  }
+  const giveUp = () => { if (over) return; over = true; result(false); fx('tap'); turn({ ok: null }); };
   acts(body, wordActs(lesson, word));
 
   if (kind === 'type') {
-    body.innerHTML = `${task}<p class="hf-rvzh">${esc(word.zh)}</p><div class="hf-rvtype">${sentence(`<span class="hf-gapin" style="--w:${Math.max(3, g.len) + 1}ch"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${ASKS.type}"></span>`)}</div>
-      <div class="md-umlaut hf-acc">${['ä', 'ö', 'ü', 'ß'].map(c => `<button type="button" class="md-paper u" data-act="ch">${c}</button>`).join('')}<button type="button" class="md-btn" data-act="check">检查</button></div>`;
+    const want = line.de.slice(g.at, g.at + g.len);
+    body.innerHTML = `<p class="task">${ASKS.type}</p><div class="flipbox"><article class="kk front"><i class="md-tape"></i>${blank(`<span class="gapin" style="--w:${Math.max(3, g.len) + 1}ch"><input ${INPUT} enterkeyhint="done" aria-label="空着的词"></span>`)}<p class="mz">${esc(word.zh)}</p></article></div>`;
     hydrate(body);
-    const input = body.querySelector('input'), want = line.de.slice(g.at, g.at + g.len);
-    const check = () => {
-      if (over || !input.value.trim()) return;
-      const r = correct(input.value, want), ok = r.ok ? true : r.items.every(o => o.t === 'ok' || o.t === 'fix') ? 'fuzzy' : false;
-      input.parentNode.outerHTML = ok === true ? `<span class="hf-gapok">${esc(want)}</span>${tick('hf-tick')}` : `<span class="hf-gapno"><s>${esc(input.value.trim())}</s> <u>${esc(want)}</u></span>`;
-      body.querySelector('.hf-acc').remove(); say(); settle(ok);
+    const input = body.querySelector('input');
+    const check = async () => {
+      if (over) return; if (!input.value.trim()) return input.focus();
+      over = true;
+      const r = correct(input.value.trim(), want), ok = r.ok ? true : r.items.every(o => o.t === 'ok' || o.t === 'fix') ? 'fuzzy' : false, box = body.querySelector('.gapin');
+      input.disabled = true; input.blur(); result(ok);
+      if (ok === true) { feel('ok'); hop(box); ring(box); burst(box); bump(); await wait(640); turn({ ok: true }); }
+      else { feel('no'); shake(box); strike(box); await wait(620); turn({ ok: false, mine: red(r) }); }
     };
-    acts(body, { ch: b => { const s0 = input.selectionStart ?? input.value.length, e0 = input.selectionEnd ?? s0; input.setRangeText(b.textContent, s0, e0, 'end'); input.focus(); }, check });
-    input.addEventListener('keydown', ev => { if (ev.key === 'Enter') check(); });
-    foot('看答案', giveUp, { sec: true });
+    input.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); check(); } });
+    keysRow({ footHtml }, () => input, check, '<button type="button" class="md-more see"><u>看答案</u></button>').querySelector('.see').onclick = giveUp;
     return;
   }
 
-  const { options, answer, words } = reviewOptions(kind, lesson, word, step.pool || [], posOf, step.seed);
-  const top = kind === 'mean' ? `<div class="hf-rvq">${lemmaHtml(e)}</div>`
-    : kind === 'hear' ? `<div class="hf-ctl top hf-rvq">${key('a-spk', { label: '播放', act: 'word', r: -5 })}</div>`
-    : kind === 'pic' ? `<div class="hf-rvq"><div class="hf-pic">${picOf(picOfWord(lesson, word))}</div><p class="hf-rvzh">${esc(word.zh)}</p></div>`
-    : kind === 'art' ? `<div class="hf-rvq"><p class="big">${esc(e.lemma)}</p><p class="hf-rvzh">${esc(word.zh)}</p></div>`
-    : sentence('<span class="md-gap"></span>');
-  const wide = kind === 'mean' || kind === 'hear';
-  const text = (o, i) => wide ? `<span>${esc(o)}</span><small>${posName(words[i])}</small>` : kind === 'art' ? `<em class="md-art ${o}">${o}</em>` : kind === 'pic' ? artDe(o) : esc(o);
-  body.innerHTML = `${task}${top}<div class="hf-chs hf-rvo ${wide ? '' : 'short'}">${options.map((o, i) => `<button type="button" class="md-paper md-opt ${wide ? 'wide' : ''}" style="--r:${[-0.6, 0.5, -0.3, 0.7][i]}deg" data-act="pick" data-i="${i}">${text(o, i)}</button>`).join('')}</div>`;
-  hydrate(body);
-  const lm = body.querySelector('.hf-rvq .md-lm'); if (lm) for (let size = 40; size > 22 && lm.scrollWidth > lm.clientWidth + 1; size -= 2) lm.style.fontSize = `${size - 2}px`;
-  const btns = [...body.querySelectorAll('.hf-rvo .md-opt')];
+  const { options, answer, words } = reviewOptions(kind, lesson, word, step.pool || [], posOf, step.seed), wide = kind === 'mean' || kind === 'hear';
+  const front = kind === 'mean' ? `<p class="big"><span class="t">${lemmaHtml(word.de)}</span></p>${key('a-spk', { act: 'word', aria: '听', r: 4 })}`
+    : kind === 'hear' ? `<div class="ears">${key('a-spk', { cls: 'xl', label: '播放', act: 'word', r: -5 })}</div>`
+    : kind === 'pic' ? `<div class="pc xl">${pic}</div>`
+    : kind === 'art' ? `${pic ? `<div class="pc xl">${pic}</div>` : ''}<p class="big sm"><span class="gap fillme"></span> ${esc(e.lemma)}</p><p class="mz">${esc(word.zh)}</p>`
+    : blank('<span class="gap fillme"></span>');
+  const longest = Math.max(...options.map(o => o.length));
+  body.innerHTML = `<p class="task">${ASKS[kind]}</p><div class="flipbox"><article class="kk front"><i class="md-tape"></i>${front}</article></div>
+    <div class="ops ${kind === 'art' ? 'c3' : (kind === 'gap' && longest > 11) || longest > 15 ? 'c1' : 'c2'}">${options.map((o, i) => `<button type="button" class="md-paper op ${kind === 'art' ? `art ${o}` : ''}" data-act="pick" data-i="${i}" data-t="${esc(o)}">${wide ? `<small>${posName(words[i])}</small>` : ''}<span>${kind === 'pic' ? artDe(o) : esc(o)}</span></button>`).join('')}</div>`;
+  hydrate(body); fit(body.querySelector('.big .t'), 22);
+  const btns = [...body.querySelectorAll('.op')];
   acts(body, {
-    pick: b => {
-      if (over) return;
-      const i = +b.dataset.i, ok = i === answer;
-      btns.forEach((x, k) => { x.disabled = true; if (k === answer) x.classList.add(ok ? 'ok' : 'tick'); else if (k === i) x.classList.add('no'); });
-      const gap = body.querySelector('.md-gap'); if (gap) { gap.textContent = line.de.slice(g.at, g.at + g.len); gap.classList.add('filled'); }
-      if (!wide) say();
-      settle(ok);
+    pick: async b => {
+      if (over) return; over = true;
+      const i = +b.dataset.i, ok = i === answer, good = btns[answer], gap = body.querySelector('.fillme');
+      btns.forEach(x => { x.disabled = true; }); footEl.querySelectorAll('button').forEach(x => { x.disabled = true; }); result(ok);
+      if (gap) { gap.innerHTML = `<span>${esc(kind === 'gap' ? line.de.slice(g.at, g.at + g.len) : options[answer])}</span>`; gap.classList.add('in', ...(kind === 'art' ? [options[answer]] : [])); flyFrom(gap.firstChild, good.getBoundingClientRect()); }
+      if (ok) { feel('ok'); hop(b); ring(b); burst(b); b.classList.add('won'); bump(); await wait(640); }
+      else { feel('no'); shake(b); strike(b); b.classList.add('lost'); await wait(320); ring(good); good.classList.add('won'); await wait(780); }
+      turn({ ok, mine: ok ? '' : `<s>${esc(options[i])}</s>` });
     },
   });
-  foot('看答案', giveUp, { sec: true });
+  footHtml('<button type="button" class="md-more see"><u>看答案</u></button>').querySelector('.see').onclick = giveUp;
   if (wide) say();
 };
 
 /* ---------- 词包词：5 个一组，连线或听音点意思 ---------- */
 RENDER.rvPack = ctx => {
   const { step, body, foot, next, result } = ctx, items = step.group.items;
-  if (step.kind === 'match') return EX.match({ ...ctx, step: { ...step, ex: { type: 'match', pairs: items } } });
+  if (step.kind === 'match') return matchUI(ctx, { pairs: items });
   const order = items.map((_, i) => i).sort((a, b) => (items[a].de.length * 7 + a * 3) % 5 - (items[b].de.length * 7 + b * 3) % 5), tiles = [...items.keys()].sort((a, b) => items[a].zh.localeCompare(items[b].zh));
   body.innerHTML = `<p class="hf-task">听到哪个，点哪个</p><div class="hf-ctl top">${key('a-spk', { label: '播放', act: 'say', r: -5 })}</div>
     <div class="hf-rvtiles">${tiles.map((i, k) => `<button type="button" class="md-paper hf-mc" style="--r:${[-0.8, 0.7, -0.4, 0.9, -0.6][k % 5]}deg" data-act="tile" data-i="${i}">${esc(items[i].zh)}</button>`).join('')}</div><p class="hf-rvheard" aria-live="polite"></p>`;
@@ -176,13 +186,10 @@ export function bindCrib(root, s) {
   });
 }
 /* ---------- 单元总表：这个单元零散学到的变位收成一整张 ---------- */
-RENDER.unitTable = ({ unit, body, foot, next }) => {
-  // 行头一样的几张表并成一张（sein + kommen 都按人称排）；行头不同的（按性排的 mein、按人称排的 haben）各画各的
-  const groups = [];
-  for (const t of unit.tables) {
-    const id = JSON.stringify([t.labels || null, t.rows.map(r => r[0])]), g = groups.find(x => x.id === id);
-    if (g) g.tables.push(t); else groups.push({ id, tables: [t] });
-  }
+RENDER.unitTable = ({ unit, step, body, foot, next }) => {
+  const groups = tableGroups(unit), g = step.g || 0, last = g === groups.length - 1;
+  // 上面那段话有几句、表就有几张的，一张表配一句
+  const said = (unit.rule || '').split(/(?<=。)/).filter(Boolean), rule = groups.length > 1 && said.length === groups.length ? said[g] : g ? '' : unit.rule || '';
   // 哪几行是这个单元的课文里没点亮过、在总表里第一次见的（课里的表不按人称排时，总表自己写 fresh；分成几张表时写在各张表上）
   const seen = new Set();
   STORY_LESSONS.filter(l => l.unit === unit.unit).forEach(l => (l.cards || []).forEach(c => (c.on || []).forEach(i => seen.add(i))));
@@ -190,15 +197,16 @@ RENDER.unitTable = ({ unit, body, foot, next }) => {
   const draw = ({ tables }) => {
     const heads = tables.flatMap(t => t.head.slice(1)), rows = tables[0].rows.map((r, i) => [r[0], ...tables.flatMap(t => t.rows[i].slice(1))]);
     const labels = tables[0].labels, fresh = tables[0].fresh || unit.fresh; // 冠词表：行名是阳性 / 阴性 / 中性，一格是“冠词 + 名词”，冠词按这一行的性上色
-    const cell = (v, h, i) => { if (labels) { const [a, ...rest] = v.split(' '); return `<span class="md-hl ${['der', 'die', 'das'][i] || 'word'}">${esc(a)}</span> ${esc(rest.join(' '))}`; } const stem = h.endsWith('en') && h !== 'sein' ? h.slice(0, -2) : ''; return stem && v.startsWith(stem) ? `${esc(stem)}<span class="md-hl word">${esc(v.slice(stem.length))}</span>` : esc(v); };
+    const once = tables.length && nounOnce({ labels, rows });
+    const cell = (v, h, i, c) => { if (once) { const w = once[i].cells[c]; return `<span class="md-hl ${['der', 'die', 'das'][i] || 'word'}">${esc(w)}</span>`; } if (labels) { const [a, ...rest] = v.split(' '); return `<span class="md-hl ${['der', 'die', 'das'][i] || 'word'}">${esc(a)}</span> ${esc(rest.join(' '))}`; } const stem = h.endsWith('en') && h !== 'sein' ? h.slice(0, -2) : ''; return stem && v.startsWith(stem) ? `${esc(stem)}<span class="md-hl word">${esc(v.slice(stem.length))}</span>` : esc(v); };
     rowsOf.push(...rows);
-    return `<div class="md-unit hf-unit" style="--cols:${heads.map((h, c) => `${Math.max(h.length, ...rows.map(r => r[c + 1].length))}fr`).join(' ')}">
+    return `<div class="md-unit hf-unit ${once ? 'one' : ''}" style="${once ? `--lab:${Math.max(...once.map(x => x.noun.length)) * 10 + 8}px;` : ''}--cols:${heads.map((h, c) => `${Math.max(h.length, ...rows.map(r => r[c + 1].length))}fr`).join(' ')}">
       <div class="h"><span></span><span></span>${heads.map(h => `<span>${esc(h)}</span>`).join('')}<span></span></div>
-      ${rows.map((r, i) => `<div class="r">${(fresh ? !fresh.includes(i) : seen.has(i)) ? '<span></span>' : '<span class="tag">新</span>'}<span class="p">${esc(labels?.[i] ?? r[0])}</span>${r.slice(1).map((v, c) => `<span>${cell(v, heads[c], i)}</span>`).join('')}${key('a-spk', { cls: 's', act: 'row', aria: '听这一行', r: i % 2 ? 3 : -4 })}</div>`).join('')}</div>`;
+      ${rows.map((r, i) => `<div class="r">${(fresh ? !fresh.includes(i) : seen.has(i)) ? '<span></span>' : '<span class="tag">新</span>'}<span class="p ${once ? 'n' : ''}">${once ? `<b>${esc(once[i].noun)}</b><small>${esc(labels[i])}</small>` : esc(labels?.[i] ?? r[0])}</span>${r.slice(1).map((v, c) => `<span>${cell(v, heads[c], i, c)}</span>`).join('')}${key('a-spk', { cls: 's', act: 'row', aria: '听这一行', r: i % 2 ? 3 : -4 })}</div>`).join('')}</div>`;
   };
-  body.innerHTML = `<h2 class="hf-gname sm">${unit.tables.flatMap(t => t.head.slice(1)).map(esc).join(' · ')}</h2><p class="md-rule">${esc(unit.rule || '')}</p>
-    ${groups.map(draw).join('')}
-    <div class="md-note hf-newrows" ${unit.newRows.length ? '' : 'hidden'}><span class="md-tape"></span>${unit.newRows.map((r, i) => `<button type="button" data-act="nr" data-i="${i}"><b>${esc(r.de)}</b><small>${esc(r.zh)}</small></button>`).join('')}</div>`;
+  body.innerHTML = `<h2 class="hf-gname sm">${groups[g].tables.flatMap(t => t.head.slice(1)).map(esc).join(' · ')}</h2>${rule ? `<p class="md-rule">${esc(rule)}</p>` : ''}
+    ${draw(groups[g])}
+    <div class="md-note hf-newrows" ${last && unit.newRows.length ? '' : 'hidden'}><span class="md-tape"></span>${unit.newRows.map((r, i) => `<button type="button" data-act="nr" data-i="${i}"><b>${esc(r.de)}</b><small>${esc(r.zh)}</small></button>`).join('')}</div>`;
   let run = 0;
   acts(body, {
     row: async b => { const mine = ++run, r = rowsOf[[...body.querySelectorAll('[data-act=row]')].indexOf(b)]; for (let c = 1; c < r.length; c++) { if (mine !== run || !await playWord(rowSay(r, c))) return; } },
@@ -213,7 +221,7 @@ EX.heardChoice = ctx => {
   const lines = ctx.unit.quiz.listen.lines;
   choiceUI(ctx, {
     ex: ctx.step.ex, replay: () => replayLines(lines, ctx.step.ex.from),
-    head: `<p class="hf-task">听完回答：</p><p class="hf-qq">${esc(ctx.step.ex.prompt)}</p>`,
+    head: `<p class="task">听完回答</p><p class="qq">${esc(ctx.step.ex.prompt)}</p>`,
     after: `<p class="hf-again">${key('a-spk', { cls: 's', act: 'replay', label: '再听一遍', r: -4 })}</p>`,
   });
 };

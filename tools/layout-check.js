@@ -20,7 +20,9 @@ function textBoxes(root) {
   return out;
 }
 export function inspect(page) {
-  const bad = [], W = document.documentElement.clientWidth, boxes = textBoxes(page);
+  const bad = [], W = document.documentElement.clientWidth, view = page.querySelector('.hf-body')?.getBoundingClientRect();
+  // 滚出去、被裁掉的字不算
+  const boxes = textBoxes(page).map(b => ({ ...b, rects: b.rects.filter(r => !view || !b.el.closest('.hf-body') || (r.bottom > view.top + 2 && r.top < view.bottom - 2)) })).filter(b => b.rects.length);
   if (document.documentElement.scrollWidth > W + 1) bad.push(`整页能左右拖（${document.documentElement.scrollWidth} > ${W}）`);
   for (const b of boxes) {
     if (b.rects.some(r => r.right > W + 1 || r.left < -1)) bad.push(`字出屏：${b.text.slice(0, 24)}`);
@@ -33,17 +35,31 @@ export function inspect(page) {
     if (a.rects.some(p => b.rects.some(q => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 2 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > Math.min(p.height, q.height) * 0.45))) bad.push(`字压字：${a.text.slice(0, 16)} / ${b.text.slice(0, 16)}`);
   }
   // 滚到底，最后一样内容还被底部按钮压着
-  const foot = page.querySelector('.hf-foot button');
-  if (foot) {
-    scrollTo(0, 1e6); const top = foot.getBoundingClientRect().top;
-    const low = [...textBoxes(page).flatMap(b => b.rects.map(r => ({ y: r.bottom, t: b.text }))), ...[...page.querySelectorAll('.hf-body button')].filter(b => b.getClientRects().length && seen(b)).map(b => ({ y: b.getBoundingClientRect().bottom, t: b.textContent.trim() || b.getAttribute('aria-label') }))].sort((a, b) => b.y - a.y)[0];
+  const foot = page.querySelector('.hf-foot'), body = page.querySelector('.hf-body');
+  if (foot?.offsetHeight && body) {
+    if (body.scrollWidth > body.clientWidth + 1) bad.push(`内容能左右拖（${body.scrollWidth} > ${body.clientWidth}）`);
+    if (foot.getBoundingClientRect().bottom > innerHeight + 1) bad.push('底部按钮出屏');
+    if (body.clientHeight < 90) bad.push(`中间只剩 ${body.clientHeight} 高`);
+    body.scrollTop = 1e6; const top = foot.getBoundingClientRect().top;
+    const low = [...textBoxes(body).flatMap(b => b.rects.map(r => ({ y: r.bottom, t: b.text }))), ...[...body.querySelectorAll('button')].filter(b => b.getClientRects().length && seen(b)).map(b => ({ y: b.getBoundingClientRect().bottom, t: b.textContent.trim() || b.getAttribute('aria-label') }))].sort((a, b) => b.y - a.y)[0];
     if (low && low.y > top + 2) bad.push(`被底部按钮挡住：${String(low.t).slice(0, 20)}`);
-    scrollTo(0, 0);
+    body.scrollTop = 0;
   }
   return [...new Set(bad)];
 }
+/** 随便答一下这一题，看答完的样子（批改条、红笔）。不是题目返回 false。 */
+async function answer(page) {
+  const $ = s => page.querySelector(s), go = () => page.querySelector('.hf-foot .fi .md-btn');
+  if ($('.op')) { [...page.querySelectorAll('.op')].at(-1).click(); if (page.querySelector('.see')) { await wait(60); return true; } go().click(); }
+  else if ($('.hf-bank')) { [...page.querySelectorAll('.hf-bank button')].reverse().forEach(b => b.click()); go().click(); }
+  else if ($('.hf-body input')) { page.querySelectorAll('.hf-body input').forEach(i => { i.value = 'Wiedersehn'; }); page.querySelector('.um .md-btn').click(); }
+  else return false;
+  await wait(60); return true;
+}
+/** 检查时当作“减少动态效果”：不等动画，直接看结果。 */
+const still = () => { const was = window.matchMedia; window.matchMedia = q => /reduced-motion/.test(q) ? { matches: true, addEventListener() {} } : was.call(window, q); return () => { window.matchMedia = was; }; };
 export async function check({ only = null, pause = 55 } = {}) {
-  const was = localStorage.getItem('md.heft.v1'), play = HTMLMediaElement.prototype.play, out = [];
+  const was = localStorage.getItem('md.heft.v1'), play = HTMLMediaElement.prototype.play, out = [], undo = still();
   HTMLMediaElement.prototype.play = () => Promise.reject(new Error('排版检查时不放声音'));
   let n = 0;
   try {
@@ -57,9 +73,10 @@ export async function check({ only = null, pause = 55 } = {}) {
         if (document.querySelector('.hf-page')?.dataset.step !== steps[at].type) { out.push(`${it.id}/${at} 没翻到这一屏`); continue; } document.getAnimations().forEach(a => { try { a.finish(); } catch { /* 循环动画 */ } });
         const page = document.querySelector('.hf-page'); n++;
         for (const b of page ? inspect(page) : ['没画出来']) out.push(`${it.id}/${at} ${steps[at].type}${steps[at].ex ? `·${steps[at].ex.type}` : ''}${steps[at].part ? `·${steps[at].part}` : ''}  ${b}`);
+        if (page && await answer(page)) { document.getAnimations().forEach(a => { try { a.finish(); } catch { /* 循环动画 */ } }); n++; for (const b of inspect(document.querySelector('.hf-page'))) out.push(`${it.id}/${at} ${steps[at].type} 答完  ${b}`); }
       }
     }
-  } finally { HTMLMediaElement.prototype.play = play; if (was) localStorage.setItem('md.heft.v1', was); location.hash = '#/'; }
+  } finally { undo(); HTMLMediaElement.prototype.play = play; if (was) localStorage.setItem('md.heft.v1', was); location.hash = '#/'; }
   return { width: innerWidth, screens: n, bad: out };
 }
 /** 查之前先造一份“全部学完”的进度并刷新页面，这样两天课也能看到每一屏。 */
@@ -78,14 +95,15 @@ export async function checkWords({ pause = 12 } = {}) {
   const play = HTMLMediaElement.prototype.play, app = document.querySelector('.hf-page').parentNode, was = app.innerHTML, out = []; let n = 0;
   HTMLMediaElement.prototype.play = () => Promise.reject(new Error('排版检查时不放声音'));
   const pool = STORY_LESSONS.flatMap(l => (l.words || []).map(word => ({ lesson: l, word })));
+  const { showSlip } = await import('../heft/js/play.js'), undo = still();
   const draw = async (type, step, name) => {
-    app.innerHTML = '<div class="md-page hf-page"><header class="md-top" style="height:52px"></header><div class="hf-body"></div><div class="hf-foot"></div></div>';
+    app.innerHTML = '<div class="md-page hf-page hf-run"><header class="md-top"></header><div class="hf-body"></div><div class="hf-foot"></div></div>';
     const page = app.firstChild, footEl = page.querySelector('.hf-foot'), body = page.querySelector('.hf-body');
-    let tap = null;
-    const foot = (label, fn, { sec } = {}) => { tap = fn; footEl.innerHTML = label ? `<button type="button" class="md-btn wide ${sec ? 'sec' : ''}">${label}</button>` : ''; };
+    const footHtml = html => { footEl.innerHTML = `<div class="fi">${html}</div>`; hydrate(footEl); return footEl.firstChild; };
+    const foot = label => { if (label) footHtml(`<button type="button" class="md-btn wide">${label}</button>`); else footEl.innerHTML = ''; };
     const see = async part => { hydrate(page); await wait(pause); document.getAnimations().forEach(a => { try { a.finish(); } catch { /* 循环动画 */ } }); n++; for (const b of inspect(page)) out.push(`${name} ${part}  ${b}`); };
-    await RENDER[type]({ step, lesson: step.lesson, body, foot, next() {}, result() {}, cleanup() {} }); await see('题');
-    if (type === 'rvCard' && step.kind === 'mean') { tap(); await see('词卡'); }
+    await RENDER[type]({ step, lesson: step.lesson, body, footEl, foot, footHtml, slip: o => showSlip({ page, footEl, foot }, { go() {}, ...o }), skin: (c = '') => { page.className = `md-page hf-page hf-run p34 ${c}`; }, bump() {}, next() {}, result() {}, cleanup() {} }); await see('题');
+    if (type === 'rvCard' && (step.kind === 'mean' || step.kind === 'type') && await answer(page)) await see('词卡');
   };
   try {
     for (const { lesson, word } of pool) for (const kind of ['mean', 'hear', 'pic', 'gap', 'art', 'type']) {
@@ -93,6 +111,6 @@ export async function checkWords({ pause = 12 } = {}) {
       await draw('rvCard', { lesson, word, kind, pool, seed: 0 }, `${lesson.id} ${word.de} ${kind}`);
     }
     for (const l of STORY_LESSONS) for (const g of packGroups(l)) for (const kind of ['match', 'hear']) await draw('rvPack', { lesson: l, group: g, kind }, `${g.key} ${kind}`);
-  } finally { HTMLMediaElement.prototype.play = play; app.innerHTML = was; }
+  } finally { undo(); HTMLMediaElement.prototype.play = play; app.innerHTML = was; }
   return { width: innerWidth, screens: n, bad: out };
 }

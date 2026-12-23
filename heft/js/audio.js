@@ -88,21 +88,7 @@ export function playUrl(url) {
   });
 }
 
-// ---- 提示音 ----
-let ctx = null;
-function tone(freq, at, len, gain = 0.07, type = 'sine') {
-  const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at;
-  o.type = type; o.frequency.value = freq;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len + 0.02);
-}
-export function sfx(kind) {
-  try {
-    ctx ||= new (globalThis.AudioContext || globalThis.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
-    if (kind === 'ok') { tone(660, 0, 0.14); tone(880, 0.09, 0.22); }
-    else if (kind === 'no') { tone(220, 0, 0.2, 0.06, 'triangle'); }
-    else if (kind === 'stamp') { tone(120, 0, 0.12, 0.12, 'triangle'); tone(90, 0.03, 0.16, 0.08); }
-    else tone(520, 0, 0.05, 0.03);
-  } catch { /* 没声音不影响学习 */ }
-}
+// 提示音和振动在 feel.js；老的调用名留着：sfx('ok') = 声音 + 振动
+export { feel as sfx } from './feel.js';
+/** 这句话有没有录音。 */
+export async function hasClip(voice, text) { await loadManifest(); return !!manifest[await audioId(voice, text)]; }

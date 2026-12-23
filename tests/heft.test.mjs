@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { STORY_LESSONS, STORY_UNIT_SUMMARIES, SOUNDS } from '../data/story-lessons.js';
 import { DAILY, migrate, addWrong, rateWrong, ratePack, noteMissed, noteGrammar, blank, needsIntro, exportCode, importCode, course, today, reviewQueue, findItem, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, dayNum, CARD_GAPS } from '../heft/js/store.js';
 import { execFileSync } from 'node:child_process';
-import { packGroups, findExercise, reviewOptions, kindOf, mistake, askAgain, spotAt, keyLine, keyGaps, buildLesson, buildQuiz, buildReview, rulerOf, correct, closest, pieces, entry, sameText, clozeAt, quizOutcome, albumOf } from '../heft/js/flow.js';
+import { packGroups, findExercise, reviewOptions, kindOf, mistake, askAgain, spotAt, keyLine, keyGaps, buildLesson, buildQuiz, buildReview, rulerOf, correct, closest, pieces, entry, sameText, clozeAt, quizOutcome, albumOf, tableGroups } from '../heft/js/flow.js';
 
 const DAY = 86400000, T0 = new Date(2026, 10, 12, 9).getTime();
 const L1 = STORY_LESSONS[0];
@@ -198,8 +198,25 @@ test('发音 3 小节：放在第 1–3 课第 1 天开头，字母一个不漏�
   assert.equal(buildQuiz(STORY_UNIT_SUMMARIES[0]).at(-1).type, 'quizResult');
 });
 
-test('预习末尾的配对只考这一课预习过的词', () => {
-  for (const l of STORY_LESSONS) if (l.previewMatch) l.previewMatch.pairs.forEach(p => assert.ok(l.preview.some(x => x.de === p.de && x.zh === p.zh), `${l.id} ${p.de}`));
+test('预习：每个词一屏，末尾一道配对；能配对的词至少 4 个', () => {
+  for (const l of STORY_LESSONS) {
+    const p = buildLesson(l, 1).filter(s => s.seg === 'preview');
+    assert.equal(p.filter(s => s.type === 'word').length, l.preview.length); assert.equal(p.at(-1).type, 'pvMatch');
+    assert.ok(new Set(l.preview.filter(x => !x.de.includes(' · ')).map(x => x.zh)).size >= 4, l.id);
+  }
+});
+
+test('完成页：每条“学会了”都配到一句真的课文；可分动词拆开的那几句对得上', () => {
+  for (const l of STORY_LESSONS) {
+    assert.equal(l.canEg.length, l.canDo.length, l.id); l.canEg.forEach(i => assert.ok(i == null || l.lines[i], `${l.id} ${i}`));
+    for (const c of l.cards) if (c.split) { const s = c.split; assert.ok(l.lines[s.line].de.includes(s.form) && s.pre + s.stem === s.slots.at(-1)[0] + s.stem);
+      s.more.forEach(([i, v, p, inf, , part]) => { const de = part || l.lines[i].de; assert.ok(l.lines[i].de.toLowerCase().includes(de.toLowerCase().replace(/^ich /, '')), de); assert.match(de, new RegExp(`\\s${v}\\s.*${p}\\.$`)); assert.ok(inf.startsWith(p)); }); }
+  }
+});
+
+test('单元总表：行头不同的表各占一屏', () => {
+  for (const u of STORY_UNIT_SUMMARIES) assert.equal(buildQuiz(u).filter(s => s.type === 'unitTable').length, tableGroups(u).length);
+  assert.equal(tableGroups(STORY_UNIT_SUMMARIES[2]).length, 2); assert.equal(tableGroups(STORY_UNIT_SUMMARIES[0]).length, 1);
 });
 
 test('进度尺：整课一条，不在每一环节清零；刻度是环节分界，带当前环节的名字', () => {
@@ -419,6 +436,7 @@ test('四级题型：每个重点词每一级都出得了题，选项不重复�
   for (const from of [pool, first]) for (const { lesson, word } of from) for (const kind of ['mean', 'hear', 'pic', 'gap', ...(entry(word.de).art ? ['art'] : [])]) for (const seed of [0, 1, 2]) {
     const { options, answer } = reviewOptions(kind, lesson, word, from, posOf, seed);
     assert.ok(options.length >= 3 && options.length <= 4, `${word.de} ${kind} 只有 ${options.length} 个选项`);
+    if (kind !== 'art') { const { words } = reviewOptions(kind, lesson, word, from, posOf, seed); const same = from.filter(x => posOf(x.word) === posOf(word)).length; if (same > 6) assert.ok(words.every(w => posOf(w) === posOf(word)), `${word.de} ${kind} 干扰项词性不同`); }
     assert.equal(new Set(options.map(o => o.toLowerCase())).size, options.length, `${word.de} ${kind} 选项重复：${options}`);
     assert.ok(answer >= 0, `${word.de} ${kind} 没有正确项`);
   }

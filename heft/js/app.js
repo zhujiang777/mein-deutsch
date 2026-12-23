@@ -1,14 +1,17 @@
 // 试学课入口：首页手帐本 → 一课一屏一屏走 → 完成页。产品规则见 docs/product.md，界面规范见设计系统 README。
-import { migrate, addWrong, noteMissed, noteGrammar, ratePack, rateWrong, load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=26';
+import { migrate, addWrong, noteMissed, noteGrammar, ratePack, rateWrong, load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=27';
 import { buildLesson, buildQuiz, buildReview, rulerOf, askAgain, mistake, isGrammar } from './flow.js';
 import { hydrate, lessonRuler, artReady, sceneOf, seal, ico, avatar } from './art.js';
-import { RENDER } from './screens.js';
+import { bigTick, fx } from './feel.js';
+import { RENDER, artDe } from './screens.js';
+import { coverCard } from './pages.js';
+import { showSlip } from './play.js';
 import './sounds.js';
 import { STORY_LESSONS } from '../../data/story-lessons.js';
 import { albumPage, calendar } from './album.js';
 import { getAssessmentSecrets, setAssessmentSecrets } from '../../js/secrets.js';
 import { checkAssessmentConnection, assessmentConfigured, assessmentErrorMessage } from '../../js/pronunciation-assessment.js';
-import { loadManifest, stop, sfx } from './audio.js';
+import { loadManifest, stop, sfx, playWord } from './audio.js';
 
 const app = document.getElementById('app');
 let state = load(); migrate(state, clock(state));
@@ -23,9 +26,13 @@ const coverOf = item => item.kind === 'quiz' ? '单元小测' : (item.lesson.cov
 const numOf = item => item.kind === 'quiz' ? item.unit.unit : item.lesson.n;
 const unitOf = item => item.kind === 'quiz' ? item.unit.unit : item.lesson.unit;
 const shortOf = item => item.kind === 'quiz' ? '小测' : `第 ${item.lesson.n} 课`;
-function planOf(item, hasReview) {
+function planSteps(item) {
   const part = item.kind === 'lesson' ? partOf(state, item.lesson) : 0;
   const steps = item.kind === 'quiz' ? ['总表', '小测'] : part === 1 ? [...(item.lesson.sounds ? ['发音'] : []), '预习', '听', '精读'] : part === 2 ? [...(item.lesson.packDay === 2 ? ['数字'] : []), '练习', '听写', '跟读'] : ['预习', '听', '精读', '听写', '跟读'];
+  return steps;
+}
+function planOf(item, hasReview) {
+  const part = item.kind === 'lesson' ? partOf(state, item.lesson) : 0, steps = planSteps(item);
   const mins = item.kind === 'quiz' ? 10 : part === 1 && item.lesson.sounds ? 20 : part ? 15 : 20;
   return [...(hasReview ? ['复习'] : []), ...steps].join('<i>→</i>') + `<i>·</i>约 ${mins} 分钟`;
 }
@@ -52,14 +59,14 @@ function introPage(first = true) {
       <h1 class="lab hf-task" lang="de">Mein Deutsch</h1>
       ${avatar('Lin')}
     </div></div>
-    <p>跟 Lin 一起在德国合租，一篇课文学一课。</p>` : `
+    <p>你是 Lin，刚搬进德国的合租公寓。</p>` : `
     <div class="hf-intro-line" aria-hidden="true">
       <svg viewBox="0 0 34 34"><use href="#cards"/></svg>${ico('arrow')}
       <svg class="ico" viewBox="0 0 28 28"><use href="#t-heft"/></svg>${ico('arrow')}
       ${seal('', 'md-mini-seal')}
     </div>
     <h1 class="hf-h1" tabindex="-1">每天约 20 分钟</h1>
-    <p>先复习，再学今天的课。<br>一课分两天。</p>`;
+    <p>先复习，再学今天的课。</p>`;
   app.innerHTML = `<div class="md-page hf-page hf-intro"><div class="hf-body">${content}</div>
     <div class="hf-foot"><button type="button" class="md-btn wide">${first ? '往后翻' : '开始第 1 课'}</button></div></div>`;
   hydrate(app);
@@ -147,7 +154,7 @@ addEventListener('resize', fitStage);
 function run({ id, steps, lesson = null, unit = null, start = 0, keep = false, back = '#/', onStep, onFinish }) {
   let at = Math.min(start, steps.length - 1), cleanups = [], detour = [];
   const results = {}, misses = {}, flags = {};
-  app.innerHTML = `<div class="md-page hf-page"><div class="md-top"><button type="button" class="x" aria-label="关闭" data-i="x"></button><div class="hf-rul"></div></div>
+  app.innerHTML = `<div class="md-page hf-page hf-run"><div class="md-top"><button type="button" class="x" aria-label="关闭" data-i="x"></button><div class="hf-rul"></div></div>
     <div class="hf-body"></div><div class="hf-foot"></div></div>`;
   const page = app.firstChild, body = page.querySelector('.hf-body'), footEl = page.querySelector('.hf-foot'), rul = page.querySelector('.hf-rul');
   const R = lessonRuler(rul, rulerOf(steps, 0).marks);
@@ -155,15 +162,19 @@ function run({ id, steps, lesson = null, unit = null, start = 0, keep = false, b
   page.querySelector('.x').addEventListener('click', () => { leave(); if (keep) { savePlace(state, id, at); commit(); } location.hash = back; });
   function foot(label, fn, { arrow = false, off = false, sec = false } = {}) {
     if (!label) { footEl.innerHTML = ''; return; }
-    footEl.innerHTML = `<button type="button" class="md-btn wide ${sec ? 'sec' : ''}" ${off ? 'disabled' : ''}>${label}${arrow ? ` ${ico('arrow')}` : ''}</button>`;
-    hydrate(footEl);
-    footEl.firstChild.addEventListener('click', () => { if (fn) fn(); }, { once: true });
+    footHtml(`<button type="button" class="md-btn wide ${sec ? 'sec' : ''}" ${off ? 'disabled' : ''}>${label}${arrow ? ` ${ico('arrow')}` : ''}</button>`);
+    footEl.querySelector('.fi>button').addEventListener('click', () => { if (fn) fn(); }, { once: true });
   }
+  // 底部整块自己写（录音键、德语字母行、两个按钮……）。返回那一块，方便接着绑按钮
+  function footHtml(html) { footEl.innerHTML = `<div class="fi">${html}</div>`; hydrate(footEl); return footEl.firstChild; }
   // 两个并排的按钮：左边白、右边蓝
   function foot2(a, b) {
-    footEl.innerHTML = `<div class="md-two"><button type="button" class="md-btn sec">${a[0]}</button><button type="button" class="md-btn">${b[0]}</button></div>`;
+    footHtml(`<div class="md-two"><button type="button" class="md-btn sec">${a[0]}</button><button type="button" class="md-btn">${b[0]}</button></div>`);
     [a, b].forEach(([, fn], i) => footEl.querySelectorAll('button')[i].addEventListener('click', fn, { once: true }));
   }
+  const slip = o => showSlip({ page, footEl, foot, bump }, { ...o, go: o.go || (mine => () => { if (mine === at) next(); })(at) });
+  // 答对了，进度尺马上往前走一格，不等翻页
+  function bump() { const r = rulerOf(steps, at), q = rulerOf(steps, Math.min(at + 1, steps.length - 1)); R.set(Math.max(r.p, q.p), r.name); }
   function next() {
     leave(); onStep?.(steps[at], results[at], misses[at]);
     if (detour.length) at = detour.shift(); else at++;
@@ -176,11 +187,13 @@ function run({ id, steps, lesson = null, unit = null, start = 0, keep = false, b
   async function show() {
     const step = steps[at], r = rulerOf(steps, at);
     // 每一屏换一个新的容器：上一屏挂的点击监听跟着旧容器一起丢掉
-    const fresh = body.cloneNode(false); page.replaceChild(fresh, page.querySelector('.hf-body'));
+    const fresh = body.cloneNode(false); page.replaceChild(fresh, page.querySelector('.hf-body')); page.className = 'md-page hf-page hf-run';
+    const fade = () => fresh.classList.toggle('more', fresh.scrollHeight - fresh.scrollTop - fresh.clientHeight > 6);
+    fresh.addEventListener('scroll', fade, { passive: true }); const ro = new ResizeObserver(fade), mo = new MutationObserver(fade); ro.observe(fresh); mo.observe(fresh, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); cleanups.push(() => { ro.disconnect(); mo.disconnect(); });
     rul.style.visibility = step.type === 'finish' || step.type === 'quizResult' ? 'hidden' : ''; R.set(r.p, r.name);
-    footEl.innerHTML = ''; page.dataset.step = step.type; scrollTo(0, 0);
+    footEl.innerHTML = ''; page.dataset.step = step.type;
     const mine = at;
-    await RENDER[step.type]({ lesson: step.lesson || lesson, unit, step, body: fresh, foot, foot2, redo, next: () => { if (mine === at) next(); }, flags: (flags[at] ||= {}), exit: () => { leave(); if (keep) { savePlace(state, id, at + 1); commit(); } location.hash = back; }, result: (ok, miss) => { results[at] = ok; misses[at] = miss; }, results, steps, cleanup: f => cleanups.push(f) });
+    await RENDER[step.type]({ lesson: step.lesson || lesson, unit, step, body: fresh, foot, foot2, footHtml, slip, bump, footEl, skin: (cls = '') => { page.className = `md-page hf-page hf-run p34 ${cls}`; }, redo, next: () => { if (mine === at) next(); }, flags: (flags[at] ||= {}), exit: () => { leave(); if (keep) { savePlace(state, id, at + 1); commit(); } location.hash = back; }, result: (ok, miss) => { results[at] = ok; misses[at] = miss; }, results, steps, cleanup: f => cleanups.push(f) });
     hydrate(page);
   }
   show();
@@ -313,7 +326,7 @@ function scoreTest() {
 /* ================= 复习：到期的卡 → 课后小材料 → 隔天检查，做完直接进今天的课 ================= */
 function reviewPage() {
   const queue = reviewQueue(state, now());
-  const after = () => { const t = today(state, now()); location.replace(t.kind === 'go' ? `#/${t.item.kind}/${t.item.id}` : '#/'); };
+  const after = () => { const t = today(state, now()); if (t.kind === 'go') nextUp(t.item, [...again]); else location.replace('#/'); }, again = new Set();
   if (!queue.length) { after(); return; }
   const pool = course().filter(i => i.kind === 'lesson' && state.lessons[i.id]?.done != null).flatMap(i => (i.lesson.words || []).map(word => ({ lesson: i.lesson, word })));
   const steps = buildReview(queue, id => findItem(id).lesson || {}, { seed: Math.floor(now() / 86400000), pool });
@@ -325,13 +338,26 @@ function reviewPage() {
         if (step.type === 'rvCard') rateCard(state, step.key, ok, now());
         else if (step.type === 'rvPack') ratePack(state, step.key, ok, now());
         else if (step.wrong) rateWrong(state, step.wrong, ok, now());
-        if (ok !== true) askAgain(steps, step);
+        if (ok !== true) { askAgain(steps, step); if (step.type === 'rvCard') again.add(step.word.de); }
       }
       if (step.read) markRead(state, step.read, now());
       else if (step.check) submitCheck(state, step.check, ok !== false, now()); // 评分连不上不算没过
       commit();
     },
   });
+}
+
+/* ================= 复习完 → 今天的课：翻过一页，露出这一课的封面 ================= */
+function nextUp(item, again) {
+  const plan = planSteps(item), part = item.kind === 'lesson' ? partOf(state, item.lesson) : 0;
+  app.innerHTML = `<div class="md-page hf-page hf-run p34 bt"><div class="md-top"></div><div class="hf-body">
+    <div class="rdone"><p class="hd">${bigTick('big')}<b>复习完了</b></p>${again.length ? `<p class="again"><span>明天再考</span>${again.slice(0, 6).map(w => `<button type="button" class="wd" data-w="${esc(w)}">${artDe(w)}</button>`).join('')}</p>` : ''}</div>
+    ${coverCard({ id: item.id, no: item.kind === 'quiz' ? '小测' : `${shortOf(item)}${part ? ` · 第 ${part} 天` : ''}`, title: titleOf(item), plan, leaf: true })}</div>
+    <div class="hf-foot"><div class="fi col"><button type="button" class="md-btn wide main">开始今天的课</button><button type="button" class="md-btn sec wide">今天先到这</button></div></div></div>`;
+  hydrate(app); setTimeout(() => app.querySelector('.leaf') && fx('flip'), 420);
+  app.querySelectorAll('[data-w]').forEach(b => { b.onclick = () => playWord(b.dataset.w); });
+  app.querySelector('.main').onclick = () => { location.replace(`#/${item.kind}/${item.id}`); };
+  app.querySelector('.sec').onclick = () => { location.replace('#/'); };
 }
 
 /* ================= 路由 ================= */

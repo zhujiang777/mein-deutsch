@@ -13,7 +13,8 @@ export const key = (k, { label = '', cls = '', act = '', r = 0, aria = '' } = {}
   `<button type="button" class="md-key ${cls}" data-k="${k}" data-r="${r}"${act ? ` data-act="${act}"` : ''} aria-label="${aria || label}">${label}</button>`;
 export const ico = name => `<span data-i="${name}"></span>`;
 export const ruler = (n, k) => `<div class="md-ruler" data-n="${n}" data-k="${k}"></div>`;
-export const q = de => `<span class="md-q">„</span>${de}<span class="md-q">“</span>`;
+/** 德式引号。中间放一个“不许断行”的零宽字符，下引号不会单独掉到下一行。 */
+export const q = de => `<span class="md-q">„</span>&#8288;${de}&#8288;<span class="md-q">“</span>`;
 export const tick = (cls = 'tick') => `<svg class="${cls}" viewBox="0 0 26 24"><use href="#tick"/></svg>`;
 export const seal = (n, cls = 'md-seal') => `<svg class="${cls}" viewBox="0 0 66 66"><use href="#stampsym"/><text class="n" x="33" y="42" text-anchor="middle" filter="url(#rough-s)">${n}</text></svg>`;
 

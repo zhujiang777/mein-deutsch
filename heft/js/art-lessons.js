@@ -1251,3 +1251,12 @@ export const PICS = { kaffee, bus, buch, topf, tuer, haus, uni, kalender, schlue
   uhr, halb, pruefung, zeit, samstag, aufstehen, einkaufen, aufraeumen, anrufen, muede,
   ruhezeit, leise, laut, schlafen, lesen: buch };
 // 不画（用无图版式）：neu、frage、raus、woher、pfeil、ort、person —— 画出来只会是抽象符号。
+
+// zusammen：和 getrennt 同一张小票，这次没撕开——两栏一起，底下一个总数
+const FULL34 = 'M16 14H80V82L76 78L72 82L68 78L64 82L60 78L56 82L52 78L48 82L44 78L40 82L36 78L32 82L28 78L24 82L20 78L16 82Z';
+PICS.zusammen = pic(`<g transform="rotate(-4 48 48)">
+  ${off(`<path d="${FULL34}" style="fill:${K.wash}"/>`, 2, 1.6)}<path d="${FULL34}" style="fill:${K.card}"/>
+  <g style="fill:${K.ink2}">${[24, 34, 44].map(y => `<rect x="24" y="${y}" width="${y === 44 ? 11 : 16}" height="3.2" rx="1"/><rect x="56" y="${y}" width="${y === 34 ? 11 : 16}" height="3.2" rx="1"/>`).join('')}</g>
+  <path d="M22 58C34 55 62 55 74 58L73 70C60 72 36 72 23 70Z" style="fill:${V('hl-word', '#fbe7a1')}"/>
+  <rect x="34" y="61.4" width="28" height="5" rx="1.4" style="fill:${K.ink}"/>
+  ${ink(W, `<path d="${FULL34}"/>`)}${ink(1.3, '<path d="M23 53H73"/>', 'rough-s')}</g>`);
