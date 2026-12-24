@@ -3,7 +3,7 @@
  "voices": {
   "Lin": {
    "voice": "Jonas Falk",
-   "chars": 3417,
+   "chars": 3425,
    "items": [
     {
      "id": "34be9a178f61",
@@ -210,10 +210,10 @@
      "text": "Danke schön!"
     },
     {
-     "id": "1c42d8ad8a7a",
+     "id": "47377a694b4e",
      "lesson": "sl-04",
      "kind": "line",
-     "text": "Tom? Äh … nein. Er ist nicht da."
+     "text": "Tom? Äh, nein. Er ist nicht da."
     },
     {
      "id": "a09410109004",
@@ -408,10 +408,10 @@
      "text": "Pfand? Ich verstehe das nicht."
     },
     {
-     "id": "5526982e67df",
+     "id": "ba90a74087c6",
      "lesson": "sl-07",
      "kind": "line",
-     "text": "Oh, ein Automat! Flasche zurück – Geld zurück."
+     "text": "Oh, ein Automat! Flasche zurück, Geld zurück."
     },
     {
      "id": "2bbf9b88976f",
@@ -486,12 +486,6 @@
      "text": "Aber mein Joghurt ist leer. Tom!"
     },
     {
-     "id": "3617e4f37c3a",
-     "lesson": "sl-08",
-     "kind": "line",
-     "text": "Das sagst du immer!"
-    },
-    {
      "id": "6eef6e281848",
      "lesson": "sl-08",
      "kind": "model",
@@ -502,6 +496,12 @@
      "lesson": "sl-08",
      "kind": "model",
      "text": "Das ist nicht dein Joghurt!"
+    },
+    {
+     "id": "3617e4f37c3a",
+     "lesson": "sl-08",
+     "kind": "model",
+     "text": "Das sagst du immer!"
     },
     {
      "id": "518ef032d16b",
@@ -792,16 +792,16 @@
      "text": "Wohnen Sie auch hier?"
     },
     {
-     "id": "02ad0e637cc5",
+     "id": "3795aba8f46f",
      "lesson": "unit-2",
      "kind": "line",
-     "text": "Ich möchte eine Cola, bitte."
+     "text": "Und ich möchte eine Cola, bitte."
     },
     {
-     "id": "52e37fe5e005",
+     "id": "af37c2af92bc",
      "lesson": "unit-2",
      "kind": "line",
-     "text": "Kein Problem. Hier sind drei Euro."
+     "text": "Danke, Tom! Na endlich!"
     },
     {
      "id": "1f149c7b3da9",
@@ -826,6 +826,12 @@
      "lesson": "unit-3",
      "kind": "line",
      "text": "Ja, aber es ist schnell. Und es kostet nur zwanzig Euro!"
+    },
+    {
+     "id": "0c96a5e0376a",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Aber die Bremsen!"
     },
     {
      "id": "835804b1a2ff",
@@ -867,7 +873,7 @@
   },
   "Lena": {
    "voice": "Lea",
-   "chars": 16859,
+   "chars": 17270,
    "items": [
     {
      "id": "062616307468",
@@ -1782,6 +1788,18 @@
      "text": "Ja, richtig!"
     },
     {
+     "id": "d833f9b11ed7",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "Ich komme aus Singapur."
+    },
+    {
+     "id": "82aaca4d2af5",
+     "lesson": "sl-02",
+     "kind": "word",
+     "text": "Das Pfand kommt zurück."
+    },
+    {
      "id": "b20864979d99",
      "lesson": "sl-02",
      "kind": "word",
@@ -2146,12 +2164,6 @@
      "lesson": "sl-02",
      "kind": "card",
      "text": "Ich wohne hier. Aber ich komme aus Köln."
-    },
-    {
-     "id": "d833f9b11ed7",
-     "lesson": "sl-02",
-     "kind": "exercise",
-     "text": "Ich komme aus Singapur."
     },
     {
      "id": "203641e48fc1",
@@ -2850,6 +2862,12 @@
      "text": "Herr"
     },
     {
+     "id": "9af8c2ed506a",
+     "lesson": "sl-04",
+     "kind": "word",
+     "text": "der Name"
+    },
+    {
      "id": "0e61cbf1b051",
      "lesson": "sl-04",
      "kind": "word",
@@ -2866,12 +2884,6 @@
      "lesson": "sl-04",
      "kind": "word",
      "text": "Auf Wiedersehen!"
-    },
-    {
-     "id": "9af8c2ed506a",
-     "lesson": "sl-04",
-     "kind": "word",
-     "text": "der Name"
     },
     {
      "id": "b0d3c488f85d",
@@ -3084,6 +3096,18 @@
      "text": "Danke schön. Auf Wiedersehen!"
     },
     {
+     "id": "5c8ffac377c6",
+     "lesson": "sl-04",
+     "kind": "word",
+     "text": "Er ist nicht da."
+    },
+    {
+     "id": "694b476d1488",
+     "lesson": "sl-04",
+     "kind": "word",
+     "text": "Da ist der Bus."
+    },
+    {
      "id": "7c7f091f5ab1",
      "lesson": "sl-04",
      "kind": "word",
@@ -3094,6 +3118,12 @@
      "lesson": "sl-04",
      "kind": "word",
      "text": "Hier ist Ihr Schlüssel."
+    },
+    {
+     "id": "6b4309b067c7",
+     "lesson": "sl-04",
+     "kind": "word",
+     "text": "Ich wohne in Zimmer drei."
     },
     {
      "id": "80a157af2928",
@@ -3150,10 +3180,10 @@
      "text": "Wohnen Sie in Zimmer drei?"
     },
     {
-     "id": "5c8ffac377c6",
+     "id": "6c26c4cac122",
      "lesson": "sl-04",
-     "kind": "exercise",
-     "text": "Er ist nicht da."
+     "kind": "card",
+     "text": "Das ist nicht gut."
     },
     {
      "id": "ab9623b03804",
@@ -3204,24 +3234,6 @@
      "text": "der Euro"
     },
     {
-     "id": "00f40076325a",
-     "lesson": "sl-05",
-     "kind": "word",
-     "text": "Das macht"
-    },
-    {
-     "id": "8e006dfbaa5e",
-     "lesson": "sl-05",
-     "kind": "word",
-     "text": "kosten"
-    },
-    {
-     "id": "88a14884dabf",
-     "lesson": "sl-05",
-     "kind": "word",
-     "text": "die Tüte"
-    },
-    {
      "id": "7418ece7cd0a",
      "lesson": "sl-05",
      "kind": "word",
@@ -3238,6 +3250,24 @@
      "lesson": "sl-05",
      "kind": "word",
      "text": "sehr"
+    },
+    {
+     "id": "00f40076325a",
+     "lesson": "sl-05",
+     "kind": "word",
+     "text": "Das macht"
+    },
+    {
+     "id": "88a14884dabf",
+     "lesson": "sl-05",
+     "kind": "word",
+     "text": "die Tüte"
+    },
+    {
+     "id": "8e006dfbaa5e",
+     "lesson": "sl-05",
+     "kind": "word",
+     "text": "kosten"
     },
     {
      "id": "224dee100542",
@@ -3540,18 +3570,6 @@
      "text": "fünfzehn"
     },
     {
-     "id": "86ac7da37afd",
-     "lesson": "sl-05",
-     "kind": "pack",
-     "text": "sechzehn"
-    },
-    {
-     "id": "995c8834dd90",
-     "lesson": "sl-05",
-     "kind": "pack",
-     "text": "siebzehn"
-    },
-    {
      "id": "a1cb9cd4dacd",
      "lesson": "sl-05",
      "kind": "pack",
@@ -3576,6 +3594,24 @@
      "text": "fünfzig"
     },
     {
+     "id": "9b0368fd566f",
+     "lesson": "sl-05",
+     "kind": "pack",
+     "text": "achtzig"
+    },
+    {
+     "id": "86ac7da37afd",
+     "lesson": "sl-05",
+     "kind": "pack",
+     "text": "sechzehn"
+    },
+    {
+     "id": "995c8834dd90",
+     "lesson": "sl-05",
+     "kind": "pack",
+     "text": "siebzehn"
+    },
+    {
      "id": "b62be99161d1",
      "lesson": "sl-05",
      "kind": "pack",
@@ -3586,12 +3622,6 @@
      "lesson": "sl-05",
      "kind": "pack",
      "text": "siebzig"
-    },
-    {
-     "id": "9b0368fd566f",
-     "lesson": "sl-05",
-     "kind": "pack",
-     "text": "achtzig"
     },
     {
      "id": "1cdbd976a46e",
@@ -3654,10 +3684,10 @@
      "text": "nur"
     },
     {
-     "id": "e655fb172dc3",
-     "lesson": "sl-06",
+     "id": "6084b45d53b5",
+     "lesson": "sl-05",
      "kind": "word",
-     "text": "Ich möchte"
+     "text": "zusammen"
     },
     {
      "id": "c732b1c70880",
@@ -3666,28 +3696,22 @@
      "text": "zahlen"
     },
     {
+     "id": "316fd6cad6b4",
+     "lesson": "sl-06",
+     "kind": "word",
+     "text": "wirklich"
+    },
+    {
+     "id": "e655fb172dc3",
+     "lesson": "sl-06",
+     "kind": "word",
+     "text": "Ich möchte"
+    },
+    {
      "id": "d8b1add896c5",
      "lesson": "sl-06",
      "kind": "word",
      "text": "die Tasse"
-    },
-    {
-     "id": "72b9bf9975b7",
-     "lesson": "sl-06",
-     "kind": "word",
-     "text": "der Geldbeutel"
-    },
-    {
-     "id": "db217d275afc",
-     "lesson": "sl-06",
-     "kind": "word",
-     "text": "Zusammen oder getrennt?"
-    },
-    {
-     "id": "8f76b8d8c8c3",
-     "lesson": "sl-06",
-     "kind": "word",
-     "text": "möchten"
     },
     {
      "id": "320c0541abb2",
@@ -3696,10 +3720,22 @@
      "text": "das Stück"
     },
     {
-     "id": "6084b45d53b5",
+     "id": "db217d275afc",
      "lesson": "sl-06",
      "kind": "word",
-     "text": "zusammen"
+     "text": "Zusammen oder getrennt?"
+    },
+    {
+     "id": "72b9bf9975b7",
+     "lesson": "sl-06",
+     "kind": "word",
+     "text": "der Geldbeutel"
+    },
+    {
+     "id": "8f76b8d8c8c3",
+     "lesson": "sl-06",
+     "kind": "word",
+     "text": "möchten"
     },
     {
      "id": "dc9d1122cdec",
@@ -3712,12 +3748,6 @@
      "lesson": "sl-06",
      "kind": "word",
      "text": "oder"
-    },
-    {
-     "id": "316fd6cad6b4",
-     "lesson": "sl-06",
-     "kind": "word",
-     "text": "wirklich"
     },
     {
      "id": "f4ba333d475d",
@@ -4056,6 +4086,12 @@
      "text": "Ich möchte ein Wasser und eine Brezel."
     },
     {
+     "id": "a60fbce25245",
+     "lesson": "sl-06",
+     "kind": "exercise",
+     "text": "Morgen zahle ich."
+    },
+    {
      "id": "199b3fe904c3",
      "lesson": "sl-06",
      "kind": "exercise",
@@ -4074,10 +4110,10 @@
      "text": "der Kühlschrank"
     },
     {
-     "id": "0dc2b1117a81",
+     "id": "eefb17b95a38",
      "lesson": "sl-07",
      "kind": "word",
-     "text": "die Flasche"
+     "text": "Hier steht"
     },
     {
      "id": "41e756fb938e",
@@ -4086,10 +4122,28 @@
      "text": "der Fehler"
     },
     {
-     "id": "31945e5360b3",
+     "id": "fb44b462d069",
      "lesson": "sl-07",
      "kind": "word",
-     "text": "das Geld"
+     "text": "das Pfand"
+    },
+    {
+     "id": "8770568f9a40",
+     "lesson": "sl-07",
+     "kind": "word",
+     "text": "Ich verstehe das nicht."
+    },
+    {
+     "id": "373deee0df6f",
+     "lesson": "sl-07",
+     "kind": "word",
+     "text": "der Automat"
+    },
+    {
+     "id": "0dc2b1117a81",
+     "lesson": "sl-07",
+     "kind": "word",
+     "text": "die Flasche"
     },
     {
      "id": "e778866b9c5d",
@@ -4098,10 +4152,10 @@
      "text": "zurück"
     },
     {
-     "id": "fb44b462d069",
+     "id": "31945e5360b3",
      "lesson": "sl-07",
      "kind": "word",
-     "text": "das Pfand"
+     "text": "das Geld"
     },
     {
      "id": "1ce79756e3fb",
@@ -4114,12 +4168,6 @@
      "lesson": "sl-07",
      "kind": "word",
      "text": "verstehen"
-    },
-    {
-     "id": "373deee0df6f",
-     "lesson": "sl-07",
-     "kind": "word",
-     "text": "der Automat"
     },
     {
      "id": "9c88858a6868",
@@ -4344,10 +4392,16 @@
      "text": "Was steht da?"
     },
     {
-     "id": "eefb17b95a38",
+     "id": "dcee6b7f73f8",
      "lesson": "sl-07",
      "kind": "word",
-     "text": "Hier steht"
+     "text": "Hier steht: zwei Euro fünfzig."
+    },
+    {
+     "id": "21437d266d28",
+     "lesson": "sl-07",
+     "kind": "word",
+     "text": "Tom steht hier."
     },
     {
      "id": "5f03f5541918",
@@ -4360,12 +4414,6 @@
      "lesson": "sl-07",
      "kind": "word",
      "text": "Kein Problem!"
-    },
-    {
-     "id": "82aaca4d2af5",
-     "lesson": "sl-07",
-     "kind": "card",
-     "text": "Das Pfand kommt zurück."
     },
     {
      "id": "c539cfa3f060",
@@ -4386,22 +4434,22 @@
      "text": "Das ist kein Fehler."
     },
     {
-     "id": "843ee50bb887",
+     "id": "7b79e18616d4",
      "lesson": "sl-07",
      "kind": "card",
-     "text": "keine Panik"
-    },
-    {
-     "id": "8770568f9a40",
-     "lesson": "sl-07",
-     "kind": "card",
-     "text": "Ich verstehe das nicht."
+     "text": "Das ist keine Cola."
     },
     {
      "id": "615824edc2f7",
      "lesson": "sl-07",
      "kind": "card",
      "text": "kein Fehler"
+    },
+    {
+     "id": "843ee50bb887",
+     "lesson": "sl-07",
+     "kind": "card",
+     "text": "keine Panik"
     },
     {
      "id": "f8a68557c7d1",
@@ -4458,10 +4506,10 @@
      "text": "Tom! Ist das dein Löffel?"
     },
     {
-     "id": "72e1726c5f0a",
+     "id": "a2e2b607fb20",
      "lesson": "sl-08",
      "kind": "line",
-     "text": "Dein Joghurt? Wirklich?"
+     "text": "Dein Joghurt?"
     },
     {
      "id": "034885f88be5",
@@ -4470,10 +4518,16 @@
      "text": "Moment mal. Hier steht: Lin."
     },
     {
-     "id": "622638b9afea",
+     "id": "662a5abe174c",
      "lesson": "sl-08",
      "kind": "line",
-     "text": "Und mein Joghurt? … Ach so, hier!"
+     "text": "Und wo ist mein Joghurt? Ach so, hier!"
+    },
+    {
+     "id": "b830a1ff1ca6",
+     "lesson": "sl-08",
+     "kind": "line",
+     "text": "Das sagst du immer!"
     },
     {
      "id": "860ab05f3ad4",
@@ -4488,6 +4542,12 @@
      "text": "weg"
     },
     {
+     "id": "adfccb89234a",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "dein"
+    },
+    {
      "id": "981ae61c2005",
      "lesson": "sl-08",
      "kind": "word",
@@ -4500,22 +4560,16 @@
      "text": "das Fach"
     },
     {
-     "id": "eef7c8cd74d0",
-     "lesson": "sl-08",
-     "kind": "word",
-     "text": "leer"
-    },
-    {
-     "id": "adfccb89234a",
-     "lesson": "sl-08",
-     "kind": "word",
-     "text": "dein"
-    },
-    {
      "id": "93ef4113ccd9",
      "lesson": "sl-08",
      "kind": "word",
      "text": "lecker"
+    },
+    {
+     "id": "eef7c8cd74d0",
+     "lesson": "sl-08",
+     "kind": "word",
+     "text": "leer"
     },
     {
      "id": "7e2fbde32bf1",
@@ -4710,12 +4764,6 @@
      "text": "Moment mal!"
     },
     {
-     "id": "b830a1ff1ca6",
-     "lesson": "sl-08",
-     "kind": "word",
-     "text": "Das sagst du immer!"
-    },
-    {
      "id": "acd0776574bb",
      "lesson": "sl-08",
      "kind": "card",
@@ -4738,6 +4786,12 @@
      "lesson": "sl-08",
      "kind": "card",
      "text": "Bier"
+    },
+    {
+     "id": "d6ab3096dc21",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "mein Fach im Kühlschrank"
     },
     {
      "id": "725d21cc94b6",
@@ -4782,28 +4836,40 @@
      "text": "Ist das dein Löffel? – Ja, das ist mein Löffel."
     },
     {
+     "id": "51046f6e325e",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "Das ist kein Joghurt."
+    },
+    {
+     "id": "2abe56dbb0fc",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "Das ist nicht dein Joghurt."
+    },
+    {
+     "id": "11530054cdb5",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "Das ist nicht mein Löffel."
+    },
+    {
+     "id": "d5d4dfbbcf6e",
+     "lesson": "sl-08",
+     "kind": "card",
+     "text": "Du sagst das immer."
+    },
+    {
      "id": "6671e6bcb4c8",
      "lesson": "sl-08",
      "kind": "pack",
      "text": "die Butter"
     },
     {
-     "id": "cfeaf9fe59a0",
+     "id": "0fce74210ced",
      "lesson": "sl-08",
      "kind": "pack",
-     "text": "das Ei"
-    },
-    {
-     "id": "44e87ec68ec8",
-     "lesson": "sl-08",
-     "kind": "pack",
-     "text": "die Wurst"
-    },
-    {
-     "id": "34b822c6fcfa",
-     "lesson": "sl-08",
-     "kind": "pack",
-     "text": "die Tomate"
+     "text": "das Obst"
     },
     {
      "id": "3270e17c70da",
@@ -4818,28 +4884,46 @@
      "text": "die Banane"
     },
     {
-     "id": "615dd2266e47",
-     "lesson": "sl-08",
-     "kind": "pack",
-     "text": "die Gurke"
-    },
-    {
      "id": "688c56f1f746",
      "lesson": "sl-08",
      "kind": "pack",
      "text": "das Gemüse"
     },
     {
-     "id": "0fce74210ced",
+     "id": "34b822c6fcfa",
      "lesson": "sl-08",
      "kind": "pack",
-     "text": "das Obst"
+     "text": "die Tomate"
+    },
+    {
+     "id": "615dd2266e47",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "die Gurke"
+    },
+    {
+     "id": "cfeaf9fe59a0",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "das Ei"
+    },
+    {
+     "id": "44e87ec68ec8",
+     "lesson": "sl-08",
+     "kind": "pack",
+     "text": "die Wurst"
     },
     {
      "id": "de6ab425ea13",
      "lesson": "sl-08",
      "kind": "exercise",
      "text": "Das ist nicht dein Fach!"
+    },
+    {
+     "id": "72df2a3c9642",
+     "lesson": "sl-08",
+     "kind": "exercise",
+     "text": "Der Käse ist weg."
     },
     {
      "id": "842e0976bf48",
@@ -4914,16 +4998,16 @@
      "text": "Ja, ich habe einen Bruder und eine Schwester."
     },
     {
-     "id": "f10306614c04",
+     "id": "a4da47bda9f0",
      "lesson": "sl-09",
      "kind": "line",
-     "text": "Das ist Mia, meine Schwester. Sie ist sechzehn."
+     "text": "Das ist Mia, meine Schwester. Sie ist sechzehn Jahre alt."
     },
     {
-     "id": "192ef7c379af",
+     "id": "ed4754efcb8e",
      "lesson": "sl-09",
      "kind": "line",
-     "text": "Äh … Nein. Das ist Tom."
+     "text": "Äh, nein. Das ist Tom."
     },
     {
      "id": "4ad620048324",
@@ -4938,16 +5022,34 @@
      "text": "Nein! Das ist nur Tom!"
     },
     {
+     "id": "485e527e4619",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "haben"
+    },
+    {
      "id": "d2dd5255cb15",
      "lesson": "sl-09",
      "kind": "word",
      "text": "die Familie"
     },
     {
+     "id": "4451c65a9c4d",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "wer"
+    },
+    {
      "id": "53549078caa8",
      "lesson": "sl-09",
      "kind": "word",
      "text": "die Mutter"
+    },
+    {
+     "id": "40568c0bd47e",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "der Vater"
     },
     {
      "id": "da8b74fe6a00",
@@ -4966,24 +5068,6 @@
      "lesson": "sl-09",
      "kind": "word",
      "text": "der Freund"
-    },
-    {
-     "id": "485e527e4619",
-     "lesson": "sl-09",
-     "kind": "word",
-     "text": "haben"
-    },
-    {
-     "id": "40568c0bd47e",
-     "lesson": "sl-09",
-     "kind": "word",
-     "text": "der Vater"
-    },
-    {
-     "id": "4451c65a9c4d",
-     "lesson": "sl-09",
-     "kind": "word",
-     "text": "wer"
     },
     {
      "id": "77a0b50f79a9",
@@ -5238,6 +5322,12 @@
      "text": "Hast du Geschwister?"
     },
     {
+     "id": "b43b1424cae2",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "Sie ist sechzehn Jahre alt."
+    },
+    {
      "id": "8b7f10b6d926",
      "lesson": "sl-09",
      "kind": "card",
@@ -5272,6 +5362,12 @@
      "lesson": "sl-09",
      "kind": "card",
      "text": "er hat"
+    },
+    {
+     "id": "2ddceee98806",
+     "lesson": "sl-09",
+     "kind": "card",
+     "text": "Das ist ein Freund."
     },
     {
      "id": "3c892b28d4a9",
@@ -5310,6 +5406,18 @@
      "text": "die Eltern"
     },
     {
+     "id": "1b2fda06cab7",
+     "lesson": "sl-09",
+     "kind": "pack",
+     "text": "die Geschwister"
+    },
+    {
+     "id": "098a4cf47047",
+     "lesson": "sl-09",
+     "kind": "pack",
+     "text": "die Oma"
+    },
+    {
      "id": "0607364a6f9b",
      "lesson": "sl-09",
      "kind": "pack",
@@ -5326,18 +5434,6 @@
      "lesson": "sl-09",
      "kind": "pack",
      "text": "das Kind"
-    },
-    {
-     "id": "1b2fda06cab7",
-     "lesson": "sl-09",
-     "kind": "pack",
-     "text": "die Geschwister"
-    },
-    {
-     "id": "098a4cf47047",
-     "lesson": "sl-09",
-     "kind": "pack",
-     "text": "die Oma"
     },
     {
      "id": "023099ea9f07",
@@ -5382,6 +5478,12 @@
      "text": "Liebe Grüße"
     },
     {
+     "id": "a428507320a5",
+     "lesson": "sl-09",
+     "kind": "word",
+     "text": "ein bisschen"
+    },
+    {
      "id": "73daa72ffb5c",
      "lesson": "sl-10",
      "kind": "word",
@@ -5394,28 +5496,10 @@
      "text": "verkaufen"
     },
     {
-     "id": "88b0ce827885",
-     "lesson": "sl-10",
-     "kind": "word",
-     "text": "alt"
-    },
-    {
      "id": "eda5762fc8c3",
      "lesson": "sl-10",
      "kind": "word",
      "text": "schnell"
-    },
-    {
-     "id": "9e295b9f6fac",
-     "lesson": "sl-10",
-     "kind": "word",
-     "text": "kaputt"
-    },
-    {
-     "id": "e0b08fc2cc18",
-     "lesson": "sl-10",
-     "kind": "word",
-     "text": "billig"
     },
     {
      "id": "825c273ab1bb",
@@ -5430,16 +5514,28 @@
      "text": "die Bremse"
     },
     {
-     "id": "9fdaf6c3ef8a",
+     "id": "9e295b9f6fac",
      "lesson": "sl-10",
      "kind": "word",
-     "text": "die Klingel"
+     "text": "kaputt"
     },
     {
      "id": "a635f84105d7",
      "lesson": "sl-10",
      "kind": "word",
      "text": "der Fuß"
+    },
+    {
+     "id": "e0b08fc2cc18",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "billig"
+    },
+    {
+     "id": "88b0ce827885",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "alt"
     },
     {
      "id": "0fc5abccfc72",
@@ -5514,28 +5610,28 @@
      "text": "Die Bremse ist neu."
     },
     {
-     "id": "ef150abb21cf",
+     "id": "9107a25eafc0",
      "lesson": "sl-10",
      "kind": "word",
-     "text": "die Klingel hier"
+     "text": "ein bisschen alt"
     },
     {
-     "id": "e1306cdc4177",
+     "id": "6a0c0544507f",
      "lesson": "sl-10",
      "kind": "word",
-     "text": "eine Klingel"
+     "text": "ein bisschen teuer"
     },
     {
-     "id": "73570b9b292e",
+     "id": "be0e11ec0928",
      "lesson": "sl-10",
      "kind": "word",
-     "text": "Die Klingel ist kaputt."
+     "text": "Ich lerne ein bisschen Deutsch."
     },
     {
-     "id": "e5c59862e005",
+     "id": "61b49d625dd1",
      "lesson": "sl-10",
      "kind": "word",
-     "text": "Wo ist die Klingel?"
+     "text": "Der Kaffee ist ein bisschen teuer."
     },
     {
      "id": "7dd3667ac900",
@@ -5622,6 +5718,12 @@
      "text": "Das ist kaputt."
     },
     {
+     "id": "b5f772c74577",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Mein Rad ist kaputt."
+    },
+    {
      "id": "1a67a5896d91",
      "lesson": "sl-10",
      "kind": "word",
@@ -5670,10 +5772,16 @@
      "text": "Ist das billig?"
     },
     {
-     "id": "a428507320a5",
+     "id": "4c74ad733ad7",
      "lesson": "sl-10",
      "kind": "word",
-     "text": "ein bisschen"
+     "text": "Es hat zwei Räder."
+    },
+    {
+     "id": "e49ddfeb6dd5",
+     "lesson": "sl-10",
+     "kind": "word",
+     "text": "Das Fahrrad ist alt."
     },
     {
      "id": "2236d8bb6d65",
@@ -5694,22 +5802,16 @@
      "text": "Das Fahrrad ist alt, aber es ist schnell."
     },
     {
-     "id": "407745d81bf7",
+     "id": "0e3b28e26411",
      "lesson": "sl-10",
      "kind": "card",
-     "text": "die Autos"
+     "text": "die Räder"
     },
     {
      "id": "3d140973afa1",
      "lesson": "sl-10",
      "kind": "card",
      "text": "die Tage"
-    },
-    {
-     "id": "0e3b28e26411",
-     "lesson": "sl-10",
-     "kind": "card",
-     "text": "die Räder"
     },
     {
      "id": "d48ca496c5b3",
@@ -5724,22 +5826,28 @@
      "text": "das Auto"
     },
     {
+     "id": "407745d81bf7",
+     "lesson": "sl-10",
+     "kind": "card",
+     "text": "die Autos"
+    },
+    {
      "id": "e9d95d2ebe67",
      "lesson": "sl-10",
      "kind": "pack",
      "text": "blau"
     },
     {
-     "id": "c43c7d7baaee",
-     "lesson": "sl-10",
-     "kind": "pack",
-     "text": "grün"
-    },
-    {
      "id": "d2b926a84942",
      "lesson": "sl-10",
      "kind": "pack",
      "text": "gelb"
+    },
+    {
+     "id": "c43c7d7baaee",
+     "lesson": "sl-10",
+     "kind": "pack",
+     "text": "grün"
     },
     {
      "id": "276849098839",
@@ -5766,16 +5874,16 @@
      "text": "klein"
     },
     {
-     "id": "840779368693",
-     "lesson": "sl-10",
-     "kind": "pack",
-     "text": "langsam"
-    },
-    {
      "id": "5e448099ae8b",
      "lesson": "sl-10",
      "kind": "pack",
      "text": "teuer"
+    },
+    {
+     "id": "840779368693",
+     "lesson": "sl-10",
+     "kind": "pack",
+     "text": "langsam"
     },
     {
      "id": "e3f4b91983ac",
@@ -7344,12 +7452,6 @@
      "text": "kein Brot"
     },
     {
-     "id": "7b79e18616d4",
-     "lesson": "unit-2",
-     "kind": "exercise",
-     "text": "Das ist keine Cola."
-    },
-    {
      "id": "3514e08fc527",
      "lesson": "unit-3",
      "kind": "card",
@@ -7414,6 +7516,12 @@
      "lesson": "unit-3",
      "kind": "exercise",
      "text": "Wir haben einen Kühlschrank."
+    },
+    {
+     "id": "1a200606caf4",
+     "lesson": "unit-3",
+     "kind": "exercise",
+     "text": "Meine Tasse ist klein und grün."
     },
     {
      "id": "501fe24794fd",
@@ -7635,7 +7743,7 @@
   },
   "Tom": {
    "voice": "Dylan Carter",
-   "chars": 2770,
+   "chars": 2697,
    "items": [
     {
      "id": "0a5fe7af989a",
@@ -7812,16 +7920,16 @@
      "text": "Zusammen!"
     },
     {
-     "id": "024722495faa",
+     "id": "60afed03a572",
      "lesson": "sl-06",
      "kind": "line",
-     "text": "Moment … Oh nein! Mein Geldbeutel ist nicht da!"
+     "text": "Moment. Oh nein! Mein Geldbeutel ist nicht da!"
     },
     {
-     "id": "461d505d6338",
+     "id": "d22754a4a52c",
      "lesson": "sl-06",
      "kind": "line",
-     "text": "Äh … Zahlst du heute? Morgen zahle ich!"
+     "text": "Äh, zahlst du heute? Morgen zahle ich!"
     },
     {
      "id": "f55fe265bb3e",
@@ -7848,10 +7956,10 @@
      "text": "Wo? Im Kühlschrank!"
     },
     {
-     "id": "1ba226e951b2",
+     "id": "e9c24a800853",
      "lesson": "sl-06",
      "kind": "reading",
-     "text": "Morgen zahle ich. Wirklich!"
+     "text": "Morgen zahle ich."
     },
     {
      "id": "916773c474ad",
@@ -7878,16 +7986,16 @@
      "text": "Klar! Das ist mein Fach im Kühlschrank."
     },
     {
-     "id": "97f4fdd427b4",
+     "id": "f59977b509d4",
      "lesson": "sl-08",
      "kind": "line",
-     "text": "Äh … Der Joghurt ist sehr lecker."
+     "text": "Äh, der Joghurt ist sehr lecker."
     },
     {
-     "id": "e8e15c3a6131",
+     "id": "5eecb5c8fc38",
      "lesson": "sl-08",
      "kind": "line",
-     "text": "Keine Panik! Morgen zahle ich."
+     "text": "Oh. Heute koche ich für alle!"
     },
     {
      "id": "d46d53bbaaed",
@@ -7896,10 +8004,10 @@
      "text": "Das ist mein Joghurt!"
     },
     {
-     "id": "e9c24a800853",
+     "id": "aa9a4ac63204",
      "lesson": "sl-08",
      "kind": "cue",
-     "text": "Morgen zahle ich."
+     "text": "Heute koche ich für alle!"
     },
     {
      "id": "c4ab91e5e026",
@@ -7926,28 +8034,28 @@
      "text": "Das Fahrrad ist rot und alt, aber es ist schnell. Sehr schnell!"
     },
     {
-     "id": "b033648ccae7",
+     "id": "1fb0f6a0c306",
      "lesson": "sl-10",
      "kind": "line",
-     "text": "Es hat zwei Räder und eine Klingel."
+     "text": "Es hat zwei Räder. Die Räder sind neu!"
     },
     {
-     "id": "122a50099751",
+     "id": "ba2a0e432d9d",
      "lesson": "sl-10",
      "kind": "line",
-     "text": "Die Klingel ist sehr gut."
+     "text": "Und die Bremsen? Die Bremsen sind ein bisschen kaputt."
     },
     {
-     "id": "8902e76dbeea",
+     "id": "479dfaa8e446",
      "lesson": "sl-10",
      "kind": "line",
-     "text": "Die Bremsen sind ein bisschen kaputt."
+     "text": "Kein Problem! Ich habe zwei Füße."
     },
     {
-     "id": "931395c37d94",
+     "id": "b0c5d0092089",
      "lesson": "sl-10",
      "kind": "line",
-     "text": "Kein Problem! Die Füße sind die Bremsen."
+     "text": "Die Füße sind die Bremsen!"
     },
     {
      "id": "d4e2d8d44620",
@@ -7956,16 +8064,10 @@
      "text": "Das Fahrrad kostet nur zwanzig Euro. Das ist billig!"
     },
     {
-     "id": "5db01746b07a",
+     "id": "4ccdb25eb7c6",
      "lesson": "sl-10",
      "kind": "line",
-     "text": "Und das Geld? Das ist für Lin."
-    },
-    {
-     "id": "01cead6c308f",
-     "lesson": "sl-10",
-     "kind": "line",
-     "text": "Lin, morgen zahle ich. Wirklich!"
+     "text": "Wer möchte mein Fahrrad? Lena? Lin?"
     },
     {
      "id": "2b06c45cf2c4",
@@ -8166,28 +8268,28 @@
      "text": "Äh, ja. Aber ich lerne auch!"
     },
     {
-     "id": "5f8aed2db67f",
+     "id": "d65202e16bb6",
      "lesson": "unit-2",
      "kind": "line",
-     "text": "Lin! Der Pfandautomat ist sehr gut: fünf Euro zurück!"
+     "text": "Lin! Zwanzig Flaschen zurück, fünf Euro zurück!"
     },
     {
-     "id": "df9c42d90411",
+     "id": "23af4afeb3ee",
      "lesson": "unit-2",
      "kind": "line",
-     "text": "Komm! Heute zahle ich. Wirklich!"
+     "text": "Komm! Heute zahle ich."
     },
     {
-     "id": "251882b2543f",
+     "id": "bfbd84da5190",
      "lesson": "unit-2",
      "kind": "line",
-     "text": "Ich möchte eine Tasse Tee und ein Stück Kuchen."
+     "text": "Ich möchte eine Tasse Tee."
     },
     {
-     "id": "8a6c4bd59102",
+     "id": "a23aec5270e3",
      "lesson": "unit-2",
      "kind": "line",
-     "text": "Acht? Oh. Hier sind fünf Euro. Lin …?"
+     "text": "Hier sind fünf Euro!"
     },
     {
      "id": "8c3f3f3e5047",
@@ -8223,7 +8325,7 @@
   },
   "Krause": {
    "voice": "Erich Steiner",
-   "chars": 1438,
+   "chars": 1482,
    "items": [
     {
      "id": "fbfce9554286",
@@ -8364,10 +8466,10 @@
      "text": "Das ist nicht in Ordnung!"
     },
     {
-     "id": "c2fcb0b82c8f",
+     "id": "210eaf142410",
      "lesson": "sl-10",
      "kind": "reading",
-     "text": "Fahrräder bitte im Keller!"
+     "text": "Der Keller ist für Fahrräder!"
     },
     {
      "id": "f9d03ad7e97a",
@@ -8496,10 +8598,10 @@
      "text": "Wie bitte? Tim?"
     },
     {
-     "id": "be9e83847fff",
+     "id": "a1e2e90bfcd9",
      "lesson": "unit-3",
      "kind": "line",
-     "text": "Frau Vogel! Die Schlüssel sind im Kühlschrank."
+     "text": "Frau Vogel! Die Schlüssel sind im Keller."
     },
     {
      "id": "531bb7cfee8a",
@@ -8526,16 +8628,22 @@
      "text": "Das Fahrrad ist alt. Die Bremsen sind kaputt."
     },
     {
-     "id": "dad8e9c9470f",
+     "id": "9d0c5455a0ab",
      "lesson": "unit-3",
      "kind": "line",
-     "text": "Zwanzig Euro? … Hier sind zwanzig Euro."
+     "text": "Zwanzig Euro? Gut. Hier sind zwanzig Euro."
+    },
+    {
+     "id": "d9e4553e2bb5",
+     "lesson": "unit-3",
+     "kind": "line",
+     "text": "Kein Problem. Mein Bruder verkauft Bremsen."
     }
    ]
   },
   "Verk": {
    "voice": "Petra",
-   "chars": 859,
+   "chars": 918,
    "items": [
     {
      "id": "bf1fd8b83d7c",
@@ -8682,6 +8790,12 @@
      "text": "Aber wer ist der Mann hier?"
     },
     {
+     "id": "cb5addf06f2e",
+     "lesson": "sl-09",
+     "kind": "reading",
+     "text": "Er ist ein bisschen alt!"
+    },
+    {
      "id": "20a0f3b91679",
      "lesson": "sl-09",
      "kind": "reading",
@@ -8706,10 +8820,16 @@
      "text": "Das macht sieben Euro achtzig."
     },
     {
-     "id": "c5c6795ddc66",
+     "id": "8f58ae763ad2",
      "lesson": "unit-2",
      "kind": "line",
-     "text": "Das macht acht Euro."
+     "text": "Das macht vier Euro fünfzig."
+    },
+    {
+     "id": "9d2f3d44ea50",
+     "lesson": "unit-2",
+     "kind": "line",
+     "text": "Danke! Fünfzig Cent zurück."
     },
     {
      "id": "c783dd036bc7",

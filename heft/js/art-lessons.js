@@ -459,7 +459,7 @@ const bike = (tw, lw, full = true, wl = lw) => `
 const sl10 = svg('0 0 300 220', `
   ${bike(6.4, 1.7)}
   ${ink(1.7, '<path d="M10 206C90 205 210 206.5 292 206"/>')}
-  ${lead('M40 82C44 100 50 116 58 128', 'M170 28C172 46 174 62 176 76', 'M222 82C214 98 204 112 196 122')}`);
+  ${lead('M40 82C44 100 50 116 58 128', 'M222 82C214 98 204 112 196 122')}`);
 
 // ===== 第 33 轮 · 第 4 单元：sl-11 八点半、sl-12 Tom 的一天、sl-13 安静时间 =====
 
@@ -650,7 +650,6 @@ export const SCENES = {
   ] },
   'sl-10': { svg: sl10, labels: [
     { de: 'das Fahrrad', art: 'das', x: 0.02, y: 0.30 },
-    { de: 'die Klingel', art: 'die', x: 0.38, y: 0.02 },
     { de: 'die Bremse', art: 'die', x: 0.64, y: 0.30 },
   ] },
   'sl-11': { svg: sl11, labels: [

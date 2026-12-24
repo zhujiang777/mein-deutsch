@@ -1,5 +1,5 @@
 // 试学课入口：首页手帐本 → 一课一屏一屏走 → 完成页。产品规则见 docs/product.md，界面规范见设计系统 README。
-import { migrate, addWrong, noteMissed, noteGrammar, notePoint, ratePack, rateWrong, load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=32';
+import { migrate, addWrong, noteMissed, noteGrammar, notePoint, ratePack, rateWrong, load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=33';
 import { buildLesson, buildQuiz, buildReview, rulerOf, askAgain, mistake, isGrammar } from './flow.js';
 import { hydrate, lessonRuler, artReady, sceneOf, seal, ico, avatar } from './art.js';
 import { bigTick, fx } from './feel.js';

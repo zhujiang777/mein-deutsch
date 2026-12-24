@@ -13,7 +13,7 @@ import { pieces, entry, clozeAt, quizOutcome, reviewOptions, correct, tableGroup
 /* ---------- 复习：先答一题（四级题型），再翻到完整的词卡：贴纸、词性、复数或变位、课文原句、搭配、例句 ---------- */
 let vocabById = null;
 // 词库 17 万字，用到复习卡时才取；取不到就只少了复数和变位，卡照常出
-const vocabOf = async id => { if (!id) return null; try { vocabById ||= Object.fromEntries((await import('../../data/vocab.js')).VOCAB.map(v => [v.id, v])); } catch { vocabById = {}; } return vocabById[id] || null; };
+const vocabOf = async id => { try { vocabById ||= Object.fromEntries((await import('../../data/vocab.js')).VOCAB.map(v => [v.id, v])); } catch { vocabById = {}; } return vocabById[id] || null; }; // 词没连到词库也要先取：干扰项要靠它标词性，少标了就露答案
 const POS = { 'v.': '动词', 'adj.': '形容词', 'adv.': '副词', 'prep.': '介词', 'konj.': '连词', 'pron.': '代词', 'num.': '数词', 'interj.': '感叹词', phrase: '短语' };
 /** 词性。词库没加载时只认得名词和课里自带词性的词。 */
 const posOf = w => entry(w.de).art || w.art ? 'n.' : vocabById?.[w.id]?.pos || w.pos || 'phrase';
