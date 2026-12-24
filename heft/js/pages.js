@@ -85,11 +85,11 @@ export function splitMore({ lesson, step, body, foot, next, skin }) {
 /* ---------- 钟点：每行一个小钟，涂黄的那块就是“过了多少 / 还差多少” ---------- */
 export function clock(h, m) {
   const P = (a, r) => [28 + r * Math.sin(a / 30 * Math.PI), 28 - r * Math.cos(a / 30 * Math.PI)].map(x => x.toFixed(1)).join(' ');
-  const [from, to] = m === 15 ? [0, 15] : m === 30 ? [0, 30] : m === 45 ? [45, 60] : [0, 0];
+  const [from, to] = m === 15 ? [0, 15] : m === 30 ? [0, 30] : m === 45 ? [45, 60] : m === 50 ? [50, 60] : m === 5 ? [0, 5] : [0, 0];
   const w = from === to ? '' : `<path d="M28 28L${P(from, 20)}A20 20 0 0 1 ${P(to, 20)}Z" style="fill:var(--hl-word)"/>`;
   return `<svg viewBox="0 0 56 56" class="clk" aria-hidden="true"><circle cx="28" cy="28" r="24" style="fill:var(--card)"/>${w}<g filter="url(#rough-s)" style="fill:none;stroke:var(--ink-2);stroke-width:1.9;stroke-linecap:round"><circle cx="28" cy="28" r="24"/><path d="M28 6v3M50 28h-3M28 50v-3M6 28h3" style="stroke-width:1.4"/><path d="M28 28L${P((h % 12) * 5 + m / 12, 11)}" style="stroke-width:3"/><path d="M28 28L${P(m, 18)}"/></g></svg>`;
 }
-const WHY = { '00': ['', '整点：数字 + Uhr'], 15: ['nach', 'nach = 过'], 20: ['', '先说几点，再说几分'], 30: ['halb', '是八点半，不是九点半'], 45: ['vor', 'vor = 差'] };
+const WHY = { '00': ['', '整点：数字 + Uhr'], '05': ['nach', 'nach = 过'], 50: ['vor', 'vor = 差'], 15: ['nach', 'nach = 过'], 20: ['', '先说几点，再说几分'], 30: ['halb', '是八点半，不是九点半'], 45: ['vor', 'vor = 差'] };
 /** 这一组全是钟点（中文写成 8:15 这样）就画小钟，不是就返回空。 */
 export function clockRows(items) {
   if (!items.every(x => /^\d+:\d\d$/.test(x.zh || ''))) return '';

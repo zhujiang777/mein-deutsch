@@ -5,7 +5,7 @@
 ## 现状（2026-11-16）
 
 - 纯静态网页，原生 ES Modules，没有构建步骤。部署在 GitHub Pages（`main` 分支根目录），根地址跳到 `heft/`。
-- 线上：第 1–13 课（第 1–3 课开头带发音小节）、第 1–4 单元总表和小测。进度表共 30 课。
+- 线上：第 1–15 课（第 1–3 课开头带发音小节）、第 1–4 单元总表和小测。进度表共 32 课。
 - 学习进度只存在这台手机的浏览器里（`localStorage` 的 `md.heft.v1`），清缓存就没了。
 - 发音评分走 `worker/`（Cloudflare Worker → Azure Speech）。评分连不上时自动退回“听原声 / 听我的”，不卡课。2026-12-23 查明：线上一直录不到评分用的声音，是缺了 `js/pcm-capture-worklet.js`，已补回；补回后再看 Azure 账户通不通。
 
@@ -130,4 +130,4 @@ const { checkBook } = await import('/tools/layout-check.js'); await checkBook();
 | 动效手感（封面翻开、翻页、拖拽） | 留到做 App 时用真机一起调，之前不零散改 |
 | 进度只在本机 | 做 App 时加账号和同步；在那之前给外人试用要先有备份办法 |
 | 矮屏（高度 640 左右） | 手帐页要稍微滚动才看全 |
-| 第 8–30 课 | 大纲在 `docs/course-outline.md`，按单元写 |
+| 第 8–32 课 | 大纲在 `docs/course-outline.md`，按单元写 |

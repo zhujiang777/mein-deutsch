@@ -54,6 +54,13 @@ export function inspect(page, stay = false) {
     if (a.rects.some(p => b.rects.some(q => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 2 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > Math.min(p.height, q.height) * 0.45))) bad.push(`字压字：${a.text.slice(0, 16)} / ${b.text.slice(0, 16)}`);
   }
   bad.push(...emptyPics(page));
+  // 只有图标的喇叭压在字上（图标不是字，上面那条查不到）
+  for (const k of page.querySelectorAll('.md-key')) {
+    if (k.textContent.trim() || !k.getClientRects().length) continue;
+    const g = (k.querySelector('svg') || k).getBoundingClientRect(), clip = view && k.closest('.hf-body'); // 滚到顶栏后面、被裁掉的不算
+    const r = clip ? { left: g.left, right: g.right, top: Math.max(g.top, view.top), bottom: Math.min(g.bottom, view.bottom) } : g, hit = boxes.find(b => !k.contains(b.el) && !b.el.closest('.md-key') && b.rects.some(q => Math.min(r.right, q.right) - Math.max(r.left, q.left) > 3 && Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top) > 4));
+    if (hit) bad.push(`喇叭压字：${hit.text.slice(0, 24)}`);
+  }
   if (!stay && DAYPLAN.test(page.textContent)) bad.push('写了整天的流程');
   for (const art of page.querySelectorAll('.scn:not(.mini)')) if (art.offsetWidth) bad.push(...badLabels(art, art.querySelectorAll(':scope>span'), art.getBoundingClientRect()));
   // 滚到底，最后一样内容还被底部按钮压着

@@ -47,7 +47,7 @@ test('换手机：拒绝无效口令和进度格式', () => {
 });
 
 test('课程顺序：第 1–4 课 → 第 1 单元总表与小测 → 第 5–7 课 → 第 2 单元 → 第 8–10 课 → 第 3 单元总表与小测', () => {
-  assert.deepEqual(course().map(i => i.id), ['sl-01', 'sl-02', 'sl-03', 'sl-04', 'unit-1', 'sl-05', 'sl-06', 'sl-07', 'unit-2', 'sl-08', 'sl-09', 'sl-10', 'unit-3', 'sl-11', 'sl-12', 'sl-13', 'unit-4']);
+  assert.deepEqual(course().map(i => i.id), ['sl-01', 'sl-02', 'sl-03', 'sl-04', 'unit-1', 'sl-05', 'sl-06', 'sl-07', 'unit-2', 'sl-08', 'sl-09', 'sl-10', 'unit-3', 'sl-11a', 'sl-11', 'sl-12', 'sl-12a', 'sl-13', 'unit-4']);
 });
 
 test('一天学一天的量：学完第 1 天就休息，第二天接着第 2 天，再下一天才是下一课', () => {
@@ -466,6 +466,11 @@ test('看图选词：会出看图题的词，贴纸真的画了；手帐里点�
     assert.match(PICS[name] || '', /<(path|circle|rect|ellipse|text)\b/, `${lesson.id} ${word.de}：贴纸 ${name} 还没画，不能出看图题`);
   }
   assert.ok(n > 40, `看图题只剩 ${n} 道`);
+  // 预习里写了贴纸名的，画都要在
+  for (const l of STORY_LESSONS) for (const p of l.preview) if (p.pic) assert.ok(PICS[p.pic], `${l.id} ${p.de}：贴纸 ${p.pic} 没有画`);
+  // 两个告别词的图不互相当错误选项
+  const L4 = STORY_LESSONS.find(l => l.id === 'sl-04'), bye = L1.words.find(w => w.de === 'Tschüss!'), wied = L4.words.find(w => w.de === 'Auf Wiedersehen!'), pool = STORY_LESSONS.flatMap(l => l.words.map(word => ({ lesson: l, word })));
+  for (let seed = 0; seed < 60; seed++) { assert.ok(!reviewOptions('pic', L1, bye, pool, () => 'phrase', seed).options.includes('Auf Wiedersehen!')); assert.ok(!reviewOptions('pic', L4, wied, pool, () => 'phrase', seed).options.includes('Tschüss!')); }
   for (const [id, x] of Object.entries(NOTES)) if (x.stamp) assert.ok(PICS[x.stamp], `${id} 的邮票 ${x.stamp} 没有画`);
 });
 

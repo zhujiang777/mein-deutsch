@@ -93,8 +93,8 @@ A1 后段起，逐步转向作者的英语学习法：精读 + 泛读 + 泛听�
 | 文档 | 用途 |
 |---|---|
 | `docs/product.md` | 本文件：产品是什么（唯一的产品权威） |
-| `docs/course-authoring.md` | 怎么写一篇课文课：内容规则、从草稿到上线的流程、自查清单、30 课进度表 |
-| `docs/course-outline.md` | 第 8–30 课逐课详细大纲（写课的起点） |
+| `docs/course-authoring.md` | 怎么写一篇课文课：内容规则、从草稿到上线的流程、自查清单、32 课进度表 |
+| `docs/course-outline.md` | 第 8–32 课逐课详细大纲（写课的起点） |
 | `docs/schema.md` | 数据字段参考 |
 | `docs/design.md` | 界面和插画怎么做 |
 | `docs/engineering.md` | 代码在哪、怎么预览、怎么发布 |

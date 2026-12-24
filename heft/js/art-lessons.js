@@ -1249,7 +1249,6 @@ export const PICS = { kaffee, bus, buch, topf, tuer, haus, uni, kalender, schlue
   fahrrad, verkaufen, alt, schnell, kaputt, billig,
   uhr, halb, pruefung, zeit, samstag, aufstehen, einkaufen, aufraeumen, anrufen, muede,
   ruhezeit, leise, laut, schlafen, lesen: buch };
-// 不画（用无图版式）：neu、frage、raus、woher、pfeil、ort、person —— 画出来只会是抽象符号。
 
 // zusammen：和 getrennt 同一张小票，这次没撕开——两栏一起，底下一个总数
 const FULL34 = 'M16 14H80V82L76 78L72 82L68 78L64 82L60 78L56 82L52 78L48 82L44 78L40 82L36 78L32 82L28 78L24 82L20 78L16 82Z';
@@ -1259,3 +1258,375 @@ PICS.zusammen = pic(`<g transform="rotate(-4 48 48)">
   <path d="M22 58C34 55 62 55 74 58L73 70C60 72 36 72 23 70Z" style="fill:${V('hl-word', '#fbe7a1')}"/>
   <rect x="34" y="61.4" width="28" height="5" rx="1.4" style="fill:${K.ink}"/>
   ${ink(W, `<path d="${FULL34}"/>`)}${ink(1.3, '<path d="M23 53H73"/>', 'rough-s')}</g>`);
+
+// ===== 第 38 轮 · 补贴纸（只用那个文件里已有的常量，不引新颜色） =====
+
+// Lin 睁眼版（leise 用的是闭眼的 linSh）；Krause 的背影（只剩一圈鬓发，没有五官）
+FOLK.lin = { ...FOLK.linSh, eyes: [[21, 24.2, .95], [27, 24.2, .95]], extra: '<path d="M22 28C23.3 28.9 24.7 28.9 26 28"/>' };
+FOLK.krauseBack = { hc: K_HAIR, shirt: K_SHIRT, eyes: [], extra: '<path d="M18.6 36.2C21 38.2 27 38.2 29.4 36.2"/>',
+  hair: 'M15.9 21.5C16.6 24.6 20 25.6 24 25.6S31.4 24.6 32.1 21.5C32.6 26 31 30.6 28.4 31.6 25.6 32.6 22.4 32.6 19.6 31.6 17 30.6 15.4 26 15.9 21.5Z' };
+
+// der Name：挂绳胸牌，手写着 Lin
+const BADGE38 = 'M14 38H82V82C82 84 81 85 79 85H17C15 85 14 84 14 82Z';
+const name38 = pic(`
+  ${off('<path d="M26 10L44 30M70 10L52 30" style="fill:none;stroke:' + K.sky + ';stroke-width:6;stroke-linecap:butt"/>', 1, .8)}
+  ${ink(1.6, '<path d="M23 12L42 32M30 9L46 27M66 9L50 27M73 12L54 32"/>', 'rough-s')}
+  ${off(`<path d="${BADGE38}" style="fill:${K.coral}"/>`)}
+  <path d="${BADGE38}" style="fill:${K.card}"/>
+  <path d="M14 38H82V48H14Z" style="fill:${K.coral}"/>
+  ${dots('M62 38H82V48H62Z', .18)}
+  <path d="M42 28H54V42H42Z" style="fill:${K.card}"/>
+  ${txt(48, 74, 'Lin', 27, K.ink, 700)}
+  ${ink(W, `<path d="${BADGE38}"/><path d="M14 48H82"/><path d="M42 28H54V42H42Z"/>`)}
+  ${ink(1.5, '<path d="M26 79C38 77.6 56 77.6 70 78.6"/>', 'rough-s')}`);
+
+// die Tüte：空纸袋，两根提手，印一枝麦穗
+const TUE38 = 'M18 36H62V86H18Z', TUE38S = 'M62 36L78 30V80L62 86Z';
+const tuete = pic(`
+  ${ink(1.8, '<path d="M36 30C36 10 60 10 60 30"/>')}
+  ${off(`<path d="M18 36L34 30H78V80L62 86H18Z" style="fill:${BREAD}"/>`)}
+  <path d="M18 36L34 30H78L62 36Z" style="fill:${K.ink2}"/>
+  <path d="${TUE38}" style="fill:${K.ochre}"/><path d="${TUE38S}" style="fill:${BREAD}"/>
+  ${dots(TUE38S, .2)}
+  <circle cx="40" cy="63" r="12.5" style="fill:${K.card}"/>
+  ${ink(W, `<path d="${TUE38}"/><path d="${TUE38S}"/><path d="M18 36L34 30H78"/><path d="M29 44C29 14 51 14 51 44"/>`)}
+  ${ink(1.5, '<path d="M40 72V56M40 70C36 70 34.6 67.6 34.6 65.6 37.6 65.6 40 67 40 70C40 67 42.4 65.6 45.4 65.6 45.4 67.6 44 70 40 70M40 63.4C36 63.4 34.6 61 34.6 59 37.6 59 40 60.4 40 63.4C40 60.4 42.4 59 45.4 59 45.4 61 44 63.4 40 63.4M70 34V56L78 80"/>', 'rough-s')}`);
+
+// das Stück：整个圆蛋糕只有一块上了颜色，被拉出来
+const ell38 = (cx, cy, rx, ry, deg) => [cx + rx * Math.cos(deg * Math.PI / 180), cy + ry * Math.sin(deg * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
+const CK = [42, 38, 32, 17], CH = 20, A1 = 22, A2 = 82; // 圆心、半径、蛋糕高、缺口的两条边
+const low38 = (cx, cy, rx, ry, d) => ell38(cx, cy + CH, rx, ry, d);
+const wedge38 = (() => { const c = [53, 48, 32, 17], [x, y] = c, a = ell38(...c, A1), b = ell38(...c, A2);
+  return { top: `M${x} ${y}L${a}A32 17 0 0 1 ${b}Z`, side: `M${b}A32 17 0 0 0 ${a}L${low38(...c, A1)}A32 17 0 0 1 ${low38(...c, A2)}Z`, cut: `M${x} ${y}L${b}L${low38(...c, A2)}L${x} ${y + CH}Z`, c }; })();
+const top38 = `M42 38L${ell38(...CK, A2)}A32 17 0 1 1 ${ell38(...CK, A1)}Z`, side38 = `M10 38V58A32 17 0 0 0 ${low38(...CK, A2)}L${ell38(...CK, A2)}A32 17 0 0 1 10 38Z`, wall38 = `M42 38L${ell38(...CK, A1)}L${low38(...CK, A1)}L42 58Z`;
+const band38 = `M${ell38(53, 55, 32, 17, A2)}A32 17 0 0 0 ${ell38(53, 55, 32, 17, A1)}L${ell38(53, 60, 32, 17, A1)}A32 17 0 0 1 ${ell38(53, 60, 32, 17, A2)}Z`;
+const stueck = pic(`
+  <path d="${wall38}" style="fill:${K.wash}"/>${ink(1.9, `<path d="${wall38}"/>`)}
+  <path d="${side38}" style="fill:${K.card}"/><path d="${top38}" style="fill:${K.card}"/>
+  ${ink(W, `<path d="${top38}"/><path d="${side38}"/>`)}
+  ${ink(1.4, `<path d="M42 38L${ell38(...CK, 142)}M42 38L${ell38(...CK, 202)}M42 38L${ell38(...CK, 262)}M42 38L${ell38(...CK, 322)}"/>${[112, 172, 232, 292, 352].map(d => `<circle cx="${ell38(42, 38, 21, 11, d).split(' ')[0]}" cy="${ell38(42, 38, 21, 11, d).split(' ')[1]}" r="2.6"/>`).join('')}`, 'rough-s')}
+  ${off(`<path d="${wedge38.side}" style="fill:${K.ochre}"/>`, 2.4, 2)}
+  <path d="${wedge38.side}" style="fill:${K.ochre}"/><path d="${band38}" style="fill:${K.coral}"/><path d="${wedge38.top}" style="fill:${K.card}"/>
+  ${dots(wedge38.side, .16)}
+  ${ink(W, `<path d="${wedge38.top}"/><path d="${wedge38.side}"/>`)}
+  ${off('<circle cx="67" cy="53" r="4.6" style="fill:' + K.coral + '"/>', .8, .6)}${ink(1.7, '<circle cx="67" cy="53" r="4.6"/><path d="M67 48.4C67.6 46 69 44.6 71 44"/>')}`);
+
+// 空可乐瓶：外形和贴纸 flasche 同一只，但喝空了。中心 x,y；s = 大小；rot = 转几度
+const BOT38 = 'M54 80V88C54 94 42 98 42 108V198C42 202 44 204 48 204H74C78 204 80 202 80 198V108C80 98 68 94 68 88V80Z';
+const cola38 = (x, y, s, rot = 0, lw = 1.8) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s}) translate(-61 -136)">
+  <path d="${BOT38}" style="fill:${K.wash}"/><path d="M52 68H70V80H52Z" style="fill:${K.ochre}"/><path d="M42 134H80V166H42Z" style="fill:${K.coral}"/>
+  ${txt(61, 156, 'Cola', 14, K.white, 700)}
+  <path d="M50 112V126M50 174V194" style="fill:none;stroke:${K.white};stroke-width:4;stroke-linecap:round"/>
+  ${ink(lw / s, `<path d="${BOT38}"/><path d="M52 68H70V80H52Z"/><path d="M42 134H80M42 166H80"/>`)}</g>`;
+const coin38 = (x, y, r, t, c, size) => `${off(`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${c}"/>`, 1.6, 1.3)}<circle cx="${x}" cy="${y}" r="${r}" style="fill:${c}"/>
+  ${txt(x, y + size * .36, t, size, K.ink, 700)}${ink(W, `<circle cx="${x}" cy="${y}" r="${r}"/>`)}`;
+// das Pfand：空瓶换回两枚硬币（20 + 5 = 25 分）
+const pfand = pic(`
+  ${cola38(24, 50, .54)}
+  ${off(`<path d="M38 26C52 14 68 18 72 32L79 30L70 45L58 35L65 33.6C62 25 52 23 42 32Z" style="fill:${K.mint}"/>`, 1.6, 1.3)}
+  ${ink(1.9, '<path d="M38 26C52 14 68 18 72 32L79 30L70 45L58 35L65 33.6C62 25 52 23 42 32Z"/>')}
+  ${coin38(57, 65, 15, '20', K.ochre, 16)}${coin38(78, 76, 10.5, '5', K.coral, 13)}`);
+
+// der Automat：退瓶机。瓶子横着塞进圆口，屏幕上 0,25 €，下面吐出小票
+const automat = pic(`
+  ${off(`<path d="M12 8H64V88H12Z" style="fill:${K.sky}"/>`)}
+  <path d="M12 8H64V88H12Z" style="fill:${K.sky}"/>
+  ${dots('M50 8H64V88H50Z', .16)}
+  <path d="M19 14H57V28H19Z" style="fill:${K.card}"/>
+  ${txt(38, 25, '0,25 €', 10.5, K.ink, 700)}
+  <circle cx="38" cy="48" r="15" style="fill:${K.card}"/><circle cx="38" cy="48" r="11" style="fill:${K.ink2}"/>
+  ${ink(W, '<path d="M12 8H64V88H12Z"/><circle cx="38" cy="48" r="15"/>')}
+  ${ink(1.5, '<path d="M19 14H57V28H19Z"/>', 'rough-s')}
+  ${cola38(63, 48, .38, 90, 1.9)}
+  <path d="M24 70H52V75H24Z" style="fill:${K.ink}"/>
+  <path d="M29 73H47V90L44 87.6 41 90 38 87.6 35 90 32 87.6 29 90Z" style="fill:${K.card}"/>
+  ${ink(1.6, '<path d="M29 73V90L32 87.6 35 90 38 87.6 41 90 44 87.6 47 90V73"/><path d="M33 79H43"/>', 'rough-s')}`);
+
+// der Vater：全家福里那个爸爸
+const vater = pic(bust('vater', 8, 4, 1.65, W));
+
+// das Rad：一只立着的轮子，不动（schnell 那只带速度线）
+const rad = pic(`
+  ${wheel(48, 48, 33, 2.6, 9)}
+  ${off(`<circle cx="48" cy="48" r="5.6" style="fill:${K.coral}"/>`, 1, .8)}
+  <path d="M59 26.5L66.5 33L63 37L55.6 30.5Z" style="fill:${K.ochre}"/>
+  ${ink(1.6, '<circle cx="48" cy="48" r="5.6"/><path d="M59 26.5L66.5 33L63 37L55.6 30.5Z"/>', 'rough-s')}
+  <circle cx="48" cy="48" r="1.8" style="fill:${K.ink}"/>`);
+
+// die Bremse：刹车把 → 线 → 夹住轮子的刹车，上色的只有刹车
+const LEV38 = 'M43 22C40 30 30 35 13 39C10 40 9.6 43 13 43C31 41 44 35 50 25Z';
+const bremse = pic(`
+  ${wheel(62, 66, 21, 2, 6)}
+  <path d="M14 22L38 18" style="fill:none;stroke:${K.ink2};stroke-width:10;stroke-linecap:round"/>
+  ${ink(W, '<path d="M43 14.6L82 9M44 21L83 15"/>')}
+  ${off(`<path d="${LEV38}" style="fill:${K.coral}"/>`, 1.4, 1.2)}<path d="${LEV38}" style="fill:${K.coral}"/>
+  ${ink(1.9, `<path d="${LEV38}"/><path d="M41 13L48 12L50 25L43 26Z"/>`)}
+  ${ink(1.8, '<path d="M50 22C66 22 74 28 62 38"/>')}
+  <path d="M50 38H74V56H67V46H57V56H50Z" style="fill:${K.coral}"/>
+  ${ink(1.9, '<path d="M50 38H74V56H67V46H57V56H50Z"/>')}`);
+
+// der Fuß：光脚，裤腿卷上去
+const FOOT38 = 'M36 20C37 36 35 46 30 56C23 68 23 84 36 84H50C56 80 62 84 66 84C72 86 90 85 88 75C87 68 76 68 70 62C62 55 57 46 57 36C57 30 57 26 58 20Z';
+const fuss = pic(`
+  ${off(`<path d="${FOOT38}" style="fill:${K.ochre}"/>`, 2.4, 2)}
+  <path d="${FOOT38}" style="fill:${K.card}"/>
+  ${dots('M30 56C23 68 23 84 36 84H50C40 80 36 68 38 56Z', .14)}
+  ${off(`<path d="M29 8H65V22H29Z" style="fill:${K.sky}"/>`, 1.4, 1.2)}<path d="M29 8H65V22H29Z" style="fill:${K.sky}"/>
+  ${ink(W, `<path d="${FOOT38}"/><path d="M29 8H65V22H29Z"/>`)}
+  ${ink(1.7, '<path d="M76 84.6C72.6 81 73.6 75.4 78 74.4M68 84C65 81 65.6 76.4 69 75.2M61 82.6C58.6 80 59.4 76.6 62 75.6M54.6 81.6C52.8 79.6 53.4 77 55.6 76.2M83 72.6C85 72.8 86 74 86 75.8M41 54C39 57 40 61 43.6 61"/>', 'rough-s')}`);
+
+// neu：旧杯子没颜色、磕了口还裂了；新杯子有颜色、闪着光
+const spark38 = (x, y, r) => { const d = `M${x} ${y - r}C${x + r * .15} ${y - r * .3} ${x + r * .3} ${y - r * .15} ${x + r} ${y}C${x + r * .3} ${y + r * .15} ${x + r * .15} ${y + r * .3} ${x} ${y + r}C${x - r * .15} ${y + r * .3} ${x - r * .3} ${y + r * .15} ${x - r} ${y}C${x - r * .3} ${y - r * .15} ${x - r * .15} ${y - r * .3} ${x} ${y - r}Z`; return `<path d="${d}" style="fill:${K.ochre}"/>${ink(1.4, `<path d="${d}"/>`, 'rough-s')}`; };
+const OLD38 = 'M10 34L17 34L20 39L24 34H42L40 64C40 66 12 66 12 64Z', NEW38 = 'M40 42H76L74 80C74 83 42 83 42 80Z';
+const neu = pic(`
+  <path d="${OLD38}" style="fill:${K.card}"/>
+  ${ink(1.9, `<path d="${OLD38}"/><path d="M10 40C2 40 2 54 11 54"/>`)}
+  ${ink(1.4, '<path d="M30 34L27 42L32 47L28 55"/>', 'rough-s')}
+  ${off(`<path d="${NEW38}" style="fill:${K.coral}"/>`, 2.4, 2)}<path d="${NEW38}" style="fill:${K.coral}"/>
+  ${dots('M64 42H76L74 80C74 82 66 82.4 62 82.4Z', .18)}
+  ${ink(W, `<path d="${NEW38}"/><path d="M76 50C88 49 88 70 75 70"/>`)}
+  ${hi('M47 50V64')}
+  ${spark38(60, 22, 10)}${spark38(80, 32, 6.5)}`);
+
+// Tschüss!：Lena 在公交车窗里挥手
+const BUS38 = 'M10 74V14C10 11 12 9 15 9H81C84 9 86 11 86 14V74Z', WIN38 = 'M16 16H66V60H16Z';
+const tschuess = pic(`
+  ${off(`<path d="${BUS38}" style="fill:${K.ochre}"/>`)}<path d="${BUS38}" style="fill:${K.ochre}"/>
+  <path d="${WIN38}" style="fill:${K.wash}"/><path d="M72 16H86V44H72Z" style="fill:${K.wash}"/>
+  ${dots('M10 64H86V74H10Z', .18)}
+  ${bust('lena', 11, 13, .97, 1.6)}
+  ${ink(W, `<path d="${BUS38}"/><path d="${WIN38}"/><path d="M86 16H72V44H86"/>`)}
+  <circle cx="27" cy="77" r="8.5" style="fill:${K.ink2}"/><circle cx="70" cy="77" r="8.5" style="fill:${K.ink2}"/>
+  <circle cx="27" cy="77" r="2.4" style="fill:${K.card}"/><circle cx="70" cy="77" r="2.4" style="fill:${K.card}"/>
+  ${arm('M50 58L58 38', [36, 20, 40, 50], K.mint, 9.4)}
+  <g transform="translate(45.6 13.4) scale(.29) rotate(12 42 50)"><path d="${HAND}" style="fill:${K.card}"/>${ink(5.6, `<path d="${HAND}"/>`, 'rough-s')}</g>`);
+
+// Auf Wiedersehen!：Krause 先生背对着你出了门，抬手
+const wiedersehen = pic(`
+  ${off(`<path d="M8 16L24 8V86L8 92Z" style="fill:${K.ochre}"/>`, 0, 1.6)}<path d="M8 16L24 8V86L8 92Z" style="fill:${K.ochre}"/>
+  <path d="M24 8H86V86H24Z" style="fill:${K.wash}"/>
+  ${dots('M72 8H86V86H72Z', .12)}
+  ${bust('krauseBack', 17, 22, 1.32, 1.9)}
+  ${arm('M64 80L73 56', [50, 40, 40, 50], K_SHIRT, 10)}
+  <g transform="translate(61 27) scale(.32) rotate(10 42 50)"><path d="${HAND}" style="fill:${K.card}"/>${ink(5.6, `<path d="${HAND}"/>`, 'rough-s')}</g>
+  ${ink(W, '<path d="M24 86V8H86V86"/><path d="M24 8L8 16V92L24 86H88"/>')}
+  <circle cx="19" cy="52" r="2" style="fill:${K.ink}"/>`);
+
+// Woher? / kommen aus …：同一块路牌、同一条路，一个是问号，一个写着地名
+const way38 = (board, sign) => `
+  <path d="M18 34H24V84H18Z" style="fill:${K.ink2}"/>
+  ${sign}
+  <path d="M27 78C36 82 40 80 47 74" style="fill:none;stroke:${K.coral};stroke-width:3.4;stroke-linecap:round${board ? '' : ';stroke-dasharray:.1 6.4'}"/>
+  <path d="M42 71L49.6 71.6L48 79" style="fill:none;stroke:${K.coral};stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round"/>
+  ${bust('lin', 43, 34, 1.08, 1.9)}
+  ${ink(W, '<path d="M10 86C34 85.4 62 86.6 88 86"/><path d="M21 84V60"/>')}`;
+const sign38 = (d, t) => `${off(`<path d="${d}" style="fill:${K.ochre}"/>`, 1.6, 1.4)}<path d="${d}" style="fill:${K.ochre}"/>${t}${ink(W, `<path d="${d}"/>`)}`;
+const woher = pic(way38(0, sign38('M10 10H44V40H10Z', txt(27, 34, '?', 27, K.ink, 700))));
+const kommen = pic(way38(1, sign38('M8 13H68V35H8Z', txt(38, 28.4, 'Singapur', 12, K.ink, 700))));
+
+// Wo?：地图上一枚大图钉，里面是问号
+const PIN38 = 'M48 78C42 62 24 52 24 33A24 24 0 0 1 72 33C72 52 54 62 48 78Z', MAP38 = 'M10 68L30 62L66 70L86 64V84L66 90L30 82L10 88Z';
+const wo = pic(`
+  ${off(`<path d="${MAP38}" style="fill:${K.mint}"/>`, 1.6, 1.4)}<path d="${MAP38}" style="fill:${K.mint}"/>
+  ${dots('M66 70L86 64V84L66 90Z', .16)}
+  ${ink(W, `<path d="${MAP38}"/>`)}${ink(1.5, '<path d="M30 62V82M66 70V90"/>', 'rough-s')}
+  ${off(`<path d="${PIN38}" style="fill:${K.coral}"/>`, 1.6, 1.3)}<path d="${PIN38}" style="fill:${K.coral}"/>
+  <circle cx="48" cy="33" r="16" style="fill:${K.card}"/>
+  ${txt(48, 43, '?', 27, K.ink, 700)}
+  ${ink(W, `<path d="${PIN38}"/><circle cx="48" cy="33" r="16"/>`)}`);
+
+// Herr …：Krause 先生 + 门牌，姓前面空着的那一格就是这个词
+const herr = pic(`
+  ${bust('krause', 12, -4, 1.5, W)}
+  ${off(`<path d="M8 62H88V86H8Z" style="fill:${K.sky}"/>`, 1.8, 1.5)}<path d="M8 62H88V86H8Z" style="fill:${K.card}"/>
+  <path d="M13 66H38V82H13Z" style="fill:${V('hl-word', '#fbe7a1')}"/>
+  ${txt(63, 79, 'Krause', 13, K.ink, 700)}
+  ${ink(W, '<path d="M8 62H88V86H8Z"/>')}${ink(1.7, '<path d="M15 79.4C22 78.6 30 80 36 79"/>', 'rough-s')}`);
+
+Object.assign(PICS, { name: name38, tuete, stueck, pfand, automat, vater, rad, bremse, fuss, neu, tschuess, wiedersehen, woher, kommen, wo, herr });
+
+// ===== 第 38 轮 · 第 4 单元重写：贴纸 12 张 + 封面 2 张（用到上一段里的 spark38） =====
+
+// 小盒咖啡奶（底边中点 x,y；k = 大小）：奶牛斑 + 一只小咖啡杯图标。贴纸和 sl-12a 封面共用
+const kmilk = (x, y, k = 1, lw = 1.7) => `<g transform="translate(${x} ${y}) scale(${k})">
+  ${off('<path d="M-17 0V-38L-11 -46H17V0Z" style="fill:' + K.sky + '"/>', 1.6 / k, 1.3 / k)}
+  <path d="M-17 0V-38L-11 -46H17V0Z" style="fill:${K.card}"/>
+  <path d="M-17 -36C-12 -39 -6 -35 -8 -30S-15 -26 -17 -28ZM17 -44C10 -45 6 -41 8 -36S14 -31 17 -32ZM-4 -27C0 -30 5 -28 4 -24S-4 -21 -5 -24Z" style="fill:${K.ink2}"/>
+  <path d="M-17 -18H17V0H-17Z" style="fill:${K.sky}"/>
+  <path d="M-7 -14H5L4 -5C3.8 -3.6 -5.8 -3.6 -6 -5Z" style="fill:${K.card}"/>
+  ${ink(lw / k * .7, '<path d="M-7 -14H5L4 -5C3.8 -3.6 -5.8 -3.6 -6 -5Z"/><path d="M4.8 -12C9 -12 9 -6.6 4.4 -6.6"/>', 'rough-s')}
+  ${ink(lw / k, '<path d="M-17 0V-38L-11 -46H17V0Z"/><path d="M-17 -18H17"/>')}</g>`;
+// 一杯加了奶的咖啡（杯口中心 x,y）：奶咖色的面上一圈白奶
+const latte = (x, y, k = 1, lw = 1.7) => { const c = 'M-30 0H30L25 25C24 32 -24 32 -25 25Z', r = 'M-30 0C-30 -10 30 -10 30 0S-30 10 -30 0Z'; return `<g transform="translate(${x} ${y}) scale(${k})">
+  <path d="M-38 30C-38 23 38 23 38 30S-38 38 -38 30Z" style="fill:${K.card}"/>${ink(lw / k, '<path d="M-38 30C-38 23 38 23 38 30S-38 38 -38 30Z"/>')}
+  ${off(`<path d="${c}" style="fill:${K.coral}"/>`, 1.8 / k, 1.5 / k)}<path d="${c}" style="fill:${K.coral}"/>
+  ${dots('M12 6C20 6 27 4 30 0L25 25C24.6 28 20 29.6 12 30Z', .18)}
+  <path d="${r}" style="fill:${K.card}"/><path d="M-26 .4C-26 -6.6 26 -6.6 26 .4S-26 7.4 -26 .4Z" style="fill:${BREAD}"/>
+  <path d="M-15 .6C-15 -3.6 11 -4.4 13 -.6S-7 3.6 -5 .8 4 -1 4 .2" style="fill:none;stroke:${K.card};stroke-width:2.6;stroke-linecap:round"/>
+  ${ink(lw / k, `<path d="M-30 0L-25 25C-24 32 24 32 25 25L30 0"/><path d="${r}"/><path d="M29 6C42 4 42 21 26.4 21"/>`)}</g>`; };
+
+// der Mai：一整年十二格，第五格圈起来，上面一枝铃兰（五月的花）
+const mai = pic(`
+  ${off('<path d="M14 14H82V86H14Z" style="fill:' + K.wash + '"/>', 2.2, 1.8)}<path d="M14 14H82V86H14Z" style="fill:${K.card}"/>
+  <path d="M14 14H82V36H14Z" style="fill:${K.mint}"/>
+  <path d="M27 55H48V69H27Z" style="fill:none"/><path d="M15.4 54H30.6V69.4H15.4Z" style="fill:${V('hl-word', '#fbe7a1')}"/>
+  ${[...Array(12)].map((_, i) => txt(23 + i % 4 * 16.6, 49.6 + Math.floor(i / 4) * 15.4, i + 1, i === 4 ? 13 : 9.5, i === 4 ? K.ink : K.ink2, i === 4 ? 750 : 550)).join('')}
+  <g style="fill:${K.card}">${[[42, 27.6], [51, 28.4], [60, 27.6]].map(([x, y]) => `<path d="M${x - 3.4} ${y + 3}C${x - 3.4} ${y - 4} ${x + 3.4} ${y - 4} ${x + 3.4} ${y + 3}Z"/>`).join('')}</g>
+  ${ink(1.5, `<path d="M28 33C34 20 50 16 66 22"/><path d="M42 21V25M51 19.6V25.6M60 20.6V25"/>${[[42, 27.6], [51, 28.4], [60, 27.6]].map(([x, y]) => `<path d="M${x - 3.4} ${y + 3}C${x - 3.4} ${y - 4} ${x + 3.4} ${y - 4} ${x + 3.4} ${y + 3}Z"/>`).join('')}`, 'rough-s')}
+  ${ink(W, '<path d="M14 14H82V86H14Z"/><path d="M14 36H82"/><path d="M32 8V19M64 8V19"/>')}
+  <path d="M23 53C14 53 13 70 23 70.6S33.6 54 21 52.6" style="fill:none;stroke:${RED};stroke-width:2.4;stroke-linecap:round" filter="url(#rough-s)"/>`);
+
+// spülen：水龙头、盘子、海绵、泡泡
+const SPNG = 'M50 62L78 54L82 68L54 76Z';
+const spuelen = pic(`
+  <path d="M35 28H43V50H35Z" style="fill:${K.sky}"/>
+  ${off(`<path d="M10 14H34C42 14 45 18 45 28H33C33 25 32 25 30 25H10Z" style="fill:${K.wash}"/>`, 1.4, 1.2)}<path d="M10 14H34C42 14 45 18 45 28H33C33 25 32 25 30 25H10Z" style="fill:${K.card}"/>
+  ${ink(W, '<path d="M10 14H34C42 14 45 18 45 28H33C33 25 32 25 30 25H10Z"/><path d="M22 14V8M16 8H28"/>')}
+  ${off('<circle cx="45" cy="62" r="25" style="fill:' + K.sky + '"/>')}<circle cx="45" cy="62" r="25" style="fill:${K.card}"/>
+  ${ink(W, '<circle cx="45" cy="62" r="25"/>')}${ink(1.5, '<circle cx="45" cy="62" r="16"/>', 'rough-s')}
+  <path d="M36 28H42.6L43.4 42C41 45 37 45 35 42Z" style="fill:${K.sky}"/>
+  ${off(`<path d="${SPNG}" style="fill:${K.ochre}"/>`, 1.4, 1.2)}<path d="${SPNG}" style="fill:${K.ochre}"/><path d="M50 62L78 54L79.4 59L51.4 67Z" style="fill:${K.mint}"/>
+  ${ink(1.9, `<path d="${SPNG}"/><path d="M51.4 67L79.4 59"/>`)}
+  <g style="fill:${K.card}"><circle cx="50" cy="80" r="6"/><circle cx="60" cy="82" r="4.4"/><circle cx="69" cy="42" r="6.4"/><circle cx="80" cy="34" r="4"/><circle cx="78" cy="79" r="5"/></g>
+  ${ink(1.6, '<circle cx="50" cy="80" r="6"/><circle cx="60" cy="82" r="4.4"/><circle cx="69" cy="42" r="6.4"/><circle cx="80" cy="34" r="4"/><circle cx="78" cy="79" r="5"/><path d="M66 40C67 38.6 68 38.2 69 38.2"/>', 'rough-s')}`);
+
+// das Viertel：和 halb 同一只钟，只涂四分之一，换成珊瑚色
+const viertel = pic(clock(48, 50, 33, W, 8, 15, `<path d="M48 50V22A28 28 0 0 1 76 50Z" style="fill:${K.coral};opacity:.75"/>`));
+
+// das Handy：手里拿着的手机，一屏小图标（anrufen 那只是来电）
+const handy = pic(`<g transform="rotate(7 48 48)">
+  ${off(`<path d="${PHONE12}" style="fill:${K.coral}"/>`, 2.4, 2)}<path d="${PHONE12}" style="fill:${K.ink2}"/>
+  <path d="M30 18H66V76H30Z" style="fill:${K.wash}"/>
+  ${txt(48, 36, '7:45', 14, K.ink, 700)}
+  ${[K.coral, K.ochre, K.mint, K.mint, K.sky, K.coral].map((c, i) => `<rect x="${34 + i % 3 * 10.4}" y="${46 + Math.floor(i / 3) * 12}" width="7.4" height="7.4" rx="2" style="fill:${c}"/>`).join('')}
+  ${ink(1.3, [0, 1, 2, 3, 4, 5].map(i => `<rect x="${34 + i % 3 * 10.4}" y="${46 + Math.floor(i / 3) * 12}" width="7.4" height="7.4" rx="2"/>`).join(''), 'rough-s')}
+  ${ink(W, `<path d="${PHONE12}"/>`)}${hi('M44 14H52')}</g>`);
+
+// die Minute：放大镜照着钟边上的小格，一格就是一分钟
+const minute = pic(`${clock(40, 40, 29, W, 10, 10)}
+  ${ink(2.4, '<path d="M78 80L87 89"/>')}
+  ${off('<circle cx="66" cy="68" r="19" style="fill:' + K.sky + '"/>', 1.6, 1.3)}<circle cx="66" cy="68" r="19" style="fill:${K.card}"/>
+  <path d="M61.6 51.6C64.4 51 67.6 51 70.4 51.6L69.6 64H62.4Z" style="fill:${K.coral}"/>
+  ${ink(1.8, '<path d="M61.8 52L62.6 64M70.2 52L69.4 64M54.4 56.4L55.6 65M77.6 56.4L76.4 65"/>', 'rough-s')}
+  ${txt(66, 82, '1', 16, K.ink, 700)}
+  ${ink(W, '<circle cx="66" cy="68" r="19"/>')}`);
+
+// früh：窗外还黑着，天边刚露一点太阳；钟才五点
+const frueh = pic(`
+  ${off('<path d="M10 10H74V68H10Z" style="fill:' + K.sky + '"/>', 2.2, 1.8)}<path d="M10 10H74V68H10Z" style="fill:${K.ink2}"/>
+  <path d="M12 58C24 54 60 54 72 58V66H12Z" style="fill:${K.coral};opacity:.55"/>
+  <path d="M25 66A13 13 0 0 1 51 66Z" style="fill:${K.ochre}"/>
+  ${ink(1.7, '<path d="M25 66A13 13 0 0 1 51 66"/>')}<path d="M38 48V43M26.6 52.6L23 49M20 62.6L15.6 61.4" style="fill:none;stroke:${K.ochre};stroke-width:2.4;stroke-linecap:round"/>
+  <g style="fill:${K.card}"><circle cx="22" cy="24" r="1.8"/><circle cx="34" cy="34" r="1.3"/><circle cx="58" cy="20" r="1.8"/><circle cx="46" cy="22" r="1.2"/><circle cx="20" cy="42" r="1.3"/></g>
+  ${ink(W, '<path d="M10 10H74V68H10Z"/><path d="M5 69C30 68.4 56 69.6 79 69"/>')}
+  ${ink(2, '<path d="M54 80L50 87M76 80L80 87M52 46L58 41M78 46L72 41"/>')}
+  ${clock(65, 63, 19, 2, 5, 0)}`);
+
+// das Frühstück：木板上一只溏心蛋、一个小面包、一杯咖啡
+const fruehstueck = pic(`
+  ${off(`<path d="M8 72H88V80H8Z" style="fill:${BREAD}"/>`, 1.6, 1.4)}<path d="M8 72H88V80H8Z" style="fill:${BREAD}"/>
+  <path d="M15 42C15 32 20 25 25 25S35 32 35 42Z" style="fill:${K.card}"/>
+  ${off(`<path d="M12 42H38C38 52 32 56 28 57V66H33V71H17V66H22V57C18 56 12 52 12 42Z" style="fill:${K.sky}"/>`, 1.3, 1.1)}<path d="M12 42H38C38 52 32 56 28 57V66H33V71H17V66H22V57C18 56 12 52 12 42Z" style="fill:${K.sky}"/>
+  <path d="M17.6 33C21 30 29 30 32.4 33 30 27 28 25 25 25S20 27 17.6 33Z" style="fill:${K.ochre}"/>
+  ${ink(1.9, '<path d="M15 42C15 32 20 25 25 25S35 32 35 42"/><path d="M17 33.6L21 31L24 33.6L28 31L33 33.6"/><path d="M12 42H38C38 52 32 56 28 57V66H33V71H17V66H22V57C18 56 12 52 12 42Z"/>')}
+  ${off(`<path d="M41 71C37 60 44 54 53 54S69 60 65 71Z" style="fill:${K.ochre}"/>`, 1.2, 1)}<path d="M41 71C37 60 44 54 53 54S69 60 65 71Z" style="fill:${K.ochre}"/>
+  ${ink(1.8, '<path d="M41 71C37 60 44 54 53 54S69 60 65 71"/>')}${ink(1.7, '<path d="M46 63C46.6 60.4 48 58.6 50 57.8M53.6 64C54 61 55.6 59 57.6 58.2"/>')}
+  ${off(`<path d="M68 50H84L83 71H69Z" style="fill:${K.mint}"/>`, 1.2, 1)}<path d="M68 50H84L83 71H69Z" style="fill:${K.mint}"/>
+  ${ink(1.8, '<path d="M68 50H84L83 71H69Z"/><path d="M84 55C90.6 55 90.6 65 83.4 65"/><path d="M73 44C71 40 75 38 73 33M80 44C78 40 82 38 80 33"/>')}
+  ${ink(W, '<path d="M8 72H88V80H8Z"/>')}`);
+
+// trinken：Lena 端起杯子喝，眼睛眯着
+FOLK.lenaTrink = { ...FOLK.lena, eyes: [], extra: '<path d="M19.4 22.4C20.2 23.2 21.4 23.2 22.2 22.4M25.8 22.4C26.6 23.2 27.8 23.2 28.6 22.4"/>' };
+const trinken = pic(`${bust('lenaTrink', 6, 4, 1.7, W)}
+  ${arm('M70 84C76 74 72 66 63 60', [44, 40, 50, 56], K.mint, 11)}
+  ${off(`<path d="M35 44H59L57 62C56.6 65 37.4 65 37 62Z" style="fill:${K.sky}"/>`, 1.2, 1)}<path d="M35 44H59L57 62C56.6 65 37.4 65 37 62Z" style="fill:${K.sky}"/>
+  ${ink(1.9, '<path d="M35 44H59L57 62C56.6 65 37.4 65 37 62Z"/>')}
+  <path d="M54 52C54 48 64 47.6 65 52L66 60C66 64 56 65 55 61Z" style="fill:${K.card}"/>
+  ${ink(1.8, '<path d="M54 52C54 48 64 47.6 65 52L66 60C66 64 56 65 55 61Z"/><path d="M54.6 55H60M55 58.4H60.4"/>', 'rough-s')}`);
+
+// der Milchkaffee：一大杯咖啡，奶正倒进去，面上是奶咖色
+const milchkaffee = pic(`
+  ${latte(44, 56, .98, W)}
+  <path d="M46 30C45 40 44 48 44 57" style="fill:none;stroke:${K.ink};stroke-width:7;stroke-linecap:butt"/>
+  <path d="M46 28C45 40 44 48 44 57.6" style="fill:none;stroke:${K.card};stroke-width:3.6;stroke-linecap:round"/>
+  <g transform="rotate(-38 62 22)">
+    ${off(`<path d="M50 10H74L77 36H47Z" style="fill:${K.sky}"/>`, 1.2, 1)}<path d="M50 10L44 8L48 20L47 36H77L74 10Z" style="fill:${K.wash}"/>
+    ${ink(W, '<path d="M50 10L44 8L48 20L47 36H77L74 10Z"/><path d="M75 15C84 15 85 29 76.6 30"/>')}</g>`);
+
+// die Kaffeemilch：小盒奶（奶牛斑、小杯子图标）+ 一颗撕开的小奶球
+const kaffeemilch = pic(`
+  ${kmilk(37, 80, 1.42, W)}
+  ${off('<path d="M64 62H88L85 79C84.6 81 67.4 81 67 79Z" style="fill:' + K.sky + '"/>', 1.4, 1.2)}<path d="M64 62H88L85 79C84.6 81 67.4 81 67 79Z" style="fill:${K.wash}"/>
+  <path d="M62 61C62 56.6 90 56.6 90 61S62 65.4 62 61Z" style="fill:${K.white}"/>
+  <path d="M66 59C66 50 70 44 77 41L90 49C84 51 81 55 81 60Z" style="fill:${K.ochre}"/>
+  ${ink(1.9, '<path d="M64 63L67 79C67.4 81 84.6 81 85 79L88 63"/><path d="M62 61C62 56.6 90 56.6 90 61S62 65.4 62 61Z"/><path d="M66 59C66 50 70 44 77 41L90 49C84 51 81 55 81 60"/>')}`);
+
+// fertig：烤面包机“叮”一声弹出来，旁边一个大勾
+const TOA = 'M12 50C12 45 15 43 20 43H66C71 43 74 45 74 50V80H12Z';
+const slice38 = (x, y) => `${off(`<path d="M${x} ${y + 30}V${y + 11}C${x - 5} ${y + 7} ${x - 3} ${y} ${x + 4} ${y}H${x + 16}C${x + 23} ${y} ${x + 25} ${y + 7} ${x + 20} ${y + 11}V${y + 30}Z" style="fill:${BREAD}"/>`, 1.2, 1)}<path d="M${x} ${y + 30}V${y + 11}C${x - 5} ${y + 7} ${x - 3} ${y} ${x + 4} ${y}H${x + 16}C${x + 23} ${y} ${x + 25} ${y + 7} ${x + 20} ${y + 11}V${y + 30}Z" style="fill:${K.ochre}"/>${ink(1.9, `<path d="M${x} ${y + 30}V${y + 11}C${x - 5} ${y + 7} ${x - 3} ${y} ${x + 4} ${y}H${x + 16}C${x + 23} ${y} ${x + 25} ${y + 7} ${x + 20} ${y + 11}V${y + 30}"/>`)}`;
+const fertig = pic(`
+  ${slice38(19, 18)}${slice38(46, 14)}
+  ${off(`<path d="${TOA}" style="fill:${K.sky}"/>`)}<path d="${TOA}" style="fill:${K.sky}"/>${dots('M58 43H66C71 43 74 45 74 50V80H58Z', .16)}
+  ${ink(W, `<path d="${TOA}"/><path d="M18 80V85M68 80V85"/>`)}
+  ${ink(1.8, '<path d="M12 22L8 17M10 32L4 31M75 12L79 7"/>')}
+  ${off('<circle cx="72" cy="63" r="16" style="fill:' + K.ochre + '"/>', 1.4, 1.2)}<circle cx="72" cy="63" r="16" style="fill:${K.card}"/>
+  ${ink(W, '<circle cx="72" cy="63" r="16"/>')}
+  <path d="M64.6 63.6L70.4 70L80.4 55.6" style="fill:none;stroke:${RED};stroke-width:4;stroke-linecap:round;stroke-linejoin:round" filter="url(#rough-s)"/>`);
+
+// essen：Tom 张着嘴，叉子上一口面，面前一盘
+FOLK.tomIss = { ...FOLK.tom, after: `<path d="M21.4 27.4C22.6 26.8 25.4 26.8 26.6 27.4 26.6 30.4 25.4 31.4 24 31.4S21.4 30.4 21.4 27.4Z" style="fill:${K.ink2}"/>`, extra: `${TOM_GLASSES}<path d="M21 35.8 24 39 27 35.8"/>` };
+const essen = pic(`${bust('tomIss', 2, -4, 1.62, W)}
+  ${arm('M72 80C80 70 80 62 74 54', [50, 34, 44, 60], K.sky, 11)}
+  ${ink(2.2, '<path d="M80 59L62 47"/>')}
+  <circle cx="58" cy="44.6" r="5.6" style="fill:${K.ochre}"/>${ink(1.6, '<circle cx="58" cy="44.6" r="5.6"/><path d="M54 43C57 41 60.6 42 62.4 45M55 48C57 45.6 60 46 61.4 48"/>', 'rough-s')}
+  <path d="M70 52C71 48.6 80 49 80.6 53L81 58C80.4 62 71.6 62 70.6 58Z" style="fill:${K.card}"/>${ink(1.8, '<path d="M70 52C71 48.6 80 49 80.6 53L81 58C80.4 62 71.6 62 70.6 58Z"/>', 'rough-s')}
+  <path d="M18 74C18 62 58 62 58 74Z" style="fill:${K.ochre}"/>
+  ${ink(1.7, '<path d="M18 74C18 62 58 62 58 74"/><path d="M24 72C26 66 34 66 34 72M32 70C36 64 44 66 44 72M42 70C46 65 52 68 52 72"/>', 'rough-s')}
+  ${off(`<path d="M10 74H66C64 84 56 87 50 87H26C20 87 12 84 10 74Z" style="fill:${K.coral}"/>`, 1.6, 1.3)}<path d="M10 74H66C64 84 56 87 50 87H26C20 87 12 84 10 74Z" style="fill:${K.card}"/>
+  ${ink(W, '<path d="M10 74H66C64 84 56 87 50 87H26C20 87 12 84 10 74Z"/>')}`);
+
+Object.assign(PICS, { mai, spuelen, viertel, handy, minute, frueh, fruehstueck, trinken, milchkaffee, kaffeemilch, fertig, essen });
+
+// sl-11a 看日历：墙上一本周历，星期一那格写着 Prüfung，笔用线挂在旁边；灶台上一摞没洗的盘子
+const CAL11A = 'M70 48H196V188H70Z', DAYS11A = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+const sl11a = svg('0 0 300 220', `
+  ${off(`<path d="${CAL11A}" style="fill:${K.wash}"/>`, 2.4, 2)}<path d="${CAL11A}" style="fill:${K.card}"/>
+  ${off('<path d="M70 48H196V62H70Z" style="fill:' + K.coral + '"/>', 1.4, 1.2)}
+  <path d="M71 63H195V80H71Z" style="fill:${V('hl-word', '#fbe7a1')}"/>
+  ${DAYS11A.map((d, i) => txt(78, 76.4 + i * 18, d, 12, i > 4 ? K.coral : K.ink, 700, 'start')).join('')}
+  ${txt(106, 76.8, 'Prüfung', 14.5, K.ink, 700, 'start')}
+  ${ink(1.1, `<path d="M100 62V188"/>${[1, 2, 3, 4, 5, 6].map(i => `<path d="M70 ${62 + i * 18}C110 ${61.4 + i * 18} 150 ${62.6 + i * 18} 196 ${62 + i * 18}"/>`).join('')}`, 'rough-s')}
+  ${ink(1.7, `<path d="${CAL11A}"/><path d="M70 62H196"/><path d="M96 42V54M170 42V54"/>`)}
+  <path d="M106 81.4C124 79.4 146 82.6 166 80.6" style="fill:none;stroke:${RED};stroke-width:2;stroke-linecap:round" filter="url(#rough-s)"/>
+  ${ink(1.2, '<path d="M196 58C214 60 222 70 219 84"/>', 'rough-s')}
+  <g transform="translate(219 84) rotate(12)">
+    ${off(`<path d="M-4.5 0H4.5V46H-4.5Z" style="fill:${K.ochre}"/>`, 1.2, 1)}<path d="M-4.5 0H4.5V46H-4.5Z" style="fill:${K.ochre}"/><path d="M-4.5 0H4.5V7H-4.5Z" style="fill:${K.coral}"/><path d="M-4.5 46L0 58L4.5 46Z" style="fill:${K.card}"/><path d="M-1.6 54L0 58L1.6 54Z" style="fill:${K.ink}"/>
+    ${ink(1.6, '<path d="M-4.5 0H4.5V46L0 58L-4.5 46Z"/><path d="M-4.5 7H4.5M-4.5 46H4.5"/>')}</g>
+  ${off(`<path d="M222 178H296V185H222Z" style="fill:${K.ochre}"/>`)}
+  ${dots('M270 185H292V206H270Z', .14)}
+  ${[0, 1, 2, 3].map(i => `<path d="M${238 + i % 2 * 3} ${172 - i * 6.5}H${280 + i % 2 * 3}L${274 + i % 2 * 3} ${177.4 - i * 6.5}H${244 + i % 2 * 3}Z" style="fill:${[K.card, K.sky, K.card, K.mint][i]}"/>`).join('')}
+  ${ink(1.5, [0, 1, 2, 3].map(i => `<path d="M${238 + i % 2 * 3} ${172 - i * 6.5}H${280 + i % 2 * 3}L${274 + i % 2 * 3} ${177.4 - i * 6.5}H${244 + i % 2 * 3}Z"/>`).join(''))}
+  ${ink(1.7, '<path d="M222 178H296V185H222Z"/><path d="M227 185V206M291 185V206"/><path d="M10 206C90 205 210 206.5 292 206"/>')}
+  ${lead('M46 32C44 48 52 64 66 70', 'M214 32C204 46 186 56 172 64')}`);
+
+// sl-12a 牛奶咖啡：天没亮的厨房，桌上一杯奶咖、一小盒咖啡奶
+const WIN12A = 'M96 58H182V126H96Z';
+const sl12a = svg('0 0 300 220', `
+  ${off(`<path d="${WIN12A}" style="fill:${K.sky}"/>`, 2, 1.6)}<path d="${WIN12A}" style="fill:${K.ink2}"/>
+  <path d="M98 112C120 107 160 107 180 112V124H98Z" style="fill:${K.coral};opacity:.5"/>
+  <path d="M166 70A9 9 0 1 0 174 83A7.6 7.6 0 0 1 166 70Z" style="fill:${K.ochre}"/>
+  <g style="fill:${K.card}"><circle cx="108" cy="70" r="1.6"/><circle cx="124" cy="80" r="1.2"/><circle cx="130" cy="66" r="1.2"/><circle cx="112" cy="94" r="1.3"/><circle cx="152" cy="96" r="1.4"/></g>
+  <path d="M137 58H141V126H137ZM96 89H182V92.6H96Z" style="fill:${K.card}"/>
+  ${ink(1.7, `<path d="${WIN12A}"/><path d="M88 127C120 126.4 160 127.6 190 127"/>`)}${ink(1.2, '<path d="M137 58V126M141 58V126"/>', 'rough-s')}
+  ${off(`<path d="M20 172H280V180H20Z" style="fill:${K.ochre}"/>`)}
+  ${dots('M236 180H270V206H236Z', .14)}
+  ${latte(82, 140, .98, 1.7)}
+  ${ink(1.5, '<path d="M72 122C68 116 76 113 72 107M90 122C86 116 94 113 90 107"/>', 'rough-s')}
+  ${kmilk(224, 171, 1.12, 1.7)}
+  ${ink(1.7, '<path d="M20 172H280V180H20Z"/><path d="M30 180V206M270 180V206"/><path d="M10 206C90 205 210 206.5 292 206"/>')}
+  ${lead('M34 34C32 66 38 100 52 128', 'M252 56C254 76 250 96 242 114')}`);
+
+Object.assign(SCENES, {
+  'sl-11a': { svg: sl11a, labels: [{ de: 'der Montag', art: 'der', x: 0.02, y: 0.02 }, { de: 'die Prüfung', art: 'die', x: 0.58, y: 0.02 }] },
+  'sl-12a': { svg: sl12a, labels: [{ de: 'der Milchkaffee', art: 'der', x: 0.02, y: 0.02 }, { de: 'die Kaffeemilch', art: 'die', x: 0.49, y: 0.13 }] },
+});

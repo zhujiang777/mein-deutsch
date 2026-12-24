@@ -66,7 +66,7 @@ RENDER.who = ({ lesson, step, body, foot, next }) => {
 
 /* ---------- 预习：先见一面。「认识」打勾飞走，「继续」翻过；末尾配对先考没点「认识」的 ---------- */
 const met = new Set(); // 这一次点过「认识」的词
-const PIC_MORE = { möchten: 'bestellen', kosten: 'preis', 'das Stück': 'kuchen', zusammen: 'zusammen', getrennt: 'getrennt', essen: 'brot', müde: 'muede' };
+const PIC_MORE = { möchten: 'bestellen', kosten: 'preis', zusammen: 'zusammen', getrennt: 'getrennt', müde: 'muede' };
 /** 词卡、完成页上放的贴纸：预习画过的，加上几个能借用的。（看图选词只用预习画过的，见 flow.js picOfWord） */
 export const picFor = (lesson, word) => picOf(picOfWord(lesson, word) || PIC_MORE[word.de]);
 const GENUS = { der: '阳性', die: '阴性', das: '中性' };

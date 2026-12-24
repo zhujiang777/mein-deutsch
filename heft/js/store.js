@@ -118,6 +118,8 @@ export function migrate(s, ts, lessons = STORY_LESSONS) {
   if (!(s.v >= 2)) { for (const id of ['sl-01', 'sl-02', 'sl-03', 'sl-04']) if (s.lessons[id]?.done == null) delete s.lessons[id]?.at; s.v = 2; }
   // 第 4–10 课 2026-12-24 补了预习、讲解和练习：学到一半的，从当天开头来
   if (!(s.v >= 3)) { for (const n of [4, 5, 6, 7, 8, 9, 10]) { const p = s.lessons[`sl-${String(n).padStart(2, '0')}`]; if (p && p.done == null) delete p.at; } s.v = 3; }
+  // 第 4 单元 2026-12-24 由 3 课重写成 5 课：同上。新加的两课（sl-11a、sl-12a）没学过，自然排在前面
+  if (!(s.v >= 4)) { for (const id of ['sl-11', 'sl-12', 'sl-13']) { const p = s.lessons[id]; if (p && p.done == null) delete p.at; } s.v = 4; }
   let k = 0;
   for (const l of lessons) if (s.lessons[l.id]?.done != null) for (const g of packGroups(l)) if (!s.packs[g.key]) s.packs[g.key] = { due: dayNum(ts) + 1 + Math.floor(k++ / 2), stage: 0 };
   return s;

@@ -139,9 +139,14 @@ const pick = (list, n, seed) => list.map((x, i) => [x, Math.imul(seed + i * 7919
 const hash = t => [...t].reduce((h, c) => Math.imul(h, 31) + c.charCodeAt(0) | 0, 7) >>> 0;
 const parts = zh => zh.replace(/（.*?）/g, '').split(/[；，、\s]+/).filter(Boolean);
 export const LEVELS = [['mean'], ['hear', 'pic'], ['gap', 'art'], ['type']];
+/** 单看图容易猜成别的（fertig 像烤面包，die Minute 像钟）：贴纸只配预习和词卡，不拿来考。 */
+const NO_PIC_ASK = new Set(['fertig', 'die Minute']);
+/** 两张图都是在告别，选哪个都说得通：不互相当错误选项。 */
+const ALIKE = [['Tschüss!', 'Auf Wiedersehen!']];
+const alike = (a, b) => ALIKE.some(x => x.includes(a) && x.includes(b));
 /** 这个词这一级考哪一种：能看图的一半看图，名词一半考冠词，其余考默认那种。seed 让同一个词每次不一样。 */
 export function kindOf(lesson, word, stage, seed = 0) {
-  const [a, b] = LEVELS[Math.min(stage, 3)], can = b === 'pic' ? !!picOfWord(lesson, word) : b === 'art' ? !!entry(word.de).art : false;
+  const [a, b] = LEVELS[Math.min(stage, 3)], can = b === 'pic' ? !!picOfWord(lesson, word) && !NO_PIC_ASK.has(word.de) : b === 'art' ? !!entry(word.de).art : false;
   return can && (hash(word.de) + seed) % 2 ? b : a;
 }
 /** 这个词有没有手绘贴纸（预习时画过的）。课里可以先写上贴纸名、画还没画，所以要看画是不是真的在。 */
@@ -155,7 +160,7 @@ export function reviewOptions(kind, lesson, word, pool, posOf, seed = 0) {
   // 挖空题的选项不带句首大写，免得一眼看出是哪个；名词和整句短语照原样
   const form = w => { const f = w.form.replace(/[?!.…]+$/, ''); return /^(v|adj|adv|prep|konj|pron|num)\.$/.test(posOf(w)) ? f[0].toLocaleLowerCase('de-DE') + f.slice(1) : f; };
   const show = w => kind === 'gap' ? form(w) : kind === 'pic' ? w.de : w.zh, right = show(word), mine = new Set(parts(word.zh));
-  const fits = pool.map(x => x.word).filter(w => w.de !== word.de && low(show(w)) !== low(right) && !parts(w.zh).some(z => mine.has(z)));
+  const fits = pool.map(x => x.word).filter(w => w.de !== word.de && !(kind === 'pic' && alike(w.de, word.de)) && low(show(w)) !== low(right) && !parts(w.zh).some(z => mine.has(z)));
   const uniq = list => { const seen = new Set(); return list.filter(w => !seen.has(low(show(w))) && seen.add(low(show(w)))); };
   const same = uniq(fits.filter(w => posOf(w) === posOf(word))), rest = uniq(fits.filter(w => posOf(w) !== posOf(word)));
   // 干扰项和答案同一个词性，不然看词性就猜出来了；同词性的凑不满 2 个才借别的

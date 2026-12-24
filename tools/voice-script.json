@@ -3,7 +3,7 @@
  "voices": {
   "Lin": {
    "voice": "Jonas Falk",
-   "chars": 3425,
+   "chars": 3668,
    "items": [
     {
      "id": "34be9a178f61",
@@ -618,10 +618,58 @@
      "text": "Es hat zwei Räder."
     },
     {
-     "id": "99723624b2c2",
+     "id": "139a0fb07d14",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Am Montag? Wann?"
+    },
+    {
+     "id": "63154d80ed8a",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Schön! Und meine Familie kommt im Mai."
+    },
+    {
+     "id": "fe6fb05d58b0",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Am Samstag?"
+    },
+    {
+     "id": "8f404bee2edc",
+     "lesson": "sl-11a",
+     "kind": "model",
+     "text": "Am Freitag. Am Abend."
+    },
+    {
+     "id": "c4bbc6943397",
+     "lesson": "sl-11a",
+     "kind": "model",
+     "text": "Meine Familie kommt im Mai."
+    },
+    {
+     "id": "5502be267000",
+     "lesson": "sl-11a",
+     "kind": "model",
+     "text": "Wann kochst du?"
+    },
+    {
+     "id": "4169222dad52",
+     "lesson": "sl-11a",
+     "kind": "model",
+     "text": "Am Montag habe ich Prüfung."
+    },
+    {
+     "id": "75970e9b6a0e",
+     "lesson": "sl-11a",
+     "kind": "model",
+     "text": "Wann hast du Zeit?"
+    },
+    {
+     "id": "5e6e50771962",
      "lesson": "sl-11",
      "kind": "line",
-     "text": "Keine Panik! Wann kommt der Bus?"
+     "text": "Der Bus kommt um Viertel vor neun."
     },
     {
      "id": "bb7d93dcc7d6",
@@ -630,16 +678,10 @@
      "text": "Hier ist dein Schlüssel."
     },
     {
-     "id": "c921b5a83761",
+     "id": "ea4b54f97896",
      "lesson": "sl-11",
      "kind": "line",
-     "text": "Dein Geldbeutel ist im Kühlschrank."
-    },
-    {
-     "id": "cbcb08e531f9",
-     "lesson": "sl-11",
-     "kind": "line",
-     "text": "Und dein Geldbeutel ist noch im Kühlschrank."
+     "text": "Da ist dein Handy."
     },
     {
      "id": "c52fc3a6b69e",
@@ -648,10 +690,10 @@
      "text": "Es ist halb neun."
     },
     {
-     "id": "3a3b5efc3d06",
+     "id": "bccac8b87dc1",
      "lesson": "sl-11",
      "kind": "model",
-     "text": "Um acht Uhr vierzig."
+     "text": "Um Viertel vor neun."
     },
     {
      "id": "d229021bbe30",
@@ -672,10 +714,10 @@
      "text": "Um neun Uhr habe ich Prüfung."
     },
     {
-     "id": "e70bebf75ec1",
+     "id": "884a07ffc0f0",
      "lesson": "sl-11",
      "kind": "model",
-     "text": "Heute ist Samstag."
+     "text": "Ich habe keine Zeit."
     },
     {
      "id": "4bee7b902d80",
@@ -696,10 +738,10 @@
      "text": "Nein, ich bin müde."
     },
     {
-     "id": "f36f04b36fd7",
+     "id": "f94fcfd0998c",
      "lesson": "sl-12",
      "kind": "model",
-     "text": "Um elf Uhr stehe ich auf."
+     "text": "Ich räume nie auf."
     },
     {
      "id": "9f1a3e4389b0",
@@ -708,40 +750,88 @@
      "text": "Am Abend rufe ich Mama an."
     },
     {
-     "id": "f068d7cb2dee",
-     "lesson": "sl-12",
+     "id": "5e45a4a97a0f",
+     "lesson": "sl-12a",
+     "kind": "line",
+     "text": "Tom! Stehst du immer so früh auf?"
+    },
+    {
+     "id": "0fba0b3e34f1",
+     "lesson": "sl-12a",
+     "kind": "line",
+     "text": "Toll! Und wann steht Lena auf?"
+    },
+    {
+     "id": "82eb5e506cf0",
+     "lesson": "sl-12a",
+     "kind": "line",
+     "text": "Klar!"
+    },
+    {
+     "id": "c4d1836385a1",
+     "lesson": "sl-12a",
+     "kind": "line",
+     "text": "Ich bin zurück! Hier, bitte."
+    },
+    {
+     "id": "766b1f9b73ed",
+     "lesson": "sl-12a",
+     "kind": "line",
+     "text": "Ja, und?"
+    },
+    {
+     "id": "160af3a2242e",
+     "lesson": "sl-12a",
      "kind": "model",
-     "text": "Ich bin müde."
+     "text": "Wann stehst du auf?"
     },
     {
-     "id": "abc0f01b2a28",
+     "id": "8823c7d5c2d0",
+     "lesson": "sl-12a",
+     "kind": "model",
+     "text": "Ach so! Kaffeemilch ist Milch."
+    },
+    {
+     "id": "449cb7f9e866",
+     "lesson": "sl-12a",
+     "kind": "model",
+     "text": "Tom räumt auf."
+    },
+    {
+     "id": "c68f749dee6a",
+     "lesson": "sl-12a",
+     "kind": "model",
+     "text": "Kaufst du ein?"
+    },
+    {
+     "id": "e0b26d7611c4",
+     "lesson": "sl-12a",
+     "kind": "model",
+     "text": "Ist das Frühstück fertig?"
+    },
+    {
+     "id": "9707973e00be",
      "lesson": "sl-13",
      "kind": "line",
-     "text": "Und ich?"
+     "text": "Ich bin leise. Ich lese."
     },
     {
-     "id": "5061d70b7a18",
+     "id": "3d8db8e29420",
      "lesson": "sl-13",
      "kind": "line",
-     "text": "Ja, ich lese."
+     "text": "Ich lese und esse. Leise!"
     },
     {
-     "id": "b9c511b96712",
+     "id": "25eebda72fb8",
      "lesson": "sl-13",
      "kind": "line",
-     "text": "Und du, Tom? Du isst und sprichst laut."
+     "text": "Und Sie, Herr Krause? Sie schlafen sehr laut!"
     },
     {
-     "id": "52d54f537697",
-     "lesson": "sl-13",
-     "kind": "line",
-     "text": "Und Sie, Herr Krause? Um eins sehen Sie fern. Sehr laut!"
-    },
-    {
-     "id": "363b70732833",
+     "id": "143fe2b969e6",
      "lesson": "sl-13",
      "kind": "model",
-     "text": "Nein, ich schlafe um elf."
+     "text": "Nein, ich lese."
     },
     {
      "id": "6fe05b7c2468",
@@ -750,16 +840,16 @@
      "text": "Er isst. Er ist laut."
     },
     {
-     "id": "1a9050bff437",
-     "lesson": "sl-13",
-     "kind": "model",
-     "text": "Lena schläft um zehn."
-    },
-    {
      "id": "dd0ab97c3d4b",
      "lesson": "sl-13",
      "kind": "model",
      "text": "Liest du?"
+    },
+    {
+     "id": "c0e264c2991e",
+     "lesson": "sl-13",
+     "kind": "model",
+     "text": "Lena schläft schon."
     },
     {
      "id": "793a70804d9b",
@@ -862,18 +952,12 @@
      "lesson": "unit-4",
      "kind": "model",
      "text": "Wann kommst du?"
-    },
-    {
-     "id": "babfe60fc291",
-     "lesson": "unit-4",
-     "kind": "model",
-     "text": "Tom schläft nie vor zwei."
     }
    ]
   },
   "Lena": {
    "voice": "Lea",
-   "chars": 17270,
+   "chars": 19116,
    "items": [
     {
      "id": "062616307468",
@@ -5922,6 +6006,426 @@
      "text": "die Fahrräder"
     },
     {
+     "id": "75f5b9e5fcab",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Lin, am Montag habe ich Prüfung!"
+    },
+    {
+     "id": "1719a9a9c22b",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Um neun Uhr. Am Abend habe ich Zeit!"
+    },
+    {
+     "id": "f6a877cd3ecf",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Ah, im Mai! Und du, Tom? Wann spülst du?"
+    },
+    {
+     "id": "c1f8139d1951",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Am Freitag?"
+    },
+    {
+     "id": "7a9cdbcc83e6",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Und am Sonntag?"
+    },
+    {
+     "id": "144ea0283a51",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Im Mai?! Tom! Du spülst heute. Um acht Uhr!"
+    },
+    {
+     "id": "cf105369060e",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "der Montag"
+    },
+    {
+     "id": "2c48401f6184",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "die Prüfung"
+    },
+    {
+     "id": "7077d48fc14d",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "wann"
+    },
+    {
+     "id": "333990b967e3",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "die Uhr"
+    },
+    {
+     "id": "792baa99d75c",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "die Zeit"
+    },
+    {
+     "id": "7eeed3f33895",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "der Mai"
+    },
+    {
+     "id": "350485c6d6a1",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "am Montag"
+    },
+    {
+     "id": "8f929032a65d",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "von Montag bis Freitag"
+    },
+    {
+     "id": "07fd4fc111de",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Heute ist Montag."
+    },
+    {
+     "id": "344a1ed3a385",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Am Montag lerne ich."
+    },
+    {
+     "id": "a7429021b5f2",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "die Prüfung am Montag"
+    },
+    {
+     "id": "b947db48bdc0",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Prüfung haben"
+    },
+    {
+     "id": "80ad3451c6b1",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Morgen habe ich Prüfung."
+    },
+    {
+     "id": "a6a9413eb0ec",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Die Prüfung ist um neun Uhr."
+    },
+    {
+     "id": "381e6dafdbf0",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Wann kommst du?"
+    },
+    {
+     "id": "0f52b20e2bed",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Wann ist die Prüfung?"
+    },
+    {
+     "id": "20a3a3e62618",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Wann kommt der Bus?"
+    },
+    {
+     "id": "0bc87dc7ad74",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Wann hast du Zeit?"
+    },
+    {
+     "id": "d2eeb299c172",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "um neun Uhr"
+    },
+    {
+     "id": "8048de802113",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Wie viel Uhr ist es?"
+    },
+    {
+     "id": "c678d4b40565",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Es ist acht Uhr."
+    },
+    {
+     "id": "eb0e16f38461",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Um zehn Uhr bin ich zurück."
+    },
+    {
+     "id": "67f57a478b96",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "am Abend"
+    },
+    {
+     "id": "ee42c2e557f2",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "heute Abend"
+    },
+    {
+     "id": "96d7d659cf6b",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Am Abend koche ich."
+    },
+    {
+     "id": "cebda89fdf6a",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "keine Zeit"
+    },
+    {
+     "id": "8730d7ae542a",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Ich habe keine Zeit."
+    },
+    {
+     "id": "105cdb7424e3",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Hast du heute Zeit?"
+    },
+    {
+     "id": "d24375f1f27f",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "im Mai"
+    },
+    {
+     "id": "36e98c9579c5",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Im Mai habe ich Zeit."
+    },
+    {
+     "id": "701aa295ddcf",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Mia kommt im Mai."
+    },
+    {
+     "id": "ca4c755cd5eb",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "die Tassen spülen"
+    },
+    {
+     "id": "20973104be85",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "am Abend spülen"
+    },
+    {
+     "id": "4a7f5b310904",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Ich spüle heute."
+    },
+    {
+     "id": "350773f940e7",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Wer spült?"
+    },
+    {
+     "id": "aef3e48873c2",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Um neun Uhr habe ich Prüfung."
+    },
+    {
+     "id": "85faa100f98f",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Die Uhr ist kaputt."
+    },
+    {
+     "id": "389c9f263043",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "Um acht Uhr!"
+    },
+    {
+     "id": "933eaada13a2",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "in der Nacht"
+    },
+    {
+     "id": "4fe0ac86f094",
+     "lesson": "sl-11a",
+     "kind": "card",
+     "text": "am Montag, am Abend"
+    },
+    {
+     "id": "36d9ef9a70a0",
+     "lesson": "sl-11a",
+     "kind": "card",
+     "text": "von zwei bis drei"
+    },
+    {
+     "id": "1f3560d37c1c",
+     "lesson": "sl-11a",
+     "kind": "card",
+     "text": "Am Montag um neun Uhr habe ich Prüfung."
+    },
+    {
+     "id": "2222b60d9f04",
+     "lesson": "sl-11a",
+     "kind": "card",
+     "text": "im Kühlschrank, im Mai"
+    },
+    {
+     "id": "18eda05da481",
+     "lesson": "sl-11a",
+     "kind": "card",
+     "text": "aus Köln, für Lin"
+    },
+    {
+     "id": "346a8ba1896c",
+     "lesson": "sl-11a",
+     "kind": "card",
+     "text": "Du spülst heute."
+    },
+    {
+     "id": "bf3ecc60bd25",
+     "lesson": "sl-11a",
+     "kind": "card",
+     "text": "Heute Abend habe ich Zeit."
+    },
+    {
+     "id": "f7d4c598ecaf",
+     "lesson": "sl-11a",
+     "kind": "card",
+     "text": "Am Freitag koche ich."
+    },
+    {
+     "id": "3d44e8a275ba",
+     "lesson": "sl-11a",
+     "kind": "card",
+     "text": "der Freitag"
+    },
+    {
+     "id": "460fd5871f9e",
+     "lesson": "sl-11a",
+     "kind": "pack",
+     "text": "der Dienstag"
+    },
+    {
+     "id": "c591a695034d",
+     "lesson": "sl-11a",
+     "kind": "pack",
+     "text": "der Mittwoch"
+    },
+    {
+     "id": "77bd26d16ce1",
+     "lesson": "sl-11a",
+     "kind": "pack",
+     "text": "der Donnerstag"
+    },
+    {
+     "id": "6fa0414deb6a",
+     "lesson": "sl-11a",
+     "kind": "pack",
+     "text": "der Samstag"
+    },
+    {
+     "id": "38157e8b7e7c",
+     "lesson": "sl-11a",
+     "kind": "pack",
+     "text": "der Sonntag"
+    },
+    {
+     "id": "007293ba91c5",
+     "lesson": "sl-11a",
+     "kind": "pack",
+     "text": "der Mittag"
+    },
+    {
+     "id": "a841456888c0",
+     "lesson": "sl-11a",
+     "kind": "pack",
+     "text": "der Vormittag"
+    },
+    {
+     "id": "8da69049d330",
+     "lesson": "sl-11a",
+     "kind": "pack",
+     "text": "der Nachmittag"
+    },
+    {
+     "id": "3a08d996ddc2",
+     "lesson": "sl-11a",
+     "kind": "pack",
+     "text": "der Morgen"
+    },
+    {
+     "id": "6c32ea04a8b9",
+     "lesson": "sl-11a",
+     "kind": "pack",
+     "text": "die Nacht"
+    },
+    {
+     "id": "980fc3f17fe9",
+     "lesson": "sl-11a",
+     "kind": "exercise",
+     "text": "Wann spülst du?"
+    },
+    {
+     "id": "da0233bd02d9",
+     "lesson": "sl-11a",
+     "kind": "exercise",
+     "text": "Am Mittwoch um elf Uhr."
+    },
+    {
+     "id": "67c01589573e",
+     "lesson": "sl-11a",
+     "kind": "cue",
+     "text": "Lin, wann hast du Zeit?"
+    },
+    {
+     "id": "1f564af00b1b",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "das Wochenende"
+    },
+    {
+     "id": "898839bbcef8",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "zu"
+    },
+    {
+     "id": "919a3763f936",
+     "lesson": "sl-11a",
+     "kind": "word",
+     "text": "der Urlaub"
+    },
+    {
      "id": "7e38b77642a5",
      "lesson": "sl-11",
      "kind": "line",
@@ -5934,28 +6438,28 @@
      "text": "Halb neun? Um neun Uhr habe ich Prüfung!"
     },
     {
-     "id": "0d0d58febd64",
+     "id": "f69d65ef46f9",
      "lesson": "sl-11",
      "kind": "line",
-     "text": "Um acht Uhr vierzig. Wo ist mein Schlüssel?"
+     "text": "Nur noch fünfzehn Minuten! Wo ist mein Schlüssel?"
     },
     {
-     "id": "e308e63a3466",
+     "id": "702cfad8f9d0",
      "lesson": "sl-11",
      "kind": "line",
-     "text": "Danke! Und mein Geldbeutel?"
+     "text": "Danke! Und mein Handy?"
     },
     {
-     "id": "c76b4fee2d30",
+     "id": "f58b91b7b769",
      "lesson": "sl-11",
      "kind": "line",
-     "text": "Im Kühlschrank? Keine Zeit! Tschüss!"
+     "text": "Danke! Ich habe keine Zeit. Tschüss!"
     },
     {
-     "id": "e5d0b2dc00b1",
+     "id": "00a452cd70c7",
      "lesson": "sl-11",
      "kind": "line",
-     "text": "Samstag? Ach so … Die Prüfung ist am Montag."
+     "text": "Samstag? Ach so. Die Prüfung ist am Montag."
     },
     {
      "id": "b5185da4a499",
@@ -5970,52 +6474,28 @@
      "text": "Wie spät ist es?"
     },
     {
-     "id": "38f691919184",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "halb"
-    },
-    {
-     "id": "2c48401f6184",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "die Prüfung"
-    },
-    {
-     "id": "792baa99d75c",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "die Zeit"
-    },
-    {
-     "id": "6fa0414deb6a",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "der Samstag"
-    },
-    {
-     "id": "333990b967e3",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "die Uhr"
-    },
-    {
      "id": "624ac268815a",
      "lesson": "sl-11",
      "kind": "word",
      "text": "spät"
     },
     {
-     "id": "7077d48fc14d",
+     "id": "38f691919184",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "wann"
+     "text": "halb"
     },
     {
-     "id": "1c60147296a8",
+     "id": "ae52f336140b",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "um"
+     "text": "das Viertel"
+    },
+    {
+     "id": "1f2d14eeddc6",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "vor"
     },
     {
      "id": "47ccc5cdc584",
@@ -6024,28 +6504,16 @@
      "text": "noch"
     },
     {
-     "id": "d2eeb299c172",
+     "id": "36bae83d34bb",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "um neun Uhr"
+     "text": "die Minute"
     },
     {
-     "id": "8048de802113",
+     "id": "d81c96652c4d",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "Wie viel Uhr ist es?"
-    },
-    {
-     "id": "c678d4b40565",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "Es ist acht Uhr."
-    },
-    {
-     "id": "eb0e16f38461",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "Um zehn Uhr bin ich zurück."
+     "text": "das Handy"
     },
     {
      "id": "9fc16b0e5833",
@@ -6054,64 +6522,16 @@
      "text": "zu spät"
     },
     {
-     "id": "c5a0177dbe23",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "Es ist spät."
-    },
-    {
      "id": "69f611451b10",
      "lesson": "sl-11",
      "kind": "word",
      "text": "Es ist schon spät."
     },
     {
-     "id": "381e6dafdbf0",
+     "id": "0ba9d4fbb725",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "Wann kommst du?"
-    },
-    {
-     "id": "0f52b20e2bed",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "Wann ist die Prüfung?"
-    },
-    {
-     "id": "20a3a3e62618",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "Wann kommt der Bus?"
-    },
-    {
-     "id": "0bc87dc7ad74",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "Wann hast du Zeit?"
-    },
-    {
-     "id": "cba5cbd20b27",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "um acht Uhr"
-    },
-    {
-     "id": "424e7a7318de",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "um halb neun"
-    },
-    {
-     "id": "aef3e48873c2",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "Um neun Uhr habe ich Prüfung."
-    },
-    {
-     "id": "ea1e83c3e3d9",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "Der Bus kommt um acht Uhr."
+     "text": "Ich esse spät."
     },
     {
      "id": "40b5f5127a68",
@@ -6138,46 +6558,52 @@
      "text": "Um halb acht bin ich da."
     },
     {
-     "id": "a7429021b5f2",
+     "id": "28a4ee28b285",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "die Prüfung am Montag"
+     "text": "Viertel nach acht"
     },
     {
-     "id": "b947db48bdc0",
+     "id": "0225340a66d5",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "Prüfung haben"
+     "text": "Viertel vor neun"
     },
     {
-     "id": "80ad3451c6b1",
+     "id": "fba6da5f2873",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "Morgen habe ich Prüfung."
+     "text": "Es ist Viertel nach acht."
     },
     {
-     "id": "a6a9413eb0ec",
+     "id": "544957e5e1fd",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "Die Prüfung ist um neun Uhr."
+     "text": "Um Viertel vor neun kommt der Bus."
     },
     {
-     "id": "cebda89fdf6a",
+     "id": "db4816a17288",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "keine Zeit"
+     "text": "vor neun"
     },
     {
-     "id": "8730d7ae542a",
+     "id": "d55e90f58298",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "Ich habe keine Zeit."
+     "text": "zehn vor neun"
     },
     {
-     "id": "105cdb7424e3",
+     "id": "fda60f8c68b3",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "Hast du heute Zeit?"
+     "text": "Ich schlafe nie vor zwei."
+    },
+    {
+     "id": "9682c9859fe5",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "Es ist fünf vor acht."
     },
     {
      "id": "edf2717ff495",
@@ -6186,16 +6612,64 @@
      "text": "noch da"
     },
     {
-     "id": "a23ca46c936a",
-     "lesson": "sl-11",
-     "kind": "word",
-     "text": "Ist noch Kaffee da?"
-    },
-    {
      "id": "05167b84ca67",
      "lesson": "sl-11",
      "kind": "word",
      "text": "Lena ist noch da."
+    },
+    {
+     "id": "62de04bcfd5e",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "Nur noch zwei Minuten!"
+    },
+    {
+     "id": "9ea93e7a6d3e",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "zehn Minuten"
+    },
+    {
+     "id": "bd547e555ee7",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "eine Minute"
+    },
+    {
+     "id": "168de1eb5325",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "Der Bus kommt in fünf Minuten."
+    },
+    {
+     "id": "6ae562511661",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "Eine Minute, bitte!"
+    },
+    {
+     "id": "23fffd101bb9",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "mein Handy"
+    },
+    {
+     "id": "58915effb587",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "das Handy von Lena"
+    },
+    {
+     "id": "6322553d2232",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "Wo ist mein Handy?"
+    },
+    {
+     "id": "2bff27747c33",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "Das Handy ist neu."
     },
     {
      "id": "1bf4817eb035",
@@ -6222,22 +6696,40 @@
      "text": "Heute ist Samstag."
     },
     {
-     "id": "299654ff08da",
+     "id": "c5a0177dbe23",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "Keine Zeit!"
+     "text": "Es ist spät."
     },
     {
-     "id": "350485c6d6a1",
+     "id": "a23ca46c936a",
      "lesson": "sl-11",
      "kind": "word",
-     "text": "am Montag"
+     "text": "Ist noch Kaffee da?"
     },
     {
-     "id": "ace5353cf20a",
+     "id": "93d303cccbf9",
+     "lesson": "sl-11",
+     "kind": "word",
+     "text": "Nur noch fünfzehn Minuten!"
+    },
+    {
+     "id": "9fcbfbb1391f",
      "lesson": "sl-11",
      "kind": "card",
-     "text": "Um acht Uhr vierzig."
+     "text": "Es ist halb zehn."
+    },
+    {
+     "id": "5afe14c3286e",
+     "lesson": "sl-11",
+     "kind": "card",
+     "text": "Viertel nach neun"
+    },
+    {
+     "id": "0f1c69d9d2ac",
+     "lesson": "sl-11",
+     "kind": "card",
+     "text": "Der Bus kommt um Viertel vor neun."
     },
     {
      "id": "d11200deda32",
@@ -6246,22 +6738,22 @@
      "text": "Viertel"
     },
     {
-     "id": "1f2d14eeddc6",
+     "id": "3f4adb613f36",
      "lesson": "sl-11",
      "kind": "card",
-     "text": "vor"
+     "text": "Heute haben wir Zeit."
     },
     {
-     "id": "de9f0aad76c7",
+     "id": "29b57c87156d",
      "lesson": "sl-11",
      "kind": "card",
-     "text": "Ich habe"
+     "text": "Der Bus kommt"
     },
     {
-     "id": "f811b8d4ae37",
+     "id": "8004fb99aa05",
      "lesson": "sl-11",
      "kind": "card",
-     "text": "Ich um neun Uhr Prüfung."
+     "text": "Der Bus um Viertel vor neun."
     },
     {
      "id": "5645e9b1d19f",
@@ -6276,18 +6768,6 @@
      "text": "Um neun Uhr ich Prüfung."
     },
     {
-     "id": "5e10909c0941",
-     "lesson": "sl-11",
-     "kind": "card",
-     "text": "Heute ist"
-    },
-    {
-     "id": "a58cab38f2e0",
-     "lesson": "sl-11",
-     "kind": "card",
-     "text": "Heute Samstag."
-    },
-    {
      "id": "31676551ad56",
      "lesson": "sl-11",
      "kind": "card",
@@ -6300,34 +6780,40 @@
      "text": "Heute wir Zeit."
     },
     {
-     "id": "c9012bb8ce12",
+     "id": "d5eddf387128",
      "lesson": "sl-11",
      "kind": "card",
-     "text": "Wann kommt"
+     "text": "Hier ist"
     },
     {
-     "id": "8ab7a4930576",
+     "id": "3a296bddc979",
      "lesson": "sl-11",
      "kind": "card",
-     "text": "Wann der Bus?"
+     "text": "Hier dein Schlüssel."
     },
     {
-     "id": "33857a4e56d1",
+     "id": "8a465e1b42b8",
      "lesson": "sl-11",
      "kind": "card",
-     "text": "heute ist"
+     "text": "Das sagst"
     },
     {
-     "id": "49824d394c8c",
+     "id": "03c7faf89d1f",
      "lesson": "sl-11",
      "kind": "card",
-     "text": "wir haben"
+     "text": "Das du immer!"
     },
     {
-     "id": "982113bf4301",
+     "id": "e6ea4e8a4318",
      "lesson": "sl-11",
      "kind": "card",
-     "text": "wann kommt"
+     "text": "Wo ist"
+    },
+    {
+     "id": "2ff36cc1a184",
+     "lesson": "sl-11",
+     "kind": "card",
+     "text": "Wo mein Schlüssel?"
     },
     {
      "id": "70215d2a3189",
@@ -6342,100 +6828,16 @@
      "text": "acht Uhr"
     },
     {
+     "id": "c16ae1051b17",
+     "lesson": "sl-11",
+     "kind": "pack",
+     "text": "fünf nach acht"
+    },
+    {
      "id": "bdf14952f1ea",
      "lesson": "sl-11",
      "kind": "pack",
      "text": "acht Uhr zwanzig"
-    },
-    {
-     "id": "28a4ee28b285",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "Viertel nach acht"
-    },
-    {
-     "id": "0225340a66d5",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "Viertel vor neun"
-    },
-    {
-     "id": "cf105369060e",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "der Montag"
-    },
-    {
-     "id": "460fd5871f9e",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "der Dienstag"
-    },
-    {
-     "id": "c591a695034d",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "der Mittwoch"
-    },
-    {
-     "id": "77bd26d16ce1",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "der Donnerstag"
-    },
-    {
-     "id": "3d44e8a275ba",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "der Freitag"
-    },
-    {
-     "id": "38157e8b7e7c",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "der Sonntag"
-    },
-    {
-     "id": "3a08d996ddc2",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "der Morgen"
-    },
-    {
-     "id": "a841456888c0",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "der Vormittag"
-    },
-    {
-     "id": "007293ba91c5",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "der Mittag"
-    },
-    {
-     "id": "8da69049d330",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "der Nachmittag"
-    },
-    {
-     "id": "6c32ea04a8b9",
-     "lesson": "sl-11",
-     "kind": "pack",
-     "text": "die Nacht"
-    },
-    {
-     "id": "3f4adb613f36",
-     "lesson": "sl-11",
-     "kind": "exercise",
-     "text": "Heute haben wir Zeit."
-    },
-    {
-     "id": "1f4a216f26ee",
-     "lesson": "sl-11",
-     "kind": "exercise",
-     "text": "Ich habe keine Zeit!"
     },
     {
      "id": "987be6ad31e1",
@@ -6492,6 +6894,12 @@
      "text": "aufstehen"
     },
     {
+     "id": "a48975f7eda9",
+     "lesson": "sl-12",
+     "kind": "word",
+     "text": "dann"
+    },
+    {
      "id": "228b49f0c950",
      "lesson": "sl-12",
      "kind": "word",
@@ -6510,40 +6918,22 @@
      "text": "anrufen"
     },
     {
-     "id": "c00c89aa9a43",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "müde"
-    },
-    {
-     "id": "4486b286ef21",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "anfangen"
-    },
-    {
-     "id": "013fe6f933be",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "frühstücken"
-    },
-    {
      "id": "8964c135be76",
      "lesson": "sl-12",
      "kind": "word",
      "text": "die Stunde"
     },
     {
-     "id": "a48975f7eda9",
+     "id": "c00c89aa9a43",
      "lesson": "sl-12",
      "kind": "word",
-     "text": "dann"
+     "text": "müde"
     },
     {
-     "id": "07ed30cee422",
+     "id": "acc19c55ac8c",
      "lesson": "sl-12",
      "kind": "word",
-     "text": "danach"
+     "text": "brauchen"
     },
     {
      "id": "e87ce774e3b1",
@@ -6570,6 +6960,30 @@
      "text": "Wann stehst du auf?"
     },
     {
+     "id": "5d62dd18adb6",
+     "lesson": "sl-12",
+     "kind": "word",
+     "text": "und dann"
+    },
+    {
+     "id": "5e38e722fec3",
+     "lesson": "sl-12",
+     "kind": "word",
+     "text": "Dann bis morgen!"
+    },
+    {
+     "id": "381f6de37586",
+     "lesson": "sl-12",
+     "kind": "word",
+     "text": "Dann bin ich müde."
+    },
+    {
+     "id": "fb77feb8425c",
+     "lesson": "sl-12",
+     "kind": "word",
+     "text": "Ich frühstücke, dann lerne ich."
+    },
+    {
      "id": "650858985205",
      "lesson": "sl-12",
      "kind": "word",
@@ -6592,30 +7006,6 @@
      "lesson": "sl-12",
      "kind": "word",
      "text": "Kaufst du heute ein?"
-    },
-    {
-     "id": "a159022d0042",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "Mama anrufen"
-    },
-    {
-     "id": "4a88ff997ede",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "am Abend anrufen"
-    },
-    {
-     "id": "1e6837ac7620",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "Ich rufe Lena an."
-    },
-    {
-     "id": "b7568fd482ec",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "Am Abend rufe ich Mama an."
     },
     {
      "id": "0b094333b1a1",
@@ -6642,52 +7032,28 @@
      "text": "Tom räumt nie auf."
     },
     {
-     "id": "d25f1e53e64f",
+     "id": "a159022d0042",
      "lesson": "sl-12",
      "kind": "word",
-     "text": "jetzt anfangen"
+     "text": "Mama anrufen"
     },
     {
-     "id": "c162c3d48790",
+     "id": "4a88ff997ede",
      "lesson": "sl-12",
      "kind": "word",
-     "text": "um zehn Uhr anfangen"
+     "text": "am Abend anrufen"
     },
     {
-     "id": "412f4e8b1fde",
+     "id": "1e6837ac7620",
      "lesson": "sl-12",
      "kind": "word",
-     "text": "Ich fange jetzt an."
+     "text": "Ich rufe Lena an."
     },
     {
-     "id": "ae59c33a5555",
+     "id": "b7568fd482ec",
      "lesson": "sl-12",
      "kind": "word",
-     "text": "Wir fangen um neun Uhr an."
-    },
-    {
-     "id": "91af4629491d",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "um acht Uhr frühstücken"
-    },
-    {
-     "id": "71adf551875c",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "zusammen frühstücken"
-    },
-    {
-     "id": "a784f1647fe8",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "Ich frühstücke um acht Uhr."
-    },
-    {
-     "id": "572ee2024e86",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "Wir frühstücken zusammen."
+     "text": "Am Abend rufe ich Mama an."
     },
     {
      "id": "3013b8d8c03b",
@@ -6714,54 +7080,6 @@
      "text": "Eine Stunde ist nicht viel."
     },
     {
-     "id": "5d62dd18adb6",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "und dann"
-    },
-    {
-     "id": "5e38e722fec3",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "Dann bis morgen!"
-    },
-    {
-     "id": "381f6de37586",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "Dann bin ich müde."
-    },
-    {
-     "id": "fb77feb8425c",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "Ich frühstücke, dann lerne ich."
-    },
-    {
-     "id": "afc93e1130a3",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "gleich danach"
-    },
-    {
-     "id": "3ef04274ccc4",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "und danach"
-    },
-    {
-     "id": "a9e7219f6871",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "Danach koche ich."
-    },
-    {
-     "id": "6237262f1e77",
-     "lesson": "sl-12",
-     "kind": "word",
-     "text": "Und danach?"
-    },
-    {
      "id": "2c8825095179",
      "lesson": "sl-12",
      "kind": "word",
@@ -6786,16 +7104,40 @@
      "text": "Bist du müde?"
     },
     {
+     "id": "2632b69ff27e",
+     "lesson": "sl-12",
+     "kind": "word",
+     "text": "Zeit brauchen"
+    },
+    {
+     "id": "893bf760120f",
+     "lesson": "sl-12",
+     "kind": "word",
+     "text": "Geld brauchen"
+    },
+    {
+     "id": "aff533740593",
+     "lesson": "sl-12",
+     "kind": "word",
+     "text": "Ich brauche Kaffee!"
+    },
+    {
+     "id": "5f00d931279e",
+     "lesson": "sl-12",
+     "kind": "word",
+     "text": "Was brauchst du?"
+    },
+    {
      "id": "35dc00c38091",
      "lesson": "sl-12",
      "kind": "word",
      "text": "Das stimmt nicht!"
     },
     {
-     "id": "df5160626c88",
+     "id": "ab194aff402e",
      "lesson": "sl-12",
      "kind": "word",
-     "text": "noch mal"
+     "text": "Das macht Lena."
     },
     {
      "id": "cf21589f0275",
@@ -6808,12 +7150,6 @@
      "lesson": "sl-12",
      "kind": "card",
      "text": "Um elf Uhr stehe ich auf."
-    },
-    {
-     "id": "7d05d1c66cb4",
-     "lesson": "sl-12",
-     "kind": "card",
-     "text": "Ich räume nie auf."
     },
     {
      "id": "73d38798d7f8",
@@ -6852,18 +7188,6 @@
      "text": "rufe an"
     },
     {
-     "id": "c34bac61a345",
-     "lesson": "sl-12",
-     "kind": "card",
-     "text": "fange um zehn Uhr"
-    },
-    {
-     "id": "9bc79e5191c7",
-     "lesson": "sl-12",
-     "kind": "card",
-     "text": "fange an"
-    },
-    {
      "id": "3a44ce6daf3e",
      "lesson": "sl-12",
      "kind": "card",
@@ -6876,52 +7200,10 @@
      "text": "räume auf"
     },
     {
-     "id": "1ce40198569c",
+     "id": "7d05d1c66cb4",
      "lesson": "sl-12",
-     "kind": "pack",
-     "text": "ausgehen"
-    },
-    {
-     "id": "648f51ac25e9",
-     "lesson": "sl-12",
-     "kind": "pack",
-     "text": "fernsehen"
-    },
-    {
-     "id": "363db580ef39",
-     "lesson": "sl-12",
-     "kind": "pack",
-     "text": "duschen"
-    },
-    {
-     "id": "7f114abd19c6",
-     "lesson": "sl-12",
-     "kind": "pack",
-     "text": "arbeiten"
-    },
-    {
-     "id": "d737e00471ac",
-     "lesson": "sl-12",
-     "kind": "pack",
-     "text": "putzen"
-    },
-    {
-     "id": "53decd9307c3",
-     "lesson": "sl-12",
-     "kind": "pack",
-     "text": "schlafen"
-    },
-    {
-     "id": "70d7a15b733e",
-     "lesson": "sl-12",
-     "kind": "pack",
-     "text": "essen"
-    },
-    {
-     "id": "360dbc508fe5",
-     "lesson": "sl-12",
-     "kind": "pack",
-     "text": "trinken"
+     "kind": "exercise",
+     "text": "Ich räume nie auf."
     },
     {
      "id": "dbce0732633d",
@@ -6966,6 +7248,18 @@
      "text": "Und Tom? Tom steht um elf Uhr auf."
     },
     {
+     "id": "363db580ef39",
+     "lesson": "sl-12",
+     "kind": "word",
+     "text": "duschen"
+    },
+    {
+     "id": "013fe6f933be",
+     "lesson": "sl-12",
+     "kind": "word",
+     "text": "frühstücken"
+    },
+    {
      "id": "c0e6186ad50a",
      "lesson": "sl-12",
      "kind": "word",
@@ -6976,6 +7270,360 @@
      "lesson": "sl-12",
      "kind": "word",
      "text": "die Stunden"
+    },
+    {
+     "id": "3297ab351484",
+     "lesson": "sl-12a",
+     "kind": "line",
+     "text": "Guten Morgen! Ist das Frühstück fertig?"
+    },
+    {
+     "id": "5fe383acac37",
+     "lesson": "sl-12a",
+     "kind": "line",
+     "text": "Kaffee und Milch? Das ist Milchkaffee!"
+    },
+    {
+     "id": "da1e37dd09d1",
+     "lesson": "sl-12a",
+     "kind": "line",
+     "text": "Und wer räumt auf?"
+    },
+    {
+     "id": "73581968f795",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "früh"
+    },
+    {
+     "id": "3f3b38aceb0d",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "machen"
+    },
+    {
+     "id": "da05fe84b544",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "das Frühstück"
+    },
+    {
+     "id": "65575dda2810",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "toll"
+    },
+    {
+     "id": "360dbc508fe5",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "trinken"
+    },
+    {
+     "id": "ffa13df9c6c4",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "der Milchkaffee"
+    },
+    {
+     "id": "22cfd7df6fa6",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "die Kaffeemilch"
+    },
+    {
+     "id": "419a10631aec",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "fertig"
+    },
+    {
+     "id": "9bf02af96179",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "morgen früh"
+    },
+    {
+     "id": "c416f49d1a4e",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Ich stehe früh auf."
+    },
+    {
+     "id": "8c4c8fe2a087",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Es ist noch früh."
+    },
+    {
+     "id": "aea13da60d2c",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Frühstück machen"
+    },
+    {
+     "id": "21e3d03d717c",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Ich mache Kaffee."
+    },
+    {
+     "id": "cd4777f1306f",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Was machst du am Samstag?"
+    },
+    {
+     "id": "6f1ec9955f80",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "ein Ei zum Frühstück"
+    },
+    {
+     "id": "2b802d7d9a20",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Das Frühstück ist um acht."
+    },
+    {
+     "id": "f2ba0d02a576",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Das Frühstück ist lecker."
+    },
+    {
+     "id": "96cc6141161e",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Toll!"
+    },
+    {
+     "id": "ca5b5d46c497",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "sehr toll"
+    },
+    {
+     "id": "3afd4fcc3dcb",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Das Foto ist toll!"
+    },
+    {
+     "id": "891b27543596",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Du kochst toll!"
+    },
+    {
+     "id": "159023350f02",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Kaffee trinken"
+    },
+    {
+     "id": "e3f11ca8682e",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Was trinkst du?"
+    },
+    {
+     "id": "8cd2ea67f04b",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Ich trinke Tee."
+    },
+    {
+     "id": "fe2ea578961f",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Lena trinkt Wasser."
+    },
+    {
+     "id": "4a29fd4afc0c",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "eine Tasse Milchkaffee"
+    },
+    {
+     "id": "2d5b2c30fa6a",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Ich möchte einen Milchkaffee."
+    },
+    {
+     "id": "6701b4b80a6e",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Der Milchkaffee ist gut."
+    },
+    {
+     "id": "64aaa77b62ec",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Kaffee mit Kaffeemilch"
+    },
+    {
+     "id": "f4add8c3fd0f",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Die Kaffeemilch ist im Kühlschrank."
+    },
+    {
+     "id": "1a1bec1d39ea",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Ist noch Kaffeemilch da?"
+    },
+    {
+     "id": "2d966de1d511",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Ich bin fertig."
+    },
+    {
+     "id": "9d519dcca16b",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "noch nicht fertig"
+    },
+    {
+     "id": "a227d73be4c9",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Bist du fertig?"
+    },
+    {
+     "id": "8841750d256a",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Der Kaffee ist fertig."
+    },
+    {
+     "id": "24ea23068b56",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Klar!"
+    },
+    {
+     "id": "ece296f12cd8",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Ja, und?"
+    },
+    {
+     "id": "540e7ab71d45",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "Kommst du mit?"
+    },
+    {
+     "id": "8168b0803ec1",
+     "lesson": "sl-12a",
+     "kind": "card",
+     "text": "Kaufst du ein?"
+    },
+    {
+     "id": "d6ade5205661",
+     "lesson": "sl-12a",
+     "kind": "card",
+     "text": "Wann steht Lena auf?"
+    },
+    {
+     "id": "d221a9bcee74",
+     "lesson": "sl-12a",
+     "kind": "card",
+     "text": "du stehst auf, sie steht auf"
+    },
+    {
+     "id": "78f7bd4b74a6",
+     "lesson": "sl-12a",
+     "kind": "card",
+     "text": "Stehst du früh auf?"
+    },
+    {
+     "id": "9f6f3ea15f0c",
+     "lesson": "sl-12a",
+     "kind": "card",
+     "text": "Ich stehe um sieben auf."
+    },
+    {
+     "id": "c305f00d0133",
+     "lesson": "sl-12a",
+     "kind": "card",
+     "text": "Milchkaffee ist Kaffee."
+    },
+    {
+     "id": "7ce9fa7348d4",
+     "lesson": "sl-12a",
+     "kind": "card",
+     "text": "Das ist Milchkaffee!"
+    },
+    {
+     "id": "2beea5e67218",
+     "lesson": "sl-12a",
+     "kind": "pack",
+     "text": "mitkommen"
+    },
+    {
+     "id": "1ce40198569c",
+     "lesson": "sl-12a",
+     "kind": "pack",
+     "text": "ausgehen"
+    },
+    {
+     "id": "648f51ac25e9",
+     "lesson": "sl-12a",
+     "kind": "pack",
+     "text": "fernsehen"
+    },
+    {
+     "id": "4486b286ef21",
+     "lesson": "sl-12a",
+     "kind": "pack",
+     "text": "anfangen"
+    },
+    {
+     "id": "7f114abd19c6",
+     "lesson": "sl-12a",
+     "kind": "pack",
+     "text": "arbeiten"
+    },
+    {
+     "id": "d737e00471ac",
+     "lesson": "sl-12a",
+     "kind": "pack",
+     "text": "putzen"
+    },
+    {
+     "id": "63d5c0a934fc",
+     "lesson": "sl-12a",
+     "kind": "exercise",
+     "text": "Wer räumt auf?"
+    },
+    {
+     "id": "f596cdb7c6ff",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "die Bäckerei"
+    },
+    {
+     "id": "909f9de7b90a",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "das Käsebrot"
+    },
+    {
+     "id": "8749091e6b40",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "der Apfelkuchen"
+    },
+    {
+     "id": "d1e64df9e2e0",
+     "lesson": "sl-12a",
+     "kind": "word",
+     "text": "der Apfelsaft"
     },
     {
      "id": "1331690d909e",
@@ -6990,10 +7638,22 @@
      "text": "leise"
     },
     {
-     "id": "2d802e88fb07",
+     "id": "f8b32510ec9d",
      "lesson": "sl-13",
      "kind": "word",
-     "text": "lesen"
+     "text": "nachts"
+    },
+    {
+     "id": "70d7a15b733e",
+     "lesson": "sl-13",
+     "kind": "word",
+     "text": "essen"
+    },
+    {
+     "id": "53decd9307c3",
+     "lesson": "sl-13",
+     "kind": "word",
+     "text": "schlafen"
     },
     {
      "id": "50b4b19ac35b",
@@ -7002,22 +7662,16 @@
      "text": "laut"
     },
     {
-     "id": "f12d7bcf595d",
+     "id": "2d802e88fb07",
      "lesson": "sl-13",
      "kind": "word",
-     "text": "sprechen"
+     "text": "lesen"
     },
     {
      "id": "65fd60347988",
      "lesson": "sl-13",
      "kind": "word",
      "text": "die Ruhe"
-    },
-    {
-     "id": "f8b32510ec9d",
-     "lesson": "sl-13",
-     "kind": "word",
-     "text": "nachts"
     },
     {
      "id": "670d2260e151",
@@ -7090,30 +7744,6 @@
      "lesson": "sl-13",
      "kind": "word",
      "text": "Liest du?"
-    },
-    {
-     "id": "bef591066544",
-     "lesson": "sl-13",
-     "kind": "word",
-     "text": "laut sprechen"
-    },
-    {
-     "id": "619f29a0ef1c",
-     "lesson": "sl-13",
-     "kind": "word",
-     "text": "Deutsch sprechen"
-    },
-    {
-     "id": "3a7a1169ca0f",
-     "lesson": "sl-13",
-     "kind": "word",
-     "text": "Sprechen Sie Deutsch?"
-    },
-    {
-     "id": "40e002d91558",
-     "lesson": "sl-13",
-     "kind": "word",
-     "text": "Tom spricht laut."
     },
     {
      "id": "d395e798b82c",
@@ -7242,12 +7872,6 @@
      "text": "Gute Nacht!"
     },
     {
-     "id": "ffae8bdbf4fb",
-     "lesson": "sl-13",
-     "kind": "card",
-     "text": "Frau Vogel schläft um zehn."
-    },
-    {
      "id": "676989378c73",
      "lesson": "sl-13",
      "kind": "card",
@@ -7266,58 +7890,46 @@
      "text": "Käse"
     },
     {
-     "id": "fda60f8c68b3",
+     "id": "0582bb4b884b",
      "lesson": "sl-13",
      "kind": "card",
-     "text": "Ich schlafe nie vor zwei."
+     "text": "Ich schlafe. Er schläft."
     },
     {
-     "id": "5acde704fc4a",
+     "id": "0eac1567c767",
      "lesson": "sl-13",
      "kind": "card",
-     "text": "schlafen schläfst"
+     "text": "Lin isst auch."
     },
     {
-     "id": "364a01cbec9b",
+     "id": "c10ead880c21",
      "lesson": "sl-13",
      "kind": "card",
-     "text": "schlafen schläft"
+     "text": "Du liest?"
     },
     {
-     "id": "9e09148bd4ad",
+     "id": "ff468362943a",
      "lesson": "sl-13",
      "kind": "card",
-     "text": "essen isst"
+     "text": "ich schlafe"
     },
     {
-     "id": "567e0ec2ac49",
+     "id": "43aa5adcc09c",
      "lesson": "sl-13",
      "kind": "card",
-     "text": "sprechen sprichst"
+     "text": "ich esse"
     },
     {
-     "id": "bbcc8eaae6d5",
+     "id": "dae7d53eaa27",
      "lesson": "sl-13",
      "kind": "card",
-     "text": "sprechen spricht"
+     "text": "ich lese"
     },
     {
-     "id": "f381ab3ba4e6",
+     "id": "9ae590733ed6",
      "lesson": "sl-13",
      "kind": "card",
-     "text": "lesen liest"
-    },
-    {
-     "id": "2017478fa2bc",
-     "lesson": "sl-13",
-     "kind": "card",
-     "text": "sie schläft"
-    },
-    {
-     "id": "8817f35baf6a",
-     "lesson": "sl-13",
-     "kind": "card",
-     "text": "du liest"
+     "text": "du schläfst"
     },
     {
      "id": "de123903c1d6",
@@ -7326,16 +7938,118 @@
      "text": "du isst"
     },
     {
-     "id": "6c44eb7e38f0",
+     "id": "8817f35baf6a",
      "lesson": "sl-13",
      "kind": "card",
-     "text": "du sprichst"
+     "text": "du liest"
+    },
+    {
+     "id": "8ea99be372ca",
+     "lesson": "sl-13",
+     "kind": "card",
+     "text": "er schläft"
+    },
+    {
+     "id": "edd41197a0ab",
+     "lesson": "sl-13",
+     "kind": "card",
+     "text": "er isst"
+    },
+    {
+     "id": "86ed83868021",
+     "lesson": "sl-13",
+     "kind": "card",
+     "text": "er liest"
+    },
+    {
+     "id": "21f558428ba0",
+     "lesson": "sl-13",
+     "kind": "card",
+     "text": "wir schlafen"
+    },
+    {
+     "id": "2b599bbbdca7",
+     "lesson": "sl-13",
+     "kind": "card",
+     "text": "wir essen"
+    },
+    {
+     "id": "c523039eb4f0",
+     "lesson": "sl-13",
+     "kind": "card",
+     "text": "wir lesen"
     },
     {
      "id": "df88a5cd50db",
      "lesson": "sl-13",
      "kind": "card",
      "text": "Liest du oder schläfst du?"
+    },
+    {
+     "id": "4aa0b99a2e17",
+     "lesson": "sl-13",
+     "kind": "card",
+     "text": "schlafen, er schläft"
+    },
+    {
+     "id": "476aed4a6412",
+     "lesson": "sl-13",
+     "kind": "card",
+     "text": "er schläft, du schläfst"
+    },
+    {
+     "id": "8e5d5ccb548f",
+     "lesson": "sl-13",
+     "kind": "card",
+     "text": "du isst, er isst"
+    },
+    {
+     "id": "256a955ce091",
+     "lesson": "sl-13",
+     "kind": "pack",
+     "text": "fahren, er fährt"
+    },
+    {
+     "id": "5dc33acf4448",
+     "lesson": "sl-13",
+     "kind": "pack",
+     "text": "anfangen, er fängt an"
+    },
+    {
+     "id": "4fa248a4e249",
+     "lesson": "sl-13",
+     "kind": "pack",
+     "text": "essen, er isst"
+    },
+    {
+     "id": "a38a5cb341a6",
+     "lesson": "sl-13",
+     "kind": "pack",
+     "text": "sprechen, er spricht"
+    },
+    {
+     "id": "b0b217e44701",
+     "lesson": "sl-13",
+     "kind": "pack",
+     "text": "lesen, er liest"
+    },
+    {
+     "id": "f9aa80c2af2d",
+     "lesson": "sl-13",
+     "kind": "pack",
+     "text": "sehen, er sieht"
+    },
+    {
+     "id": "5c949f2a308a",
+     "lesson": "sl-13",
+     "kind": "pack",
+     "text": "fernsehen, er sieht fern"
+    },
+    {
+     "id": "9eb538d120de",
+     "lesson": "sl-13",
+     "kind": "exercise",
+     "text": "Sie schläft schon."
     },
     {
      "id": "5e64f01d4071",
@@ -7482,6 +8196,12 @@
      "text": "du hast"
     },
     {
+     "id": "49824d394c8c",
+     "lesson": "unit-3",
+     "kind": "card",
+     "text": "wir haben"
+    },
+    {
      "id": "9744af5c82f2",
      "lesson": "unit-3",
      "kind": "card",
@@ -7560,28 +8280,10 @@
      "text": "Und ihr esst nachts. Das ist laut!"
     },
     {
-     "id": "ff468362943a",
-     "lesson": "unit-4",
-     "kind": "card",
-     "text": "ich schlafe"
-    },
-    {
-     "id": "43aa5adcc09c",
-     "lesson": "unit-4",
-     "kind": "card",
-     "text": "ich esse"
-    },
-    {
      "id": "3b92fc3c8c7b",
      "lesson": "unit-4",
      "kind": "card",
      "text": "ich stehe"
-    },
-    {
-     "id": "9ae590733ed6",
-     "lesson": "unit-4",
-     "kind": "card",
-     "text": "du schläfst"
     },
     {
      "id": "88f0477db3aa",
@@ -7590,34 +8292,10 @@
      "text": "du stehst"
     },
     {
-     "id": "8ea99be372ca",
-     "lesson": "unit-4",
-     "kind": "card",
-     "text": "er schläft"
-    },
-    {
-     "id": "edd41197a0ab",
-     "lesson": "unit-4",
-     "kind": "card",
-     "text": "er isst"
-    },
-    {
      "id": "01e7437f5990",
      "lesson": "unit-4",
      "kind": "card",
      "text": "er steht"
-    },
-    {
-     "id": "21f558428ba0",
-     "lesson": "unit-4",
-     "kind": "card",
-     "text": "wir schlafen"
-    },
-    {
-     "id": "2b599bbbdca7",
-     "lesson": "unit-4",
-     "kind": "card",
-     "text": "wir essen"
     },
     {
      "id": "f713b192f058",
@@ -7662,40 +8340,76 @@
      "text": "sie stehen"
     },
     {
-     "id": "7256b85122f6",
+     "id": "2a29a54f2667",
      "lesson": "unit-4",
      "kind": "card",
-     "text": "ich stehe … auf"
+     "text": "ich spüle"
     },
     {
-     "id": "537a87f55a6f",
+     "id": "5edbe8937bc7",
      "lesson": "unit-4",
      "kind": "card",
-     "text": "du stehst … auf"
+     "text": "ich stehe auf"
     },
     {
-     "id": "2e80b8940467",
+     "id": "a823d0eef179",
      "lesson": "unit-4",
      "kind": "card",
-     "text": "er steht … auf"
+     "text": "du spülst"
     },
     {
-     "id": "1f1c6d890986",
+     "id": "0f7c8b445e6a",
      "lesson": "unit-4",
      "kind": "card",
-     "text": "wir stehen … auf"
+     "text": "du stehst auf"
     },
     {
-     "id": "545fcc746bad",
+     "id": "873658d3ff65",
      "lesson": "unit-4",
      "kind": "card",
-     "text": "ihr steht … auf"
+     "text": "er spült"
     },
     {
-     "id": "0cd82365f405",
+     "id": "dcf4e353db89",
      "lesson": "unit-4",
      "kind": "card",
-     "text": "sie stehen … auf"
+     "text": "er steht auf"
+    },
+    {
+     "id": "bd48b2568bca",
+     "lesson": "unit-4",
+     "kind": "card",
+     "text": "wir spülen"
+    },
+    {
+     "id": "75203cbc103d",
+     "lesson": "unit-4",
+     "kind": "card",
+     "text": "wir stehen auf"
+    },
+    {
+     "id": "a8366c3d204a",
+     "lesson": "unit-4",
+     "kind": "card",
+     "text": "ihr spült"
+    },
+    {
+     "id": "553f18d7eda4",
+     "lesson": "unit-4",
+     "kind": "card",
+     "text": "ihr steht auf"
+    },
+    {
+     "id": "b013c08a848b",
+     "lesson": "unit-4",
+     "kind": "card",
+     "text": "sie spülen"
+    },
+    {
+     "id": "d95b1c7cc934",
+     "lesson": "unit-4",
+     "kind": "card",
+     "text": "sie stehen auf"
     },
     {
      "id": "3e6f99ee7547",
@@ -7704,46 +8418,40 @@
      "text": "Am Sonntag stehen wir um neun Uhr auf."
     },
     {
-     "id": "e2bac39b5360",
-     "lesson": "unit-4",
-     "kind": "exercise",
-     "text": "Tee"
-    },
-    {
-     "id": "208062583fae",
+     "id": "407dcfda3574",
      "lesson": "unit-4",
      "kind": "line",
-     "text": "Hallo Lin! Morgen ist Montag. Ich habe Prüfung."
+     "text": "Hallo, ihr zwei! Morgen ist Dienstag."
     },
     {
-     "id": "448821a00e4e",
+     "id": "0ba3e229e06e",
      "lesson": "unit-4",
      "kind": "line",
-     "text": "Um sechs Uhr stehe ich auf. Um halb acht kommt der Bus."
+     "text": "Um sieben Uhr stehe ich auf. Um Viertel nach acht kommt der Bus."
     },
     {
-     "id": "10df9c70ad5f",
+     "id": "b4297951200d",
      "lesson": "unit-4",
      "kind": "line",
-     "text": "Um zwei Uhr bin ich zurück. Dann kaufe ich ein."
+     "text": "Von neun bis zwölf bin ich in der Uni."
     },
     {
-     "id": "0db014fba63d",
+     "id": "918e022eb544",
      "lesson": "unit-4",
      "kind": "line",
-     "text": "Am Abend koche ich für die WG. Und Tom? Tom räumt auf."
+     "text": "Am Nachmittag kaufe ich ein. Am Abend koche ich."
     },
     {
-     "id": "c87fb9c7bb51",
+     "id": "d9b5080db1c1",
      "lesson": "unit-4",
-     "kind": "cue",
-     "text": "Was macht Tom nachts?"
+     "kind": "line",
+     "text": "Tom, wann räumst du auf?"
     }
    ]
   },
   "Tom": {
    "voice": "Dylan Carter",
-   "chars": 2697,
+   "chars": 2949,
    "items": [
     {
      "id": "0a5fe7af989a",
@@ -8088,6 +8796,36 @@
      "text": "Zwanzig Euro! Ist das teuer?"
     },
     {
+     "id": "4d74faa5aa86",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Nein, am Freitag koche ich."
+    },
+    {
+     "id": "fec49cfc9ba5",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Am Samstag lerne ich. Von zwei bis drei!"
+    },
+    {
+     "id": "1635a2e54053",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Nein. Im Mai!"
+    },
+    {
+     "id": "4632573461a1",
+     "lesson": "sl-11a",
+     "kind": "line",
+     "text": "Na gut."
+    },
+    {
+     "id": "08c9de3791f0",
+     "lesson": "sl-11a",
+     "kind": "cue",
+     "text": "Wann kommt deine Familie?"
+    },
+    {
      "id": "50cde33da905",
      "lesson": "sl-11",
      "kind": "line",
@@ -8106,16 +8844,16 @@
      "text": "Richtig. Heute haben wir Zeit."
     },
     {
-     "id": "d5312b0b8c72",
-     "lesson": "sl-11",
-     "kind": "exercise",
-     "text": "Es ist Viertel nach acht."
-    },
-    {
      "id": "173a2278ea80",
      "lesson": "sl-11",
      "kind": "exercise",
      "text": "Es ist halb zehn."
+    },
+    {
+     "id": "07515c9b0fc7",
+     "lesson": "sl-11",
+     "kind": "exercise",
+     "text": "Es ist zehn nach acht."
     },
     {
      "id": "3fef2b96f026",
@@ -8142,10 +8880,10 @@
      "text": "Um elf Uhr stehe ich auf."
     },
     {
-     "id": "afc5a6940051",
+     "id": "3f421826d830",
      "lesson": "sl-12",
      "kind": "line",
-     "text": "Dann frühstücke ich: Kaffee und zwei Brötchen."
+     "text": "Dann koche ich Kaffee."
     },
     {
      "id": "916631d8c74b",
@@ -8154,10 +8892,10 @@
      "text": "Um zwei Uhr kaufe ich ein."
     },
     {
-     "id": "363c82bc295f",
+     "id": "57799c4705d2",
      "lesson": "sl-12",
      "kind": "line",
-     "text": "Danach koche ich für die WG."
+     "text": "Am Nachmittag koche ich für die WG."
     },
     {
      "id": "77bbb41a6308",
@@ -8172,22 +8910,16 @@
      "text": "Am Abend rufe ich Mama an."
     },
     {
-     "id": "e41e9be066ac",
+     "id": "7ebfa335a764",
      "lesson": "sl-12",
      "kind": "line",
-     "text": "Um zehn Uhr fange ich an: Ich lerne."
+     "text": "Um zehn Uhr lerne ich. Eine Stunde!"
     },
     {
-     "id": "8c067c5db315",
+     "id": "7fe6f98d325d",
      "lesson": "sl-12",
      "kind": "line",
-     "text": "Eine Stunde! Dann bin ich müde."
-    },
-    {
-     "id": "b34e1beccb02",
-     "lesson": "sl-12",
-     "kind": "line",
-     "text": "Um zwölf Uhr koche ich noch mal."
+     "text": "Dann bin ich müde."
     },
     {
      "id": "c9d24096e879",
@@ -8196,46 +8928,70 @@
      "text": "Philosophie braucht Zeit."
     },
     {
-     "id": "76f57abcae7e",
-     "lesson": "sl-12",
-     "kind": "exercise",
-     "text": "Um zehn Uhr fange ich an."
-    },
-    {
-     "id": "7fe6f98d325d",
-     "lesson": "sl-12",
-     "kind": "exercise",
-     "text": "Dann bin ich müde."
-    },
-    {
      "id": "799bafd0cc48",
      "lesson": "sl-12",
      "kind": "cue",
      "text": "Kaufst du heute ein?"
     },
     {
-     "id": "788c296f87fd",
-     "lesson": "sl-13",
+     "id": "81d5aea00b63",
+     "lesson": "sl-12a",
      "kind": "line",
-     "text": "Ja, ich esse spät. Ich schlafe nie vor zwei."
+     "text": "Nein, nur heute. Lena hat Prüfung. Ich mache Frühstück."
     },
     {
-     "id": "d315ec619c72",
-     "lesson": "sl-13",
+     "id": "19b38b658c2d",
+     "lesson": "sl-12a",
      "kind": "line",
-     "text": "Lin, liest du wirklich?"
+     "text": "Um sieben. Sie trinkt immer Milchkaffee. Kaufst du ein?"
     },
     {
-     "id": "651408cd1166",
-     "lesson": "sl-13",
+     "id": "6a61ac6fece2",
+     "lesson": "sl-12a",
      "kind": "line",
-     "text": "Ich rufe Mama an. Sie schläft auch nie vor zwei!"
+     "text": "Moment mal. Das ist Kaffeemilch!"
     },
     {
-     "id": "94508335fb7f",
-     "lesson": "sl-13",
+     "id": "f3871845a83b",
+     "lesson": "sl-12a",
+     "kind": "line",
+     "text": "Kaffeemilch ist Milch. Milchkaffee ist Kaffee!"
+    },
+    {
+     "id": "fa4b6dc34e45",
+     "lesson": "sl-12a",
+     "kind": "line",
+     "text": "Ja. Aber wir haben nur Kaffee und Kaffeemilch."
+    },
+    {
+     "id": "3b239426a03e",
+     "lesson": "sl-12a",
+     "kind": "line",
+     "text": "Äh, ich bin müde."
+    },
+    {
+     "id": "c03479e14a8f",
+     "lesson": "sl-12a",
      "kind": "cue",
-     "text": "Liest du?"
+     "text": "Das ist Kaffeemilch!"
+    },
+    {
+     "id": "594fbeb5053e",
+     "lesson": "sl-13",
+     "kind": "line",
+     "text": "Ja, ich esse immer spät. Lin isst auch!"
+    },
+    {
+     "id": "715ffca338b9",
+     "lesson": "sl-13",
+     "kind": "line",
+     "text": "Ja, Lena schläft schon."
+    },
+    {
+     "id": "6305098a5fee",
+     "lesson": "sl-13",
+     "kind": "line",
+     "text": "Du liest? Du isst!"
     },
     {
      "id": "a5e4b74455ff",
@@ -8316,16 +9072,28 @@
      "text": "Wir? Wir schlafen. Am Sonntag stehen wir nie auf!"
     },
     {
+     "id": "e01847e1c7ee",
+     "lesson": "unit-4",
+     "kind": "line",
+     "text": "Im Mai!"
+    },
+    {
      "id": "93698f7f2020",
      "lesson": "unit-4",
      "kind": "cue",
      "text": "Wann stehst du auf?"
+    },
+    {
+     "id": "0caa2ff0e30f",
+     "lesson": "unit-4",
+     "kind": "cue",
+     "text": "Was macht Lena?"
     }
    ]
   },
   "Krause": {
    "voice": "Erich Steiner",
-   "chars": 1482,
+   "chars": 1664,
    "items": [
     {
      "id": "fbfce9554286",
@@ -8490,6 +9258,36 @@
      "text": "Krause"
     },
     {
+     "id": "1d0b460a4e90",
+     "lesson": "sl-11a",
+     "kind": "exercise",
+     "text": "Von acht bis zwölf Uhr."
+    },
+    {
+     "id": "399fd47989d9",
+     "lesson": "sl-11a",
+     "kind": "reading",
+     "text": "Das Büro: Montag bis Freitag, von acht bis zwölf Uhr."
+    },
+    {
+     "id": "3f7988d2f0ee",
+     "lesson": "sl-11a",
+     "kind": "reading",
+     "text": "Am Mittwoch auch von vierzehn bis sechzehn Uhr."
+    },
+    {
+     "id": "ba4b18b04fd9",
+     "lesson": "sl-11a",
+     "kind": "reading",
+     "text": "Am Wochenende ist das Büro zu."
+    },
+    {
+     "id": "c9480fd4029e",
+     "lesson": "sl-11a",
+     "kind": "reading",
+     "text": "Im Mai habe ich Urlaub!"
+    },
+    {
      "id": "33456d41d6aa",
      "lesson": "sl-13",
      "kind": "line",
@@ -8502,40 +9300,34 @@
      "text": "Herr Becker! Sie kochen um zwölf Uhr nachts!"
     },
     {
-     "id": "8cb2040b85dc",
+     "id": "6dfb631dba13",
      "lesson": "sl-13",
      "kind": "line",
-     "text": "Frau Vogel schläft um zehn."
+     "text": "Und Frau Vogel? Schläft sie?"
     },
     {
-     "id": "f226f5fb17ff",
+     "id": "d8aeca665860",
      "lesson": "sl-13",
      "kind": "line",
-     "text": "Sie lesen. Leise. Sehr gut!"
+     "text": "Und Sie sind laut!"
     },
     {
-     "id": "9b7e3a1c1c64",
+     "id": "14e8d1af2b67",
      "lesson": "sl-13",
      "kind": "line",
-     "text": "Herr Becker, nachts ist Ruhe."
+     "text": "Herr Becker, nachts ist Ruhe!"
     },
     {
-     "id": "e86334a9d505",
+     "id": "20fb4e1f613b",
      "lesson": "sl-13",
      "kind": "line",
-     "text": "Äh … Gute Nacht!"
+     "text": "Äh, gute Nacht!"
     },
     {
-     "id": "4caf8021071d",
-     "lesson": "sl-13",
-     "kind": "exercise",
-     "text": "Ruhezeit: von 22 bis 7 Uhr."
-    },
-    {
-     "id": "9f3e9c1fb7d1",
+     "id": "cc8be62bb1d6",
      "lesson": "sl-13",
      "kind": "cue",
-     "text": "Schlafen Sie um zehn?"
+     "text": "Schlafen Sie schon?"
     },
     {
      "id": "e14892a27010",
@@ -8638,12 +9430,18 @@
      "lesson": "unit-3",
      "kind": "line",
      "text": "Kein Problem. Mein Bruder verkauft Bremsen."
+    },
+    {
+     "id": "c14eb1a4204d",
+     "lesson": "unit-4",
+     "kind": "exercise",
+     "text": "Ruhezeit: von zweiundzwanzig bis sieben Uhr."
     }
    ]
   },
   "Verk": {
    "voice": "Petra",
-   "chars": 918,
+   "chars": 1108,
    "items": [
     {
      "id": "bf1fd8b83d7c",
@@ -8812,6 +9610,42 @@
      "lesson": "sl-09",
      "kind": "reading",
      "text": "Liebe Grüße, Mama"
+    },
+    {
+     "id": "a0fcac760bdf",
+     "lesson": "sl-12a",
+     "kind": "reading",
+     "text": "Frühstück in der Bäckerei"
+    },
+    {
+     "id": "7346fc32f65e",
+     "lesson": "sl-12a",
+     "kind": "reading",
+     "text": "Montag bis Freitag, von sieben bis elf Uhr."
+    },
+    {
+     "id": "69a3631d51a6",
+     "lesson": "sl-12a",
+     "kind": "reading",
+     "text": "Käsebrot und Kaffee: fünf Euro."
+    },
+    {
+     "id": "b67bad526911",
+     "lesson": "sl-12a",
+     "kind": "reading",
+     "text": "Apfelkuchen: zwei Euro achtzig."
+    },
+    {
+     "id": "4ad9c82ba2a9",
+     "lesson": "sl-12a",
+     "kind": "reading",
+     "text": "Milchkaffee: drei Euro zwanzig."
+    },
+    {
+     "id": "8ab73c29e7fd",
+     "lesson": "sl-12a",
+     "kind": "reading",
+     "text": "Apfelsaft: zwei Euro fünfzig."
     },
     {
      "id": "18d1869f18e2",

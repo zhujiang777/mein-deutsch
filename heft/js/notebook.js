@@ -30,7 +30,7 @@ const scene = (n, suffix = '') => {
   return suffix ? [...s.matchAll(/ id="([^"]+)"/g)].reduce((t, [, id]) => t.replaceAll(`"${id}"`, `"${id}${suffix}"`).replaceAll(`#${id})`, `#${id}${suffix})`).replaceAll(`"#${id}"`, `"#${id}${suffix}"`), s) : s;
 };
 // 地图上每个单元一幅画：写好的单元用自己某一课的封面，没写的先借一张贴纸（写到时换）
-const UNIT_SCENE = { 1: 1, 2: 5, 3: 8, 4: 12 }, UNIT_PIC = { 5: 'zeit', 6: 'bus', 7: 'haus', 8: 'topf', 9: 'hand', 10: 'kalender', 11: 'foto', 12: 'uni' };
+const UNIT_SCENE = { 1: 1, 2: 5, 3: 8, 4: 13 }, UNIT_PIC = { 5: 'zeit', 6: 'bus', 7: 'haus', 8: 'topf', 9: 'hand', 10: 'kalender', 11: 'foto', 12: 'uni' };
 const unitArt = u => UNIT_SCENE[u.n] ? scene(UNIT_SCENE[u.n]) : picOf(UNIT_PIC[u.n]);
 const left = (done, all) => done >= all ? `${all} 课都学了` : done ? `学了 ${done} 课，还剩 ${all - done} 课` : `${all} 课，还没学`;
 const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="md-hl word">$1</span>');

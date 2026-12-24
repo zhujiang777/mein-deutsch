@@ -100,6 +100,8 @@
 .p34.pv .kk{flex:none;height:var(--wordcard);min-height:0;margin-top:0}
 .p34.pv .kk>.md-key{position:absolute;left:0;right:0;bottom:16px;margin:auto}.p34.pv .kk.front{padding-bottom:64px}
 .p34.pv .kk .pc.xl{width:128px}
+/* 有复数那一行的卡，贴纸收小一点，不然喇叭会压住复数（矮屏本来就小，不用收） */
+@container phone (min-height:681px){.p34.pv .kk:has(.pl){gap:7px}.p34.pv .kk:has(.pl) .pc.xl{width:106px}}
 .p34 .pvs{margin-top:0;padding-top:22px}
 .hf-door{margin:0 auto}
 
