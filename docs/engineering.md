@@ -35,6 +35,7 @@
 | `js/` | 录音和发音评分（应用共用） |
 | `audio/story/` | 录音文件和清单 `manifest.json` |
 | `tools/voice-script.mjs`、`tools/gen_story_audio.py` | 生成配音清单、批量录音 |
+| `tools/check_voice.py`、`tools/voice_review.py` | 机器查读音、做给人听的试听页；结论在 `tools/voice-check.json` |
 | `tests/` | `npm test`。`story-lesson.test.mjs` 查内容硬规则，`heft.test.mjs` 查流程和进度 |
 | `lab/` | 原型、草稿、设计记录。**不进仓库** |
 
@@ -110,7 +111,14 @@ const { checkBook } = await import('/tools/layout-check.js'); await checkBook();
 
 - 一人一声，声音名字写在 `data/story-lessons.js` 的 `STORY_CAST`；念单词用 `WORD_VOICE` 那个角色的声音。
 - 改了任何要念的德语：`node tools/voice-script.mjs`，再 `python3 tools/gen_story_audio.py`（只补缺的；`--dry` 先看条数和额度，`--redo <id>` 重录一条，`--role <角色>` 重录一个角色）。
-- 录完跑一次 `python3 tools/level_audio.py`：把每条录音调到一样响（不重新压缩，音质和大小不变）。
+- 录完跑一次 `python3 tools/level_audio.py --only <新录的 id>`：把录音调到一样响（不重新压缩，音质和大小不变）。
+- **单个词和整句用两个模型**：整句的模型不能指定语言，单念一个 `was` 会读成英语（2026-12-24 查出 23 个词错 9 个）。单个词改用能指定德语的模型，工具会自动分。
+- 还读错的，把要念的字和音标写进 `tools/voice-fixes.json`（如 `"Jott": "/jɔt/"`），再 `--redo <id>`。界面上的字不变。
+- **录完必须查读音**，否则 `npm test` 不过：
+  1. `python3 tools/check_voice.py`：本机语音识别听一遍新录的，标出可疑的。它只负责挑，不能证明没问题。
+  2. `python3 tools/voice_review.py`：把没人听过的单个词和可疑的做成试听页 `lab/voice-review/index.html`，给作者听。
+  3. 作者把结果粘贴回来，存成文件，`python3 tools/voice_review.py --apply <文件>`。录音一重录，旧结论自动作废。
+- 识别工具装在项目外 `~/.local/share/mein-deutsch/voice-check/`：`venv/`（Python 3.12，装 `mlx-whisper`，不用装 `torch`）和 `model/`（Hugging Face 的 `mlx-community/whisper-large-v3-turbo`，约 1.6 GB）。只能在 Apple 芯片的 Mac 上跑，录音不上传。
 - **密钥只在本机的一个文件里，不进仓库，也不出现在对话里。** 评分服务的访问码和 Azure 的密钥同样只由作者自己填。
 - 新角色的声音从作者声音库里现成的德语声音里挑，名字要和库里一致。
 

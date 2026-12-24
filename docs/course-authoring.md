@@ -77,7 +77,7 @@
 
 ## 改完内容后
 
-1. 改了德语文本：`node tools/voice-script.mjs` → `python3 tools/gen_story_audio.py`（只补缺的录音）；生成后人工抽听
+1. 改了德语文本：`node tools/voice-script.mjs` → `python3 tools/gen_story_audio.py`（只补缺的录音）→ 调音量、查读音（见 `engineering.md`「录音」）；单个词要作者逐条听过
 2. `npm test` 必须全绿
 
 ## 一课从草稿到上线（2026-11-16 定，第 5–7 课就是这么做的）
@@ -89,7 +89,7 @@
 3. **自查，再给作者审**：过一遍下面的“内容自查清单”。作者点头之前不进数据、不录音。
 4. **做进数据**：每条讲解起一个 `key`，并填 `NOTES`、`NOTE_LINKS`、`TESTS`（手帐的知识网和「常错」用，见 `docs/schema.md`）。`data/story-lessons.js` 里加课、加 `WORD_MORE`、加进 `STORY_LESSONS`；单元最后一课之后加 `STORY_UNIT_SUMMARIES`。`tests/heft.test.mjs` 里的课程顺序要跟着加。
 5. **要画**：每课 5–6 张预习贴纸、1 张首页封面场景；有新角色再加头像。做法见 `docs/design.md`。画没到之前可以先往下做（没有贴纸的词会自动用无图版式）。
-6. **录音**：`node tools/voice-script.mjs` → `python3 tools/gen_story_audio.py --dry` 看条数和额度 → 去掉 `--dry` 生成。一课约 90–110 条、1800–2000 额度。
+6. **录音**：`node tools/voice-script.mjs` → `python3 tools/gen_story_audio.py --dry` 看条数和额度 → 去掉 `--dry` 生成 → 调音量 → 机器查读音 → 作者听试听页（步骤见 `engineering.md`「录音」）。一课约 90–110 条、1800–2000 额度。
 7. **测试**：`npm test` 全绿（含“先教后考”“每条要念的字都有录音”）。
 8. **本机看**：先跑排版检查（`docs/engineering.md`），412 和 360 宽都要 0 处问题；再按手机宽度看这几屏——首页封面、人物介绍、一张预习词、语法小空 / 整张表 / 规则、词包每一组、带字幕听（挑最长的一句）、第 1 天完成页、第 2 天第一屏、单元总表、小测结果页。
 9. **上线**：见 `docs/engineering.md` 的发布步骤。**提交和推送都要作者说了才做。**
