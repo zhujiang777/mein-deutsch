@@ -3,7 +3,7 @@
  "voices": {
   "Lin": {
    "voice": "Jonas Falk",
-   "chars": 3668,
+   "chars": 4395,
    "items": [
     {
      "id": "34be9a178f61",
@@ -858,6 +858,138 @@
      "text": "Bitte leise!"
     },
     {
+     "id": "652736dd0c44",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Ich? Ich lese gern."
+    },
+    {
+     "id": "cd0a5ca9b2e1",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Schere. Oh nein!"
+    },
+    {
+     "id": "81cbf42a2703",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Na gut. Dann höre ich Musik. Laut!"
+    },
+    {
+     "id": "db2365928664",
+     "lesson": "sl-14",
+     "kind": "model",
+     "text": "Ich lese gern."
+    },
+    {
+     "id": "378abdfc0239",
+     "lesson": "sl-14",
+     "kind": "model",
+     "text": "Nein, ich koche lieber."
+    },
+    {
+     "id": "5a3637b0a27c",
+     "lesson": "sl-14",
+     "kind": "model",
+     "text": "Hörst du gern Musik?"
+    },
+    {
+     "id": "191f31b4dc7b",
+     "lesson": "sl-14",
+     "kind": "model",
+     "text": "Ich koche gern."
+    },
+    {
+     "id": "4110a6dd348b",
+     "lesson": "sl-14",
+     "kind": "model",
+     "text": "Ich spüle nicht gern."
+    },
+    {
+     "id": "0a64944c9d72",
+     "lesson": "sl-14",
+     "kind": "model",
+     "text": "Was machst du gern?"
+    },
+    {
+     "id": "744bc06f4c29",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Lena, möchtest du ins Kino gehen?"
+    },
+    {
+     "id": "1e0c3d7fd091",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Am Freitag?"
+    },
+    {
+     "id": "8da1d9d1dc12",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Kannst du am Samstag?"
+    },
+    {
+     "id": "3b2d2f7d61d1",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Toll! Ich kaufe die Karten. Kannst du um sieben fertig sein?"
+    },
+    {
+     "id": "dcd8574548b3",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Ja. Aber du bist nie pünktlich!"
+    },
+    {
+     "id": "b8fcb06e5342",
+     "lesson": "sl-15",
+     "kind": "model",
+     "text": "Ja, gern! Wann?"
+    },
+    {
+     "id": "53ab5cf10bcd",
+     "lesson": "sl-15",
+     "kind": "model",
+     "text": "Am Freitag kann ich leider nicht."
+    },
+    {
+     "id": "7215af89f178",
+     "lesson": "sl-15",
+     "kind": "model",
+     "text": "Kannst du am Samstag mitkommen?"
+    },
+    {
+     "id": "3d64bb8d5893",
+     "lesson": "sl-15",
+     "kind": "model",
+     "text": "Am Samstag kann ich mitkommen."
+    },
+    {
+     "id": "b0a9755de6cd",
+     "lesson": "sl-15",
+     "kind": "model",
+     "text": "Kannst du am Freitag?"
+    },
+    {
+     "id": "551f86e9bbaf",
+     "lesson": "sl-15",
+     "kind": "model",
+     "text": "Ich kann leider nicht."
+    },
+    {
+     "id": "e547d642c9be",
+     "lesson": "sl-15",
+     "kind": "reading",
+     "text": "Hallo, ihr zwei! Der Film fängt um neun an, nicht um acht."
+    },
+    {
+     "id": "3f20981cff33",
+     "lesson": "sl-15",
+     "kind": "reading",
+     "text": "Treffpunkt: Haltestelle, um halb neun."
+    },
+    {
      "id": "ea673f5c4147",
      "lesson": "unit-1",
      "kind": "line",
@@ -952,12 +1084,36 @@
      "lesson": "unit-4",
      "kind": "model",
      "text": "Wann kommst du?"
+    },
+    {
+     "id": "68d5eafaf136",
+     "lesson": "unit-5",
+     "kind": "line",
+     "text": "Ich spiele nicht gern Fußball. Aber ich kann Fotos machen. Wann?"
+    },
+    {
+     "id": "129a8121db63",
+     "lesson": "unit-5",
+     "kind": "model",
+     "text": "Nein, ich spüle nicht gern."
+    },
+    {
+     "id": "db947519d9dc",
+     "lesson": "unit-5",
+     "kind": "model",
+     "text": "Möchtest du ins Kino gehen?"
+    },
+    {
+     "id": "25f0ce4a6201",
+     "lesson": "unit-5",
+     "kind": "model",
+     "text": "Ja, am Samstag kann ich."
     }
    ]
   },
   "Lena": {
    "voice": "Lea",
-   "chars": 19116,
+   "chars": 21909,
    "items": [
     {
      "id": "062616307468",
@@ -8082,6 +8238,870 @@
      "text": "die Musik"
     },
     {
+     "id": "3fa3e36bbece",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Tom, die Küche! Wer spült heute?"
+    },
+    {
+     "id": "5513922069bc",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Nein, ich räume lieber auf."
+    },
+    {
+     "id": "87e1b1fc6315",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Gut, hier ist der Plan: Tom kocht, ich räume auf. Und wer spült?"
+    },
+    {
+     "id": "3bba3a1033db",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Stein!"
+    },
+    {
+     "id": "f4774ae5b5ec",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Lin spült!"
+    },
+    {
+     "id": "957ba4e59205",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "gern"
+    },
+    {
+     "id": "14d3bd83002d",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "lieber"
+    },
+    {
+     "id": "a340a0d2fb52",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "der Plan"
+    },
+    {
+     "id": "bba4f2a280a1",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "die Schere"
+    },
+    {
+     "id": "d58619ff249c",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "der Stein"
+    },
+    {
+     "id": "e8259e1f65c9",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "das Papier"
+    },
+    {
+     "id": "83ed406bd482",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "hören"
+    },
+    {
+     "id": "9041e5747591",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Ja, gern!"
+    },
+    {
+     "id": "5174b9111bed",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "nicht gern"
+    },
+    {
+     "id": "a1edb86d84fe",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Ich trinke gern Kaffee."
+    },
+    {
+     "id": "15f7756cfe80",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Kochst du gern?"
+    },
+    {
+     "id": "89c6aa5c4426",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "lieber morgen"
+    },
+    {
+     "id": "065366a17607",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Ich trinke lieber Tee."
+    },
+    {
+     "id": "8efd91110741",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Tom kocht lieber."
+    },
+    {
+     "id": "c3fd62d09293",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "mein Plan"
+    },
+    {
+     "id": "4101a3d2f967",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "der Putzplan"
+    },
+    {
+     "id": "ab7e611bb1d3",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Das ist der Plan."
+    },
+    {
+     "id": "34c9d4ca5f9a",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Hast du einen Plan?"
+    },
+    {
+     "id": "459e144b68bb",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "eine Schere"
+    },
+    {
+     "id": "d0375d0e3c53",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Wo ist die Schere?"
+    },
+    {
+     "id": "f742f6e37963",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Ich brauche eine Schere."
+    },
+    {
+     "id": "8bfe4c4c2e81",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "ein Stein"
+    },
+    {
+     "id": "00872eea4814",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Der Stein ist sehr alt."
+    },
+    {
+     "id": "39318baa11b4",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Hier sind drei Steine."
+    },
+    {
+     "id": "075d378c7bc5",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "ein Stück Papier"
+    },
+    {
+     "id": "ceadae0a15a1",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Das Papier ist weiß."
+    },
+    {
+     "id": "943b9ade58e8",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Ich habe kein Papier."
+    },
+    {
+     "id": "bd1677e67936",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Musik hören"
+    },
+    {
+     "id": "aa24d11181aa",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Hörst du das?"
+    },
+    {
+     "id": "ad2bc116e09c",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Ich höre gern Musik."
+    },
+    {
+     "id": "8fd06f83f20a",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "laute Musik"
+    },
+    {
+     "id": "396d6df0f3ea",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Musik machen"
+    },
+    {
+     "id": "d4a26bb86f1c",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Die Musik ist schön."
+    },
+    {
+     "id": "33dc1d4b71a1",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Bitte keine Musik!"
+    },
+    {
+     "id": "1ccda292a38d",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Ich koche gern."
+    },
+    {
+     "id": "e57381d9b747",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Ich räume lieber auf."
+    },
+    {
+     "id": "18c5e15ccf76",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Lieber leise."
+    },
+    {
+     "id": "c51df90a924f",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "Schere, Stein, Papier!"
+    },
+    {
+     "id": "efcb4961e02d",
+     "lesson": "sl-14",
+     "kind": "card",
+     "text": "Ich lese gern."
+    },
+    {
+     "id": "2932e9505b4c",
+     "lesson": "sl-14",
+     "kind": "card",
+     "text": "Ich spüle nicht gern."
+    },
+    {
+     "id": "291ef2e8e47e",
+     "lesson": "sl-14",
+     "kind": "card",
+     "text": "Was machst du gern?"
+    },
+    {
+     "id": "d1fb13a8f4c1",
+     "lesson": "sl-14",
+     "kind": "card",
+     "text": "Ich räume gern auf."
+    },
+    {
+     "id": "0957eff4ab4f",
+     "lesson": "sl-14",
+     "kind": "card",
+     "text": "Spülst du gern?"
+    },
+    {
+     "id": "3983fd3f33d9",
+     "lesson": "sl-14",
+     "kind": "pack",
+     "text": "Fußball spielen"
+    },
+    {
+     "id": "f21761c28a3a",
+     "lesson": "sl-14",
+     "kind": "pack",
+     "text": "schwimmen"
+    },
+    {
+     "id": "f8032d6e6d5e",
+     "lesson": "sl-14",
+     "kind": "pack",
+     "text": "tanzen"
+    },
+    {
+     "id": "75dd0f07d3ae",
+     "lesson": "sl-14",
+     "kind": "pack",
+     "text": "joggen"
+    },
+    {
+     "id": "8f1e2ed24ec8",
+     "lesson": "sl-14",
+     "kind": "pack",
+     "text": "Filme sehen"
+    },
+    {
+     "id": "5d27fa03c692",
+     "lesson": "sl-14",
+     "kind": "pack",
+     "text": "Gitarre spielen"
+    },
+    {
+     "id": "e2c91fe583fe",
+     "lesson": "sl-14",
+     "kind": "pack",
+     "text": "Fotos machen"
+    },
+    {
+     "id": "5fc6506533e6",
+     "lesson": "sl-14",
+     "kind": "exercise",
+     "text": "Ich lese lieber."
+    },
+    {
+     "id": "3f3fc35bb2ab",
+     "lesson": "sl-14",
+     "kind": "exercise",
+     "text": "Ich spiele gern Fußball."
+    },
+    {
+     "id": "effb48536e7b",
+     "lesson": "sl-14",
+     "kind": "reading",
+     "text": "Der Putzplan"
+    },
+    {
+     "id": "25df32072295",
+     "lesson": "sl-14",
+     "kind": "reading",
+     "text": "Montag: Lin spült."
+    },
+    {
+     "id": "93ff31c59ad1",
+     "lesson": "sl-14",
+     "kind": "reading",
+     "text": "Mittwoch: Lena putzt das Bad."
+    },
+    {
+     "id": "ee6c56bf6beb",
+     "lesson": "sl-14",
+     "kind": "reading",
+     "text": "Freitag: Tom, der Müll!"
+    },
+    {
+     "id": "36909df72212",
+     "lesson": "sl-14",
+     "kind": "reading",
+     "text": "Sonntag: frei!"
+    },
+    {
+     "id": "b2ba65d0510c",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "das Bad"
+    },
+    {
+     "id": "6c1735a73b5c",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "der Müll"
+    },
+    {
+     "id": "755630771a80",
+     "lesson": "sl-14",
+     "kind": "word",
+     "text": "frei"
+    },
+    {
+     "id": "a595ea185087",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Ja, gern! Wann?"
+    },
+    {
+     "id": "e9dd0389dc42",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Am Freitag kann ich leider nicht. Mia kommt."
+    },
+    {
+     "id": "6f93d5770881",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Ja, am Samstag kann ich mitkommen!"
+    },
+    {
+     "id": "980c083ac044",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Um sieben? Der Film fängt um acht an!"
+    },
+    {
+     "id": "c329665722d2",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Schön! Dann kannst du am Samstag spülen."
+    },
+    {
+     "id": "99e49bbd8644",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "gehen"
+    },
+    {
+     "id": "1fcce21e857f",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "können"
+    },
+    {
+     "id": "f4b03a0fd9fc",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "leider"
+    },
+    {
+     "id": "9aea91610a8a",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "kaufen"
+    },
+    {
+     "id": "584a92875a85",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "die Karte"
+    },
+    {
+     "id": "d0744f61a837",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "der Film"
+    },
+    {
+     "id": "31152e0586cd",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "pünktlich"
+    },
+    {
+     "id": "4252d96afcd7",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "gut kochen können"
+    },
+    {
+     "id": "dd85bea42651",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Ich kann heute nicht."
+    },
+    {
+     "id": "db1a5c4cdf76",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Kannst du kochen?"
+    },
+    {
+     "id": "cc32985154a9",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "ins Kino gehen"
+    },
+    {
+     "id": "f5e573c95e06",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "im Kino"
+    },
+    {
+     "id": "8e835500a929",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Wo ist das Kino?"
+    },
+    {
+     "id": "3306dd3b5461",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Wir gehen heute ins Kino."
+    },
+    {
+     "id": "b6dc5f3966a6",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "nach Hause gehen"
+    },
+    {
+     "id": "5775b1d1aa3b",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Ich gehe jetzt."
+    },
+    {
+     "id": "a7994834bddf",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Gehst du auch?"
+    },
+    {
+     "id": "56efa17b6834",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "leider nicht"
+    },
+    {
+     "id": "e99fc41cdab0",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Ich habe leider keine Zeit."
+    },
+    {
+     "id": "a1c4381a761a",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Das Kino ist leider zu."
+    },
+    {
+     "id": "cd58f250cda8",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Brot kaufen"
+    },
+    {
+     "id": "659becb17785",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "die Karten kaufen"
+    },
+    {
+     "id": "9baf84d56b20",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Ich kaufe das Fahrrad."
+    },
+    {
+     "id": "7bf691129a88",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Was kaufst du?"
+    },
+    {
+     "id": "cd023a655198",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "zwei Karten"
+    },
+    {
+     "id": "7d40ad71e6f6",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Eine Karte kostet zehn Euro."
+    },
+    {
+     "id": "46271ab6eb3e",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Hast du die Karten?"
+    },
+    {
+     "id": "52b9a06449a8",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "einen Film sehen"
+    },
+    {
+     "id": "d8da96ec6778",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Der Film ist toll!"
+    },
+    {
+     "id": "70e342a26667",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Wann fängt der Film an?"
+    },
+    {
+     "id": "394b6cc1d0b9",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "nie pünktlich"
+    },
+    {
+     "id": "d2296c1c071d",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Bitte sei pünktlich!"
+    },
+    {
+     "id": "1f4a24e96b3b",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Der Bus ist heute pünktlich."
+    },
+    {
+     "id": "e6ae2adcef36",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Kannst du am Samstag?"
+    },
+    {
+     "id": "e47d6f7cb294",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Tom kann kochen."
+    },
+    {
+     "id": "1251a4a6f874",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Ich kaufe die Karten."
+    },
+    {
+     "id": "9825ad816ba1",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Die Karte, bitte!"
+    },
+    {
+     "id": "5cea8e710754",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "Ich kann leider nicht."
+    },
+    {
+     "id": "658a4108bed0",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Ich gehe ins Kino."
+    },
+    {
+     "id": "31f4768283af",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Ich bin im Kino."
+    },
+    {
+     "id": "7560678e3225",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Am Freitag kann ich leider nicht."
+    },
+    {
+     "id": "668ed97c7fc5",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Ich komme mit."
+    },
+    {
+     "id": "453a5157ce56",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Ich kann immer."
+    },
+    {
+     "id": "ba79e664d698",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Dann kannst du am Samstag spülen."
+    },
+    {
+     "id": "3919456f1a33",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Am Freitag kann ich nicht."
+    },
+    {
+     "id": "36204cc3ab1a",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "ich kann"
+    },
+    {
+     "id": "cb1c3cebb3c9",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "ich kann mitkommen"
+    },
+    {
+     "id": "94d515ceee1b",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "du kannst"
+    },
+    {
+     "id": "8d488d51cfb0",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "du kannst spülen"
+    },
+    {
+     "id": "7069107a53b2",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "er kann"
+    },
+    {
+     "id": "87917acca533",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "er kann kochen"
+    },
+    {
+     "id": "a1c799a5820d",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "wir können"
+    },
+    {
+     "id": "d2d24c2ad407",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "wir können lernen"
+    },
+    {
+     "id": "1e2570350080",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "ihr könnt"
+    },
+    {
+     "id": "a16254f3a8f5",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "ihr könnt lesen"
+    },
+    {
+     "id": "afb15e01d9f0",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "sie können"
+    },
+    {
+     "id": "ce3af6a91cf5",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "sie können essen"
+    },
+    {
+     "id": "879b206372bb",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Ich kann um sieben fertig sein."
+    },
+    {
+     "id": "4a709e399c8e",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Ich kann um sieben aufstehen."
+    },
+    {
+     "id": "937f56ddda85",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Ich möchte ins Kino gehen."
+    },
+    {
+     "id": "10d01e2a2388",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Möchtest du mitkommen?"
+    },
+    {
+     "id": "5bb5edddef3a",
+     "lesson": "sl-15",
+     "kind": "card",
+     "text": "Ich möchte einen Kaffee."
+    },
+    {
+     "id": "37ed9e4c0793",
+     "lesson": "sl-15",
+     "kind": "pack",
+     "text": "Gute Idee!"
+    },
+    {
+     "id": "a6215eca0c23",
+     "lesson": "sl-15",
+     "kind": "pack",
+     "text": "Leider nicht."
+    },
+    {
+     "id": "651e82f44973",
+     "lesson": "sl-15",
+     "kind": "pack",
+     "text": "Vielleicht am Sonntag."
+    },
+    {
+     "id": "6dee57032c4a",
+     "lesson": "sl-15",
+     "kind": "exercise",
+     "text": "Am Samstag kann ich mitkommen."
+    },
+    {
+     "id": "47350abf71b3",
+     "lesson": "sl-15",
+     "kind": "exercise",
+     "text": "Kannst du um sieben kommen?"
+    },
+    {
+     "id": "9b0a9c2627a9",
+     "lesson": "sl-15",
+     "kind": "exercise",
+     "text": "Kannst du am Sonntag?"
+    },
+    {
+     "id": "c3e474f05d79",
+     "lesson": "sl-15",
+     "kind": "exercise",
+     "text": "Der Film fängt um Viertel nach acht an."
+    },
+    {
+     "id": "76dced27424d",
+     "lesson": "sl-15",
+     "kind": "cue",
+     "text": "Kannst du am Freitag?"
+    },
+    {
+     "id": "57b29ffc2db0",
+     "lesson": "sl-15",
+     "kind": "reading",
+     "text": "Um neun? Gut! Dann kann ich noch lernen."
+    },
+    {
+     "id": "c3be7902ebe9",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "der Treffpunkt"
+    },
+    {
+     "id": "0952e830e233",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "die Haltestelle"
+    },
+    {
+     "id": "0daa8b8f12e4",
+     "lesson": "sl-15",
+     "kind": "word",
+     "text": "das Popcorn"
+    },
+    {
      "id": "77a1886dbb8e",
      "lesson": "unit-1",
      "kind": "card",
@@ -8446,12 +9466,102 @@
      "lesson": "unit-4",
      "kind": "line",
      "text": "Tom, wann räumst du auf?"
+    },
+    {
+     "id": "ae703d33722c",
+     "lesson": "unit-5",
+     "kind": "card",
+     "text": "Möchtet ihr mitkommen?"
+    },
+    {
+     "id": "ac1c46f5da6d",
+     "lesson": "unit-5",
+     "kind": "card",
+     "text": "Wir möchten ins Kino gehen."
+    },
+    {
+     "id": "37e176f6ac9b",
+     "lesson": "unit-5",
+     "kind": "card",
+     "text": "Tom und Lena können heute nicht."
+    },
+    {
+     "id": "307346c83970",
+     "lesson": "unit-5",
+     "kind": "line",
+     "text": "Könnt ihr bitte leise sein? Ich lerne."
+    },
+    {
+     "id": "85271a783ac1",
+     "lesson": "unit-5",
+     "kind": "card",
+     "text": "Sie können"
+    },
+    {
+     "id": "2d15d248a517",
+     "lesson": "unit-5",
+     "kind": "card",
+     "text": "ich möchte"
+    },
+    {
+     "id": "60e228b0de1e",
+     "lesson": "unit-5",
+     "kind": "card",
+     "text": "du möchtest"
+    },
+    {
+     "id": "9f24f57ea9a1",
+     "lesson": "unit-5",
+     "kind": "card",
+     "text": "er möchte"
+    },
+    {
+     "id": "72fd172d4215",
+     "lesson": "unit-5",
+     "kind": "card",
+     "text": "wir möchten"
+    },
+    {
+     "id": "db05fea7d3d3",
+     "lesson": "unit-5",
+     "kind": "card",
+     "text": "ihr möchtet"
+    },
+    {
+     "id": "8cf4d43e4532",
+     "lesson": "unit-5",
+     "kind": "card",
+     "text": "sie möchten"
+    },
+    {
+     "id": "6406bcf524b6",
+     "lesson": "unit-5",
+     "kind": "exercise",
+     "text": "Könnt ihr mitkommen?"
+    },
+    {
+     "id": "3bd249026d72",
+     "lesson": "unit-5",
+     "kind": "exercise",
+     "text": "Ich höre lieber Musik."
+    },
+    {
+     "id": "d95197f086fb",
+     "lesson": "unit-5",
+     "kind": "line",
+     "text": "Ich kann leider nicht. Ich habe am Montag Prüfung."
+    },
+    {
+     "id": "b2ff5658ca24",
+     "lesson": "unit-5",
+     "kind": "line",
+     "text": "Essen? Ja, gern!"
     }
    ]
   },
   "Tom": {
    "voice": "Dylan Carter",
-   "chars": 2949,
+   "chars": 3528,
    "items": [
     {
      "id": "0a5fe7af989a",
@@ -8994,6 +10104,72 @@
      "text": "Du liest? Du isst!"
     },
     {
+     "id": "53a8fb0e339a",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Ich koche gern, aber ich spüle nicht gern."
+    },
+    {
+     "id": "887281c2b5b0",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Und du, Lena? Spülst du gern?"
+    },
+    {
+     "id": "69ec827685e9",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Lin, was machst du gern?"
+    },
+    {
+     "id": "82caad601ad1",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Schere, Stein, Papier!"
+    },
+    {
+     "id": "9e4e25deb7e2",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Stein!"
+    },
+    {
+     "id": "002cd5730608",
+     "lesson": "sl-14",
+     "kind": "line",
+     "text": "Lieber leise. Herr Krause schläft!"
+    },
+    {
+     "id": "7e1975067cbb",
+     "lesson": "sl-14",
+     "kind": "reading",
+     "text": "Ich koche lieber!"
+    },
+    {
+     "id": "641b47cb9ede",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Kino? Am Samstag kann ich auch! Ich kann immer!"
+    },
+    {
+     "id": "524d8cdd165b",
+     "lesson": "sl-15",
+     "kind": "line",
+     "text": "Am Samstag? Äh, leider kann ich nicht."
+    },
+    {
+     "id": "8a648a269a74",
+     "lesson": "sl-15",
+     "kind": "cue",
+     "text": "Möchtest du ins Kino gehen?"
+    },
+    {
+     "id": "79dd289bb4af",
+     "lesson": "sl-15",
+     "kind": "reading",
+     "text": "Ich spüle. Aber ich möchte Popcorn!"
+    },
+    {
      "id": "a5e4b74455ff",
      "lesson": "unit-1",
      "kind": "line",
@@ -9088,12 +10264,54 @@
      "lesson": "unit-4",
      "kind": "cue",
      "text": "Was macht Lena?"
+    },
+    {
+     "id": "30ee31c41009",
+     "lesson": "unit-5",
+     "kind": "line",
+     "text": "Klar! Wir können leise kochen."
+    },
+    {
+     "id": "6206657899b2",
+     "lesson": "unit-5",
+     "kind": "line",
+     "text": "Äh, ich spüle nicht gern."
+    },
+    {
+     "id": "107f6f6eb4d5",
+     "lesson": "unit-5",
+     "kind": "line",
+     "text": "Hallo, ihr zwei! Am Sonntag spiele ich Fußball. Möchtet ihr mitkommen?"
+    },
+    {
+     "id": "095b73541893",
+     "lesson": "unit-5",
+     "kind": "line",
+     "text": "Um Viertel nach drei. Treffpunkt: Haltestelle."
+    },
+    {
+     "id": "aca2e655f47e",
+     "lesson": "unit-5",
+     "kind": "line",
+     "text": "Um sieben koche ich für alle. Kannst du dann?"
+    },
+    {
+     "id": "8577e5dbb0e1",
+     "lesson": "unit-5",
+     "kind": "cue",
+     "text": "Kannst du am Freitag?"
+    },
+    {
+     "id": "091c991acfd5",
+     "lesson": "unit-5",
+     "kind": "cue",
+     "text": "Kannst du am Samstag?"
     }
    ]
   },
   "Krause": {
    "voice": "Erich Steiner",
-   "chars": 1664,
+   "chars": 1706,
    "items": [
     {
      "id": "fbfce9554286",
@@ -9436,6 +10654,12 @@
      "lesson": "unit-4",
      "kind": "exercise",
      "text": "Ruhezeit: von zweiundzwanzig bis sieben Uhr."
+    },
+    {
+     "id": "635c5e0f776b",
+     "lesson": "unit-5",
+     "kind": "line",
+     "text": "Herr Becker, können Sie auch leise spülen?"
     }
    ]
   },

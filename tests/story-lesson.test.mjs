@@ -65,6 +65,7 @@ test('故事课：课后小材料带 3–5 个新词，其余都是教过的词'
   const known = new Set();
   for (const l of texts) {
     l.lines.forEach(x => tokens(x.de).forEach(t => known.add(t)));
+    l.words.forEach(w => tokens(w.de).forEach(t => known.add(t))); // 重点词的原形（lernen）也算教过
     const fresh = new Set(l.reading.newWords.flatMap(w => w.forms));
     assert(l.reading.newWords.length >= 3 && l.reading.newWords.length <= 5, `${l.id} 小材料新词 ${l.reading.newWords.length} 个`);
     const used = l.reading.lines.flatMap(x => tokens(x.de));
@@ -73,6 +74,8 @@ test('故事课：课后小材料带 3–5 个新词，其余都是教过的词'
     used.forEach(t => assert(known.has(t) || fresh.has(t) || FREE.has(t) || sameVerb(t), `${l.id} 小材料用了没教的词：${t}`));
     fresh.forEach(t => assert(used.includes(t), `${l.id} 新词 ${t} 没出现在小材料里`));
     l.reading.lines.forEach(x => assert(STORY_CAST[x.who]));
+    // 画成手机群聊的：每条都要有发送时间
+    if (l.reading.chat) { assert(l.reading.chat.name && l.reading.chat.day); assert.equal(l.reading.chat.times.length, l.reading.lines.length, `${l.id} 群聊的时间和消息数对不上`); }
     fresh.forEach(t => known.add(t));
   }
 });

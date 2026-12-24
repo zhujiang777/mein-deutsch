@@ -9,6 +9,7 @@ import { choiceUI, gapHtml, drillUI, matchUI, typing, gapTyping, speakUI, askHtm
 import { finishPage, splitVerb, splitMore, clockRows } from './pages.js';
 import { feel, fx, buzz, wait, strike, burst, shake, bigTick, fit, calm, EASE as MOVE } from './feel.js';
 import { pieces, entry, keyGaps, keyLine, picOfWord } from './flow.js';
+import { chatQuote, bindQuote } from './chat.js';
 
 export const artDe = de => { const e = entry(de); return `${e.art ? `<em class="md-art ${e.art}">${e.art}</em> ` : ''}${esc(e.lemma)}`; };
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -303,8 +304,8 @@ RENDER.pack = ({ lesson, step, body, foot, next, skin }) => {
 RENDER.ex = ctx => (EX[ctx.step.ex.type] || EX.choice)(ctx);
 export const EX = {};
 /** 小材料的题：上面贴出相关的那一句原文（ex.quote = 第几句）。 */
-const quoteHtml = ({ lesson, step: { ex } }) => ex.quote == null ? '' : `<div class="hf-quote">${row(lesson.reading.lines[ex.quote], { zh: false, spk: false })}</div>`;
-EX.choice = ctx => { const p = ctx.step.ex.prompt, gap = p.includes('___'); choiceUI(ctx, { ex: ctx.step.ex, head: `<p class="task">${gap ? '空里填什么？' : '选一个'}</p>`, mat: `${quoteHtml(ctx)}${gap ? gapHtml(p) : `<p class="qq">${esc(p)}</p>`}` }); };
+const quoteHtml = ({ lesson, step: { ex } }) => ex.quote == null ? '' : lesson.reading.chat ? chatQuote(lesson.reading, ex.quote) : `<div class="hf-quote">${row(lesson.reading.lines[ex.quote], { zh: false, spk: false })}</div>`;
+EX.choice = ctx => { const p = ctx.step.ex.prompt, gap = p.includes('___'); choiceUI(ctx, { ex: ctx.step.ex, head: `<p class="task">${gap ? '空里填什么？' : '选一个'}</p>`, mat: `${quoteHtml(ctx)}${gap ? gapHtml(p) : `<p class="qq">${esc(p)}</p>`}` }); if (ctx.step.ex.quote != null && ctx.lesson.reading.chat) bindQuote(ctx.body, ctx.lesson.reading); };
 EX.listenChoice = ctx => {
   const { ex } = ctx.step, say = slow => play(ex.voice, ex.say || ex.audioText, { slow });
   choiceUI(ctx, { ex, replay: () => say(false), head: `<p class="task">${esc(ex.prompt)}</p>`, mat: `<div class="ears">${key('a-spk', { cls: 'l', label: '播放', act: 'replay', r: -5 })}${key('a-slow', { cls: 'l', label: '慢速', act: 'slowplay', r: 4 })}</div>` });

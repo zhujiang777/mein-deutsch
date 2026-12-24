@@ -25,7 +25,8 @@ export const STORY_NAMES = ['lin', 'lena', 'tom', 'tim', 'mia', 'mai', 'mira', '
 
 const SEIN = { head: ['', 'sein'], rows: [['ich', 'bin'], ['du', 'bist'], ['er / sie', 'ist'], ['wir', 'sind'], ['ihr', 'seid'], ['sie / Sie', 'sind']] };
 /** 变位表里一格怎么念：'er / sie' + 'kommt' → “er kommt”。页面和配音清单共用。 */
-export const rowSay = (row, col = 1) => `${row[0].split(' / ')[0]} ${row[col].replace(' … ', ' ')}`.trim(); // 冠词表的行头是空的（行名写在 table.labels），念的就是那一格：“der Kuchen”
+const END = '\u2060'; // 看不见的记号：这一格是句末的动词原形
+export const rowSay = (row, col = 1) => `${row[0].split(' / ')[0]} ${row[col].startsWith(END) ? `${row[1]} ${row[col].slice(1)}` : row[col].replace(' … ', ' ')}`.trim(); // 冠词表的行头是空的（行名写在 table.labels），念的就是那一格：“der Kuchen”
 const PERS = ['ich', 'du', 'er / sie', 'wir', 'ihr', 'sie / Sie'];
 /** 规则动词现在时的变位表：词干 + -e -st -t -en -t -en。 */
 const reg = (...inf) => ({ head: ['', ...inf], rows: PERS.map((p, i) => [p, ...inf.map(v => v.slice(0, -2) + ['e', 'st', 't', 'en', 't', 'en'][i])]) });
@@ -2164,11 +2165,281 @@ const LESSON_13 = {
   },
 };
 
+/* ================= 第 5 单元 · 兴趣与邀约（第 16–17 课，2026-12-24，草稿 lab/drafts/unit-5.md） ================= */
+
+/** gern / nicht gern / lieber：都放在动词后面。 */
+const GERN_14 = { head: ['', '例子'], labels: ['喜欢', '不喜欢', '更愿意'],
+  rows: [['', 'Ich koche gern.'], ['', 'Ich spüle nicht gern.'], ['', 'Ich räume lieber auf.']] };
+const LESSON_14 = {
+  id: 'sl-14', version: 1, unit: 5, n: 16, days: 2,
+  title: '谁洗碗', titleDe: 'Wer spült?',
+  scene: '星期六晚饭后，厨房。水池里的碗堆成一座山，三个人站在门口看着。',
+  canDo: ['说喜欢和不喜欢做什么', '说更愿意做什么'],
+  canEg: [1, 4],
+  role: 'Lin', cast: ['Lena', 'Tom'],
+  lines: [
+    line('Lena', 'Tom, die Küche! Wer spült heute?', 'Tom，看看这厨房！今天谁洗碗？'),
+    line('Tom', 'Ich koche gern, aber ich spüle nicht gern.', '我喜欢做饭，但是不喜欢洗碗。'),
+    line('Lena', 'Das sagst du immer!', '你老这么说！'),
+    line('Tom', 'Und du, Lena? Spülst du gern?', '那你呢，Lena？你喜欢洗碗吗？'),
+    line('Lena', 'Nein, ich räume lieber auf.', '不喜欢，我更愿意收拾屋子。'),
+    line('Tom', 'Lin, was machst du gern?', 'Lin，你喜欢做什么？'),
+    line('Lin', 'Ich? Ich lese gern.', '我？我喜欢看书。'),
+    line('Lena', 'Gut, hier ist der Plan: Tom kocht, ich räume auf. Und wer spült?', '好，计划是这样：Tom 做饭，我收拾。那谁洗碗？'),
+    line('Tom', 'Schere, Stein, Papier!', '石头剪刀布！'),
+    line('Lena', 'Stein!', '石头！'),
+    line('Tom', 'Stein!', '石头！'),
+    line('Lin', 'Schere. Oh nein!', '剪刀。糟了！'),
+    line('Lena', 'Lin spült!', 'Lin 洗碗！'),
+    line('Lin', 'Na gut. Dann höre ich Musik. Laut!', '好吧。那我要放音乐。大声放！'),
+    line('Tom', 'Lieber leise. Herr Krause schläft!', '还是小声点吧。Krause 先生在睡觉！'),
+  ],
+  preview: [
+    { de: 'gern', zh: '喜欢（做……）', line: 1, pic: 'gern' },
+    { de: 'lieber', zh: '更愿意', line: 4 },
+    { de: 'der Plan', zh: '计划', line: 7, pic: 'plan', pl: 'Pläne' },
+    { de: 'die Schere', zh: '剪刀', line: 8, pic: 'schere', pl: 'Scheren' },
+    { de: 'der Stein', zh: '石头', line: 8, pic: 'stein', pl: 'Steine' },
+    { de: 'das Papier', zh: '纸', line: 8, pic: 'papier' },
+    { de: 'hören', zh: '听', line: 13, pic: 'hoeren' },
+    { de: 'die Musik', zh: '音乐', line: 13, pic: 'musik' },
+  ],
+  listenQuestion: choice('hq', 'Lin 出的是什么？', ['剪刀', '石头', '布'], { key: 3, from: [11] }),
+  listenMore: [
+    choice('hq2', '最后谁洗碗？', ['Lin', 'Tom', 'Lena'], { from: [11, 12] }),
+    choice('hq3', 'Lena 更愿意做什么？', ['aufräumen', 'kochen', 'spülen'], { from: [3, 4] }),
+    choice('hq4', '为什么要小声？', ['Herr Krause schläft.', 'Lena lernt.', 'Tom ist müde.'], { from: [13, 14] }),
+  ],
+  words: [
+    { id: 'w014', de: 'gern', zh: '喜欢（做……）', pos: 'adv.', line: 1, form: 'gern' },
+    { id: 'w425', de: 'lieber', zh: '更愿意', pos: 'adv.', line: 4, form: 'lieber' },
+    { de: 'der Plan', zh: '计划', line: 7, form: 'Plan' },
+    { de: 'die Schere', zh: '剪刀', line: 8, form: 'Schere' },
+    { de: 'der Stein', zh: '石头', line: 8, form: 'Stein' },
+    { id: 'w381', de: 'das Papier', zh: '纸', line: 8, form: 'Papier' },
+    { id: 'w108', de: 'hören', zh: '听', pos: 'v.', line: 13, form: 'höre' },
+    { id: 'w031', de: 'die Musik', zh: '音乐', line: 13, form: 'Musik' },
+  ],
+  phrases: [
+    { de: 'Schere, Stein, Papier!', zh: '石头剪刀布！' }, { de: 'Das sagst du immer!', zh: '你老这么说！' }, { de: 'Lieber leise.', zh: '还是小声点吧。' },
+  ],
+  gloss: {
+    tom: '人名', die: '定冠词（阴性）', 'küche': 'die Küche 厨房', wer: '谁', 'spült': '洗碗（er / sie 用 spült，原形 spülen）', heute: '今天', ich: '我', koche: '做饭（ich 用 koche，原形 kochen）', gern: '喜欢（做……）；放在动词后面', aber: '但是', 'spüle': '洗碗（ich 用 spüle，原形 spülen）', nicht: '不',
+    das: '这；定冠词（中性）', sagst: '说（du 用 sagst，原形 sagen）', du: '你', immer: '总是', und: '和；Und du? = 那你呢？', lena: '人名', 'spülst': '洗碗（du 用 spülst，原形 spülen）', nein: '不；Oh nein! = 糟了', 'räume': 'aufräumen 收拾：ich räume … auf', lieber: '更愿意；Lieber leise. = 还是小声点吧', auf: 'aufräumen 的前缀，放在句末',
+    lin: '你的名字', was: '什么', machst: '做（du 用 machst，原形 machen）', lese: '读、看书（ich 用 lese，原形 lesen）', gut: '好', hier: '这里', ist: '是', der: '定冠词（阳性）', plan: 'der Plan 计划', kocht: '做饭（er 用 kocht，原形 kochen）',
+    schere: 'die Schere 剪刀；Schere, Stein, Papier! = 石头剪刀布', stein: 'der Stein 石头', papier: 'das Papier 纸', oh: 'Oh nein! = 糟了', na: 'Na gut. = 好吧', dann: '那么、然后', 'höre': '听（ich 用 höre，原形 hören）', musik: 'die Musik 音乐', laut: '大声的', leise: '小声的', herr: '先生', krause: '管理员的姓', 'schläft': '睡觉（er 用 schläft，原形 schlafen）',
+    putzplan: 'der Putzplan 值日表（putzen + Plan）', montag: 'der Montag 星期一', mittwoch: 'der Mittwoch 星期三', putzt: '打扫（原形 putzen）', bad: 'das Bad 浴室', freitag: 'der Freitag 星期五', 'müll': 'der Müll 垃圾', sonntag: 'der Sonntag 星期天', frei: '空着、休息',
+  },
+  cards: [
+    { key: 'gern', after: 6, kind: 'grammar', title: 'gern · nicht gern · lieber', points: [['喜欢做一件事，在动词后面加 gern。', 'Ich lese **gern**.', '我喜欢看书。'], ['不喜欢，加 nicht gern。', 'Ich spüle **nicht gern**.', '我不喜欢洗碗。'], ['两样里更愿意做哪样，用 lieber。', 'Ich räume **lieber** auf.', '我更愿意收拾。'], ['问别人喜欢做什么：', 'Was machst du **gern**?', '你喜欢做什么？']], table: GERN_14, on: [0, 1, 2],
+      drill: [
+        { line: 1, de: 'Ich koche gern', zh: '我喜欢做饭', v: 'gern', no: ['gut', 'nicht'], sj: 'Ich', row: 0, say: 'Ich koche gern.', hint: '“喜欢做”，在动词后面加 gern' },
+        { line: 1, de: 'ich spüle nicht gern.', zh: '我不喜欢洗碗。', v: 'nicht', no: ['kein', 'lieber'], sj: 'ich', row: 1, say: 'Ich spüle nicht gern.', hint: '“不喜欢”是 nicht gern' },
+        { line: 4, de: 'ich räume lieber auf.', zh: '我更愿意收拾。', v: 'lieber', no: ['gern', 'nicht'], sj: 'ich', row: 2, say: 'Ich räume lieber auf.', hint: '“更愿意”用 lieber' },
+      ],
+      example: 'Was machst du gern?' },
+    { key: 'wo', after: 6, kind: 'tip', shelf: 'grammar', title: 'gern 放哪', points: [['中文先说“喜欢”，再说“看书”。德语倒过来，先说动词。', 'Ich lese **gern**.', '我喜欢看书。'], ['动词后面还有东西，gern 放在它前面。', 'Ich höre **gern** Musik.', '我喜欢听音乐。'], ['可分动词的前缀还在最后。', 'Ich räume **gern** auf.', '我喜欢收拾。']] },
+    { key: 'plan', after: 7, kind: 'tip', title: 'Putzplan', points: ['合租公寓常贴一张值日表，叫 Putzplan。写着哪一周谁打扫哪里。', 'putzen 是打扫，Plan 是计划。看最后那个词，所以是 der Putzplan。'] },
+    { key: 'ue', after: 4, kind: 'pron', title: 'ü 的长和短', points: ['spülen 的 ü 读长：嘴唇收圆，舌头停在 i 的位置，把音拉住。', 'Küche 的 ü 读短：嘴形一样，发完马上接后面的 ch。'], pairs: ['spülen', 'früh', 'die Küche', 'fünf'], mouths: ['Ü', 'Ü', 'Ü', 'Ü'], example: 'Spülst du gern?' },
+  ],
+  wordPack: {
+    id: 'hobbys', title: '爱好', refs: [], inText: [],
+    groups: [
+      { title: '动起来', rule: 'Fußball 前面不加冠词：Ich spiele gern Fußball.' },
+      { title: '坐下来', rule: 'sehen 要换元音：Tom sieht gern Filme.' },
+    ],
+    items: [[0, 'Fußball spielen', '踢足球'], [0, 'schwimmen', '游泳'], [0, 'tanzen', '跳舞'], [0, 'joggen', '慢跑'],
+      [1, 'Musik hören', '听音乐'], [1, 'Filme sehen', '看电影'], [1, 'Gitarre spielen', '弹吉他'], [1, 'Fotos machen', '拍照']].map(([g, de, zh]) => ({ g, n: '', de, zh })),
+    exercises: [
+      { ...match('p1', [['Fußball spielen', '踢足球'], ['schwimmen', '游泳'], ['tanzen', '跳舞'], ['joggen', '慢跑']]), g: 0 },
+      listen('p2', 'Lena', 'schwimmen', '听到的是哪个？', ['游泳', '跳舞', '慢跑'], { g: 0 }),
+      { ...match('p3', [['Musik hören', '听音乐'], ['Filme sehen', '看电影'], ['Gitarre spielen', '弹吉他'], ['Fotos machen', '拍照']]), g: 1 },
+      listen('p4', 'Lena', 'Gitarre spielen', '听到的是哪个？', ['弹吉他', '踢足球', '拍照'], { g: 1 }),
+    ],
+  },
+  exercises: [
+    match('x1', [['gern', '喜欢'], ['der Plan', '计划'], ['die Schere', '剪刀'], ['der Stein', '石头'], ['hören', '听']]),
+    choice('x2', '“我喜欢做饭。” Ich koche ___.', ['gern', 'gut', 'nicht'], { hint: '“喜欢做”，在动词后面加 gern' }),
+    choice('x3', '“Tom 不喜欢洗碗。” Tom spült ___ gern.', ['nicht', 'kein', 'lieber'], { hint: '否定 gern，用 nicht' }),
+    choice('x4', '“Lena 更愿意收拾。” Lena räumt ___ auf.', ['lieber', 'nicht', 'immer'], { hint: '“更愿意”用 lieber' }),
+    choice('x5', '“我喜欢听音乐。”', ['Ich höre gern Musik.', 'Ich gern höre Musik.'], { hint: '动词放第二位，gern 放在动词后面' }),
+    choice('x6', 'Lena ___ gern.', ['liest', 'lest', 'lese'], { hint: '照着 er liest，e 变成 ie' }),
+    choice('x7', 'Tom ___ gern fern.', ['sieht', 'seht', 'sehe'], { hint: 'fernsehen：er sieht … fern' }),
+    assemble('x8', '我不喜欢洗碗。', 'Ich spüle nicht gern.', ['kein', 'spülst'], '动词第二，nicht gern 放在动词后面。'),
+    assemble('x9', '你喜欢做什么？', 'Was machst du gern?', ['lieber', 'mache'], '疑问词第一，动词第二。'),
+    assemble('x10', '我更愿意看书。', 'Ich lese lieber.', ['liest', 'nicht'], 'lieber 也放在动词后面。'),
+    listen('x11', 'Lena', 'Ich spiele gern Fußball.', '这句话的意思是：', ['喜欢踢足球', '不喜欢踢足球', '更愿意踢足球']),
+    listen('x12', 'Lena', 'Tom kocht lieber.', '这句话的意思是：', ['Tom 更愿意做饭', 'Tom 不喜欢做饭', 'Tom 今天做饭']),
+  ],
+  dictation: [1, 4, 6, 13],
+  shadow: [6, 11, 13],
+  speak: [
+    reply('s1', '说你喜欢看书。', ['Ich lese gern.'], ['Tom', 'Lin, was machst du gern?']),
+    reply('s2', '说不喜欢，你更愿意做饭。', ['Nein, ich koche lieber.', 'Ich koche lieber.', 'Nein. Ich koche lieber.'], ['Lena', 'Spülst du gern?']),
+    reply('s3', '问 Lena 喜不喜欢听音乐。', ['Hörst du gern Musik?', 'Lena, hörst du gern Musik?']),
+  ],
+  reviews: [
+    reply('r1', '“我喜欢做饭。”', ['Ich koche gern.']),
+    reply('r2', '“我不喜欢洗碗。”', ['Ich spüle nicht gern.']),
+    reply('r3', '“你喜欢做什么？”', ['Was machst du gern?']),
+  ],
+  reading: {
+    title: '贴在冰箱上的值日表', kind: 'read',
+    lines: [
+      line('Lena', 'Der Putzplan', '值日表'),
+      line('Lena', 'Montag: Lin spült.', '星期一：Lin 洗碗。'),
+      line('Lena', 'Mittwoch: Lena putzt das Bad.', '星期三：Lena 打扫浴室。'),
+      line('Lena', 'Freitag: Tom, der Müll!', '星期五：Tom，倒垃圾！'),
+      line('Lena', 'Sonntag: frei!', '星期天：休息！'),
+      line('Tom', 'Ich koche lieber!', '我更愿意做饭！'),
+    ],
+    newWords: [
+      { de: 'der Putzplan', zh: '值日表', forms: ['putzplan'] },
+      { de: 'das Bad', zh: '浴室', forms: ['bad'] },
+      { de: 'der Müll', zh: '垃圾', forms: ['müll'] },
+      { de: 'putzen', zh: '打扫', forms: ['putzt'] },
+      { de: 'frei', zh: '空着、休息', forms: ['frei'] },
+    ],
+    question: choice('q', 'Wer putzt am Mittwoch?', ['Lena', 'Lin', 'Tom'], { quote: 2 }),
+  },
+};
+
+/** können：六个人称 + 句末的动词原形。句末那一格开头带 END（看不见的记号）：念的时候和前面一格连起来（rowSay）。 */
+const KANN = ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'], MOECHTE = ['möchte', 'möchtest', 'möchte', 'möchten', 'möchtet', 'möchten'];
+const KANN_15 = { head: ['', 'können', '句末'], rows: PERS.map((p, i) => [p, KANN[i], END + ['mitkommen', 'spülen', 'kochen', 'lernen', 'lesen', 'essen'][i]]) };
+const LESSON_15 = {
+  id: 'sl-15', version: 1, unit: 5, n: 17, days: 2,
+  title: '去看电影', titleDe: 'Kannst du am Samstag?',
+  scene: '星期三晚上，合租公寓的走廊。Lin 拿着手机，敲 Lena 的门。',
+  canDo: ['约人一起去', '答应，或者婉拒'],
+  canEg: [0, 3],
+  role: 'Lin', cast: ['Lena', 'Tom'],
+  lines: [
+    line('Lin', 'Lena, möchtest du ins Kino gehen?', 'Lena，想去看电影吗？'),
+    line('Lena', 'Ja, gern! Wann?', '好啊！什么时候？'),
+    line('Lin', 'Am Freitag?', '星期五？'),
+    line('Lena', 'Am Freitag kann ich leider nicht. Mia kommt.', '星期五我去不了，可惜。Mia 要来。'),
+    line('Lin', 'Kannst du am Samstag?', '那星期六行吗？'),
+    line('Lena', 'Ja, am Samstag kann ich mitkommen!', '行，星期六我能去！'),
+    line('Lin', 'Toll! Ich kaufe die Karten. Kannst du um sieben fertig sein?', '太棒了！我来买票。你七点能准备好吗？'),
+    line('Lena', 'Um sieben? Der Film fängt um acht an!', '七点？电影八点才开始！'),
+    line('Lin', 'Ja. Aber du bist nie pünktlich!', '对。可你从来不准时！'),
+    line('Tom', 'Kino? Am Samstag kann ich auch! Ich kann immer!', '看电影？星期六我也行！我什么时候都行！'),
+    line('Lena', 'Schön! Dann kannst du am Samstag spülen.', '太好了！那你星期六可以洗碗。'),
+    line('Tom', 'Am Samstag? Äh, leider kann ich nicht.', '星期六？呃，可惜我不行。'),
+  ],
+  preview: [
+    { de: 'das Kino', zh: '电影院', line: 0, pic: 'kino', pl: 'Kinos' },
+    { de: 'gehen', zh: '去、走', line: 0, pic: 'gehen' },
+    { de: 'können', zh: '能、可以；会', line: 3 },
+    { de: 'leider', zh: '可惜', line: 3 },
+    { de: 'kaufen', zh: '买', line: 6 },
+    { de: 'die Karte', zh: '票', line: 6, pic: 'karte', pl: 'Karten' },
+    { de: 'der Film', zh: '电影', line: 7, pic: 'film', pl: 'Filme' },
+    { de: 'pünktlich', zh: '准时', line: 8, pic: 'puenktlich' },
+  ],
+  listenQuestion: choice('hq', 'Lin 约 Lena 去哪儿？', ['电影院', '面包店', '图书馆'], { key: 0, from: [0] }),
+  listenMore: [
+    choice('hq2', 'Lena 星期五为什么去不了？', ['Mia kommt.', 'Sie hat Prüfung.', 'Sie ist müde.'], { from: [3] }),
+    choice('hq3', '电影几点开始？', ['um acht Uhr', 'um sieben Uhr', 'um neun Uhr'], { from: [7] }),
+    choice('hq4', 'Lin 为什么要 Lena 七点准备好？', ['Lena ist nie pünktlich.', 'Der Film fängt um sieben an.', 'Lin ist müde.'], { from: [6, 7, 8] }),
+  ],
+  words: [
+    { id: 'w259', de: 'können', zh: '能、可以；会', pos: 'v.', line: 3, form: 'kann' },
+    { id: 'w376', de: 'das Kino', zh: '电影院', line: 0, form: 'Kino' },
+    { id: 'w104', de: 'gehen', zh: '去、走', pos: 'v.', line: 0, form: 'gehen' },
+    { id: 'w354', de: 'leider', zh: '可惜', pos: 'adv.', line: 3, form: 'leider' },
+    { id: 'w111', de: 'kaufen', zh: '买', pos: 'v.', line: 6, form: 'kaufe' },
+    { id: 'w373', de: 'die Karte', zh: '票', line: 6, form: 'Karten' },
+    { id: 'w366', de: 'der Film', zh: '电影', line: 7, form: 'Film' },
+    { de: 'pünktlich', zh: '准时', pos: 'adj.', line: 8, form: 'pünktlich' },
+  ],
+  phrases: [
+    { de: 'ins Kino gehen', zh: '去看电影' }, { de: 'Kannst du am Samstag?', zh: '你星期六行吗？' }, { de: 'Ich kann leider nicht.', zh: '可惜我不行。' },
+  ],
+  gloss: {
+    lena: '人名', 'möchtest': '想要（du 用 möchtest，原形 möchten）', du: '你', ins: '= in das；ins Kino gehen = 去看电影', kino: 'das Kino 电影院', gehen: '去、走', ja: '是、好', gern: 'Ja, gern! = 好啊', wann: '什么时候', am: 'am Freitag = 在星期五', freitag: 'der Freitag 星期五',
+    kann: '能、可以（ich 和 er / sie 用 kann，原形 können）', ich: '我', leider: '可惜', nicht: '不', mia: '人名（Lena 的妹妹）', kommt: '来（原形 kommen）', kannst: '能、可以（du 用 kannst，原形 können）', samstag: 'der Samstag 星期六', mitkommen: '一起来', toll: '太棒了',
+    kaufe: '买（ich 用 kaufe，原形 kaufen）', die: '定冠词（阴性；复数）', karten: 'die Karten 票（die Karte 的复数）', um: '在……点', sieben: '七', fertig: '好了、准备好了', sein: '是（原形）', der: '定冠词（阳性）', film: 'der Film 电影', 'fängt': 'anfangen 开始：er fängt … an', acht: '八', an: 'anfangen 的前缀，放在句末',
+    aber: '但是', bist: '是（du 用 bist）', nie: '从不', 'pünktlich': '准时', auch: '也', immer: '总是', 'schön': '真好', dann: '那么', 'spülen': '洗碗', 'äh': '呃',
+    hallo: '你好', ihr: '你们；ihr zwei = 你们两个', zwei: '二', neun: '九', gut: '好', noch: '还', lernen: '学习', treffpunkt: 'der Treffpunkt 碰头的地方', haltestelle: 'die Haltestelle 车站', halb: '半；halb neun = 八点半', 'spüle': '洗碗（ich 用 spüle，原形 spülen）', 'möchte': '想要（ich 用 möchte）', popcorn: 'das Popcorn 爆米花',
+  },
+  cards: [
+    { key: 'ins', after: 1, kind: 'tip', shelf: 'grammar', title: 'ins 和 im', points: [['去电影院，用 ins。', 'Ich gehe **ins** Kino.', '我去电影院。'], ['人在电影院里，用 im。', 'Ich bin **im** Kino.', '我在电影院。'], 'ins 是 in das 合成的，im 是 in dem 合成的。这两句先整句记。'] },
+    { key: 'leider', after: 3, kind: 'tip', title: '怎么说“去不了”', points: [['直接说 Nein 有点硬。加一个 leider，意思是“可惜”。', 'Am Freitag kann ich **leider** nicht.', '可惜星期五我不行。'], ['后面补一句原因，或者说个能行的时间。', 'Kannst du am Samstag?', '你星期六行吗？']] },
+    { key: 'ton', after: 4, kind: 'pron', title: '句子的语调', points: ['问“是不是”，句子最后往上走 ↗。', '有疑问词的问句，最后往下走 ↘。', '普通的句子，最后也往下走 ↘。'], pairs: ['Kannst du am Samstag?', 'Wann kommst du?', 'Ich komme mit.'], example: 'Kannst du am Samstag?' },
+    { key: 'koennen', after: 10, kind: 'grammar', title: 'können', points: [['ich 和 er / sie 都用 kann，后面不加词尾。', 'Ich **kann** immer.', '我什么时候都行。'], ['du 用 kannst。', '**Kannst** du am Samstag?', '你星期六行吗？'], ['还有一个动词，就用原形，放到句子最后。', 'Dann **kannst** du am Samstag **spülen**.', '那你星期六可以洗碗。'], ['事情已经说清楚了，最后那个动词可以不说。', 'Am Freitag **kann** ich nicht.', '星期五我不行。']], table: KANN_15, on: [0, 1],
+      drill: [
+        { line: 3, de: 'Am Freitag kann ich leider nicht.', zh: '可惜星期五我不行。', v: 'kann', no: ['kannst', 'können'], sj: 'ich', row: 0, col: 1, hint: '主语是 ich，用 kann' },
+        { line: 4, de: 'Kannst du am Samstag?', zh: '你星期六行吗？', v: 'Kannst', no: ['Kann', 'Können'], sj: 'du', row: 1, col: 1, hint: '主语是 du，用 kannst' },
+        { line: 5, de: 'am Samstag kann ich mitkommen!', zh: '星期六我能去！', v: 'mitkommen', no: ['komme mit', 'mitkomme'], sj: 'ich', row: 0, col: 2, say: 'ich kann mitkommen', hint: '句末放动词原形：mitkommen' },
+        { line: 10, de: 'Dann kannst du am Samstag spülen.', zh: '那你星期六可以洗碗。', v: 'spülen', no: ['spülst', 'spüle'], sj: 'du', row: 1, col: 2, say: 'du kannst spülen', hint: '句末放动词原形：spülen' },
+      ],
+      example: 'Ich kann um sieben fertig sein.' },
+    { key: 'rahmen', after: 10, kind: 'tip', shelf: 'grammar', title: '句框', points: [['可分动词是这样：会变的放第二位，前缀放最后。', 'Ich **stehe** um sieben **auf**.', '我七点起床。'], ['können 也是这样：kann 放第二位，另一个动词放最后。', 'Ich **kann** um sieben **aufstehen**.', '我能七点起床。'], 'aufstehen 放在最后时不用变，所以又合成一个词。', '前后两半把别的词框在中间，这种语序叫句框。'] },
+    { key: 'moechte', after: 11, kind: 'tip', shelf: 'grammar', title: 'möchten 也一样', points: [['möchte 放第二位，另一个动词放最后。', 'Ich **möchte** ins Kino **gehen**.', '我想去看电影。'], ['du 用 möchtest。', '**Möchtest** du mitkommen?', '你想一起来吗？'], ['点单的时候，最后那个动词不用说。', 'Ich **möchte** einen Kaffee.', '我要一杯咖啡。']] },
+  ],
+  wordPack: {
+    id: 'antworten', title: '回应邀请', refs: [], inText: [],
+    groups: [{ title: '答应' }, { title: '去不了' }],
+    items: [[0, 'Ja, gern!', '好啊！'], [0, 'Gute Idee!', '好主意！'], [0, 'Ich komme mit.', '我一起去。'],
+      [1, 'Leider nicht.', '可惜不行。'], [1, 'Ich habe keine Zeit.', '我没时间。'], [1, 'Vielleicht am Sonntag.', '也许星期天吧。']].map(([g, de, zh]) => ({ g, n: '', de, zh })),
+    exercises: [
+      listen('p1', 'Lena', 'Gute Idee!', '她的意思是：', ['好主意', '去不了', '也许吧'], { g: 0 }),
+      choice('p2', '你答应一起去，说：', ['Ich komme mit.', 'Leider nicht.', 'Ich habe keine Zeit.'], { g: 1 }),
+      { ...match('p3', [['Gute Idee!', '好主意！'], ['Ich komme mit.', '我一起去。'], ['Leider nicht.', '可惜不行。'], ['Vielleicht am Sonntag.', '也许星期天吧。']]), g: 1 },
+    ],
+  },
+  exercises: [
+    match('x1', [['gehen', '去'], ['leider', '可惜'], ['kaufen', '买'], ['der Film', '电影'], ['pünktlich', '准时']]),
+    choice('x2', 'Am Samstag ___ ich mitkommen.', ['kann', 'kannst', 'können']),
+    choice('x3', '___ du am Freitag?', ['Kannst', 'Kann', 'Können']),
+    choice('x4', 'Tom ___ gut kochen.', ['kann', 'kannst', 'können'], { hint: 'er 和 ich 一样，用 kann' }),
+    choice('x5', 'Kannst du um sieben fertig ___?', ['sein', 'bist', 'ist'], { hint: '句末放动词原形：sein' }),
+    choice('x6', 'Ich kann um sieben ___.', ['aufstehen', 'stehe auf', 'aufstehe'], { hint: '放在最后的动词用原形，不分开' }),
+    choice('x7', '___ du ins Kino gehen?', ['Möchtest', 'Möchte', 'Möchten']),
+    choice('x8', 'Am Samstag gehe ich ___ Kino.', ['ins', 'im', 'am'], { hint: '去电影院，用 ins' }),
+    assemble('x9', '星期六我能一起去。', 'Am Samstag kann ich mitkommen.', ['komme', 'kannst'], 'kann 放第二位，mitkommen 放最后。'),
+    assemble('x10', '你能七点来吗？', 'Kannst du um sieben kommen?', ['kommst', 'kann'], '问句里 kannst 放最前面，kommen 放最后。'),
+    assemble('x11', '可惜星期五我不行。', 'Am Freitag kann ich leider nicht.', ['kein', 'kannst'], 'am Freitag 放第一，kann 放第二。'),
+    listen('x12', 'Lena', 'Kannst du am Sonntag?', '听句尾：她在', ['问你行不行', '告诉你她不行'], { hint: '句尾往上走，是在问你' }),
+    listen('x13', 'Lena', 'Der Film fängt um Viertel nach acht an.', '几点开始？', ['8:15', '7:45', '8:45']),
+  ],
+  dictation: [3, 5, 7, 8],
+  shadow: [0, 4, 6, 8],
+  speak: [
+    reply('s1', '答应他，再问什么时候。', ['Ja, gern! Wann?', 'Ja, gern. Wann?', 'Gern! Wann?'], ['Tom', 'Möchtest du ins Kino gehen?']),
+    reply('s2', '说可惜星期五不行。', ['Am Freitag kann ich leider nicht.', 'Leider nicht.', 'Ich kann leider nicht.', 'Nein, am Freitag kann ich leider nicht.'], ['Lena', 'Kannst du am Freitag?']),
+    reply('s3', '问 Lena 星期六能不能一起去。', ['Kannst du am Samstag mitkommen?', 'Lena, kannst du am Samstag mitkommen?', 'Kannst du am Samstag?']),
+  ],
+  reviews: [
+    reply('r1', '“星期六我能一起去。”', ['Am Samstag kann ich mitkommen.', 'Ich kann am Samstag mitkommen.']),
+    reply('r2', '“你星期五行吗？”', ['Kannst du am Freitag?']),
+    reply('r3', '“可惜我不行。”', ['Ich kann leider nicht.', 'Leider kann ich nicht.', 'Leider nicht.']),
+  ],
+  reading: {
+    // chat：画成手机群聊（设计第 39 轮）。times 是每条的发送时间，别和题目里的钟点撞上
+    title: '三个人的群聊', kind: 'read', chat: { name: 'WG', day: 'Samstag', times: ['16:05', '16:06', '16:08', '16:12'] },
+    lines: [
+      line('Lin', 'Hallo, ihr zwei! Der Film fängt um neun an, nicht um acht.', '你们两个好！电影九点开始，不是八点。'),
+      line('Lena', 'Um neun? Gut! Dann kann ich noch lernen.', '九点？好啊！那我还能学一会儿。'),
+      line('Lin', 'Treffpunkt: Haltestelle, um halb neun.', '碰头的地方：车站，八点半。'),
+      line('Tom', 'Ich spüle. Aber ich möchte Popcorn!', '我来洗碗。但是我要爆米花！'),
+    ],
+    newWords: [
+      { de: 'der Treffpunkt', zh: '碰头的地方', forms: ['treffpunkt'] },
+      { de: 'die Haltestelle', zh: '车站', forms: ['haltestelle'] },
+      { de: 'das Popcorn', zh: '爆米花', forms: ['popcorn'] },
+    ],
+    question: choice('q', 'Der Film fängt um ___ an.', ['neun', 'acht', 'halb neun'], { quote: 0 }),
+  },
+};
+
 /** 第 4 单元总表的小对话用：wir / ihr 的形式（可分动词只写变位的那一部分）。 */
 const INTRO_U4 = { head: ['', 'schlafen', 'essen', 'stehen … auf'],
   rows: PERS.map((p, i) => [p, ['schlafe', 'schläfst', 'schläft', 'schlafen', 'schlaft', 'schlafen'][i], ['esse', 'isst', 'isst', 'essen', 'esst', 'essen'][i], ['stehe', 'stehst', 'steht', 'stehen', 'steht', 'stehen'][i]]) };
 
-export const STORY_LESSONS = [LESSON_1, LESSON_2, LESSON_3, LESSON_4, LESSON_5, LESSON_6, LESSON_7, LESSON_8, LESSON_9, LESSON_10, LESSON_11A, LESSON_11, LESSON_12, LESSON_12A, LESSON_13];
+export const STORY_LESSONS = [LESSON_1, LESSON_2, LESSON_3, LESSON_4, LESSON_5, LESSON_6, LESSON_7, LESSON_8, LESSON_9, LESSON_10, LESSON_11A, LESSON_11, LESSON_12, LESSON_12A, LESSON_13, LESSON_14, LESSON_15];
 
 // 单元总表：每个单元结束时出一次，把本单元零散学到的语法收成整张表，和小测放在一起
 // 复习词卡背面的搭配和例句（2026-11-15 作者定：课文是根，这里是生枝长叶的地方——换地方、换人称、换成问句，让人能举一反三；和课文原句一样的不放）。
@@ -2333,15 +2604,39 @@ const WORD_MORE = {
     'leise': { col: [['Bitte leise!', '请安静！'], ['ganz leise', '轻轻地']], ex: [['Hier bitte leise!', '这里请安静！'], ['Lin ist leise.', 'Lin 很安静。']] },
     'nachts': { col: [['um zwölf Uhr nachts', '半夜十二点'], ['nachts arbeiten', '夜里工作']], ex: [['Tom kocht nachts.', 'Tom 夜里做饭。'], ['Nachts ist Ruhe.', '夜里要安静。']] },
   },
+  'sl-14': {
+    'gern': { col: [['Ja, gern!', '好啊！'], ['nicht gern', '不喜欢']], ex: [['Ich trinke gern Kaffee.', '我喜欢喝咖啡。'], ['Kochst du gern?', '你喜欢做饭吗？']] },
+    'lieber': { col: [['lieber morgen', '还是明天吧']], ex: [['Ich trinke lieber Tee.', '我更愿意喝茶。'], ['Tom kocht lieber.', 'Tom 更愿意做饭。']] },
+    'der Plan': { col: [['mein Plan', '我的计划'], ['der Putzplan', '值日表']], ex: [['Das ist der Plan.', '计划就是这样。'], ['Hast du einen Plan?', '你有计划吗？']] },
+    'die Schere': { col: [['eine Schere', '一把剪刀']], ex: [['Wo ist die Schere?', '剪刀在哪儿？'], ['Ich brauche eine Schere.', '我需要一把剪刀。']] },
+    'der Stein': { col: [['ein Stein', '一块石头']], ex: [['Der Stein ist sehr alt.', '这块石头很古老。'], ['Hier sind drei Steine.', '这儿有三块石头。']] },
+    'das Papier': { col: [['ein Stück Papier', '一张纸']], ex: [['Das Papier ist weiß.', '纸是白的。'], ['Ich habe kein Papier.', '我没有纸。']] },
+    'hören': { col: [['Musik hören', '听音乐']], ex: [['Hörst du das?', '你听见了吗？'], ['Ich höre gern Musik.', '我喜欢听音乐。']] },
+    'die Musik': { col: [['laute Musik', '很吵的音乐'], ['Musik machen', '玩音乐']], ex: [['Die Musik ist schön.', '音乐很好听。'], ['Bitte keine Musik!', '请不要放音乐！']] },
+  },
+  'sl-15': {
+    'können': { col: [['gut kochen können', '很会做饭']], ex: [['Ich kann heute nicht.', '我今天不行。'], ['Kannst du kochen?', '你会做饭吗？']] },
+    'das Kino': { col: [['ins Kino gehen', '去看电影'], ['im Kino', '在电影院']], ex: [['Wo ist das Kino?', '电影院在哪儿？'], ['Wir gehen heute ins Kino.', '我们今天去看电影。']] },
+    'gehen': { col: [['ins Kino gehen', '去看电影'], ['nach Hause gehen', '回家']], ex: [['Ich gehe jetzt.', '我走了。'], ['Gehst du auch?', '你也去吗？']] },
+    'leider': { col: [['leider nicht', '可惜不行']], ex: [['Ich habe leider keine Zeit.', '可惜我没时间。'], ['Das Kino ist leider zu.', '可惜电影院关门了。']] },
+    'kaufen': { col: [['Brot kaufen', '买面包'], ['die Karten kaufen', '买票']], ex: [['Ich kaufe das Fahrrad.', '我买这辆自行车。'], ['Was kaufst du?', '你买什么？']] },
+    'die Karte': { col: [['zwei Karten', '两张票']], ex: [['Eine Karte kostet zehn Euro.', '一张票十欧。'], ['Hast du die Karten?', '票在你那儿吗？']] },
+    'der Film': { col: [['einen Film sehen', '看一部电影']], ex: [['Der Film ist toll!', '这部电影太棒了！'], ['Wann fängt der Film an?', '电影几点开始？']] },
+    'pünktlich': { col: [['nie pünktlich', '从不准时']], ex: [['Bitte sei pünktlich!', '请准时！'], ['Der Bus ist heute pünktlich.', '公交今天准时。']] },
+  },
 };
 /** 词库里没登记的名词，复数写在这里（2026-12-23 逐个核对）。没有复数、或者平时只用单数的不写：das Wasser、das Geld、das Pfand、die Ruhe。 */
 const WORD_PL = {
   'die Brezel': 'Brezeln', 'die Tüte': 'Tüten', 'der Cent': 'Cents', 'die Tasse': 'Tassen', 'das Stück': 'Stücke', 'der Geldbeutel': 'Geldbeutel', 'die Flasche': 'Flaschen', 'der Fehler': 'Fehler',
   'das Problem': 'Probleme', 'der Automat': 'Automaten', 'der Joghurt': 'Joghurts', 'der Löffel': 'Löffel', 'das Fach': 'Fächer', 'der Kühlschrank': 'Kühlschränke', 'das Rad': 'Räder', 'die Bremse': 'Bremsen',
-  'der Samstag': 'Samstage', 'der Montag': 'Montage', 'die Ruhezeit': 'Ruhezeiten',
+  'der Samstag': 'Samstage', 'der Montag': 'Montage', 'der Plan': 'Pläne', 'die Schere': 'Scheren', 'der Stein': 'Steine', 'die Ruhezeit': 'Ruhezeiten',
 };
 /** 一个词几个意思，分开写，各配一个例句。 */
 const WORD_SENSES = {
+  gern: [{ zh: '喜欢（做……）', ex: ['Ich koche gern.', '我喜欢做饭。'] }, { zh: '好的、乐意', ex: ['Ja, gern!', '好啊！'] }],
+  lieber: [{ zh: '更愿意', ex: ['Ich räume lieber auf.', '我更愿意收拾。'] }, { zh: '还是……吧', ex: ['Lieber leise.', '还是小声点吧。'] }],
+  'können': [{ zh: '能、有空', ex: ['Kannst du am Samstag?', '你星期六行吗？'] }, { zh: '会', ex: ['Tom kann kochen.', 'Tom 会做饭。'] }],
+  'die Karte': [{ zh: '票', ex: ['Ich kaufe die Karten.', '我来买票。'] }, { zh: '菜单', ex: ['Die Karte, bitte!', '请给我菜单！'] }],
   'die Uhr': [{ zh: '几点', ex: ['Um neun Uhr habe ich Prüfung.', '我九点有考试。'] }, { zh: '钟、表', ex: ['Die Uhr ist kaputt.', '钟坏了。'] }],
   'spät': [{ zh: '晚', ex: ['Es ist spät.', '很晚了。'] }, { zh: '几点（Wie spät）', ex: ['Wie spät ist es?', '几点了？'] }],
   noch: [{ zh: '还有、还在', ex: ['Ist noch Kaffee da?', '还有咖啡吗？'] }, { zh: '只剩（nur noch）', ex: ['Nur noch fünfzehn Minuten!', '只剩十五分钟了！'] }],
@@ -2377,6 +2672,8 @@ export const NOTES = {
   'sl-12a.frage': { eg: [0, 1], drill: ['x9', 'x10', 'x11'] }, 'sl-12a.wort': { short: '合成词', eg: 'words', drill: ['x5', 'x7', 'x8', 'x6'] }, 'sl-12a.lang': { short: '长词从后看', eg: [0] }, 'sl-12a.betont': { short: '合成词的重音', letters: ['Milch'], says: ['der Milchkaffee'] },
   'sl-13.merken': { short: '连 er 一起背', drill: ['x4', 'x11'] },
   'sl-13.ruhe': { stamp: 'ruhezeit' }, 'sl-13.ae': { letters: ['ä'] }, 'sl-13.umlaut': { drill: ['x7', 'x8'] },
+  'sl-14.gern': { short: 'gern · lieber', eg: [0, 1, 2], drill: ['x8', 'x9', 'x10'] }, 'sl-14.wo': { drill: ['x5', 'x7'] }, 'sl-14.plan': { stamp: 'plan' }, 'sl-14.ue': { letters: ['ü'], says: ['spülen', 'die Küche'] },
+  'sl-15.koennen': { eg: [0, 1], drill: ['x4', 'x3'] }, 'sl-15.rahmen': { eg: [0, 1], drill: ['x9', 'x10', 'x6', 'x5'] }, 'sl-15.moechte': { short: 'möchten + 原形', eg: [0, 1] }, 'sl-15.leider': { stamp: 'karte' }, 'sl-15.ton': { letters: ['?'], says: ['Kannst du am Samstag?'] },
 };
 /** 哪一条接着哪一条：[前一条, 接着的一条]。'.pack' 是这一课的词包；'#17' 是还没写的第 17 课。写新课时一起补。 */
 export const NOTE_LINKS = [
@@ -2384,7 +2681,8 @@ export const NOTE_LINKS = [
   ['sl-05.derdiedas', 'sl-06.ein'], ['sl-06.ein', 'sl-07.kein'], ['sl-03.pack', 'sl-05.pack'], ['sl-05.preis', 'sl-05.pack'], ['sl-06.ein', 'sl-08.mein'], ['sl-06.ein', 'sl-09.akk'], ['sl-08.mein', 'sl-09.akk'], ['sl-02.verb', 'sl-09.haben'], ['sl-09.haben', 'sl-09.akk'],
   ['sl-05.derdiedas', 'sl-10.es'], ['sl-05.derdiedas', 'sl-10.plural'], ['sl-02.lang', 'sl-10.kurz'], ['sl-02.zweite', 'sl-11.zeit'], ['sl-05.pack', 'sl-11.pack'], ['sl-11.halb', 'sl-11.pack'], ['sl-11.zeit', 'sl-12.trenn'], ['sl-12.betont', 'sl-12.trenn'],
   ['sl-08.imk', 'sl-11a.amim'], ['sl-11a.wann', 'sl-11a.lang'], ['sl-11a.wann', 'sl-11.esist'], ['sl-11a.pack', 'sl-11.vornach'], ['sl-12.vorn', 'sl-12.trenn'], ['sl-12.trenn', 'sl-12.ver'], ['sl-12.trenn', 'sl-12a.frage'], ['sl-12a.wort', 'sl-12a.lang'], ['sl-12a.pack', 'sl-13.pack'], ['sl-13.umlaut', 'sl-13.merken'],
-  ['sl-02.verb', 'sl-13.umlaut'], ['sl-06.oe', 'sl-13.ae'], ['sl-06.moechte', '#17'], ['sl-09.akk', '#20'], ['sl-09.akk', '#24'], ['sl-09.haben', '#30'], ['sl-12.trenn', 'sl-13.umlaut'], ['sl-11.zeit', '#28'],
+  ['sl-02.verb', 'sl-13.umlaut'], ['sl-06.oe', 'sl-13.ae'], ['sl-06.moechte', 'sl-15.moechte'], ['sl-09.akk', '#20'], ['sl-09.akk', '#24'], ['sl-09.haben', '#30'], ['sl-12.trenn', 'sl-13.umlaut'], ['sl-11.zeit', '#28'],
+  ['sl-04.nicht', 'sl-14.gern'], ['sl-14.gern', 'sl-14.wo'], ['sl-12.trenn', 'sl-14.wo'], ['sl-06.oe', 'sl-14.ue'], ['sl-12a.pack', 'sl-14.pack'], ['sl-11a.amim', 'sl-15.ins'], ['sl-12.trenn', 'sl-15.rahmen'], ['sl-15.koennen', 'sl-15.rahmen'], ['sl-15.rahmen', 'sl-15.moechte'], ['sl-15.koennen', '#23'], ['sl-15.koennen', '#26'],
 ];
 /** 每道练习考的是哪一条（对错记到那一条上，手帐的「常错」用）。考词、考怎么回应的不写。 */
 export const TESTS = {
@@ -2404,7 +2702,9 @@ export const TESTS = {
   'sl-11.zeit': ['sl-11:x2', 'sl-11:x3', 'sl-11:x8', 'sl-11:x9', 'sl-11:x10', 'sl-11a:x9'],
   'sl-12.trenn': ['sl-12:x2', 'sl-12:x3', 'sl-12:x4', 'sl-12:x5', 'sl-12:x7', 'sl-12:x8', 'sl-12:x9', 'unit-4:z4', 'unit-4:z6'], 'sl-12.ver': ['sl-12:x13'],
   'sl-12a.frage': ['sl-12a:x2', 'sl-12a:x3', 'sl-12a:x4', 'sl-12a:x9', 'sl-12a:x10', 'sl-12a:x11', 'unit-4:z2', 'unit-4:z14'], 'sl-12a.wort': ['sl-12a:x5', 'sl-12a:x6', 'sl-12a:x7', 'sl-12a:x8', 'unit-4:z13'],
-  'sl-13.umlaut': ['sl-13:x2', 'sl-13:x3', 'sl-13:x4', 'sl-13:x5', 'sl-13:x7', 'sl-13:x8', 'sl-13:x11', 'sl-13:x12', 'unit-4:z1', 'unit-4:z3'],
+  'sl-13.umlaut': ['sl-13:x2', 'sl-13:x3', 'sl-13:x4', 'sl-13:x5', 'sl-13:x7', 'sl-13:x8', 'sl-13:x11', 'sl-13:x12', 'sl-14:x6', 'unit-4:z1', 'unit-4:z3', 'unit-5:z6'],
+  'sl-14.gern': ['sl-14:x2', 'sl-14:x3', 'sl-14:x4', 'sl-14:x8', 'sl-14:x9', 'sl-14:x10', 'unit-5:z5', 'unit-5:z8'], 'sl-14.wo': ['sl-14:x5', 'sl-14:x7'],
+  'sl-15.koennen': ['sl-15:x2', 'sl-15:x3', 'sl-15:x4', 'unit-5:z1', 'unit-5:z2', 'unit-5:z3'], 'sl-15.rahmen': ['sl-15:x5', 'sl-15:x6', 'sl-15:x9', 'sl-15:x10', 'sl-15:x11', 'unit-5:z7'], 'sl-15.moechte': ['sl-15:x7', 'unit-5:z4'], 'sl-15.ins': ['sl-15:x8'],
 };
 
 // 30 课语法进度（docs/course-authoring.md 的进度表）：手帐页的语法地图用。写好的课以语法卡标题为准，没写的用这里的名字。
@@ -2413,7 +2713,7 @@ export const STORY_SYLLABUS = [
   ['数量与简单购买', [[5, '数字 13–100 · der / die / das'], [6, 'ein / eine · ich möchte'], [7, 'kein / nicht']]],
   ['家人与物品', [[8, 'mein / dein'], [9, 'haben + 第四格'], [10, '复数 · sein + 形容词']]],
   ['日常作息', [[11, '时间前面：um · am · im'], [12, '动词在第二位'], [13, '可分动词'], [14, '可分动词的问句 · 合成词'], [15, '换音动词']]],
-  ['兴趣与邀约', [[16, 'gern / lieber'], [17, 'können / möchten']]],
+  ['兴趣与邀约', [[16, 'gern / lieber'], [17, 'können · 句框']]],
   ['城市出行', [[18, 'mit + 第三格'], [19, '方向词 + 命令式']]],
   ['住所', [[20, 'es gibt + 第四格'], [21, 'in / auf / unter + 第三格']]],
   ['饮食与购物', [[22, '数量词 · wie viel'], [23, 'müssen / wollen'], [24, '第四格代词']]],
@@ -2688,6 +2988,71 @@ export const STORY_UNIT_SUMMARIES = [
         { ...reply('k4', '说你星期五晚上有空。', ['Am Freitag. Am Abend.', 'Am Abend habe ich Zeit.', 'Am Freitag habe ich Zeit.', 'Am Freitag, am Abend.'], ['Lena', 'Wann hast du Zeit?']), can: 0 },
         { ...reply('k5', '说 Lena 已经睡了。', ['Lena schläft schon.', 'Sie schläft schon.'], ['Tom', 'Was macht Lena?']), can: 4 },
         { ...listen('k6', 'Krause', 'Ruhezeit: von 22 bis 7 Uhr.', '几点要安静？', ['22 点到 7 点', '20 点到 7 点', '22 点到 6 点'], { say: 'Ruhezeit: von zweiundzwanzig bis sieben Uhr.' }), can: 3 },
+      ],
+    },
+  },
+  {
+    unit: 5, after: 'sl-15', title: '第 5 单元 · 兴趣与邀约', titleDe: 'gern · können',
+    canDo: ['说喜欢和不喜欢做什么', '约人一起去', '答应，或者婉拒', '听懂时间和碰头的地方'],
+    rule: 'gern 放在动词后面。kann、möchte 放第二位，另一个动词用原形，放到句子最后。',
+    tables: [
+      { head: ['', 'können', 'möchten'], fresh: [3, 4, 5], rows: PERS.map((p, i) => [p, KANN[i], MOECHTE[i]]) },
+      { head: ['', '例子'], labels: ['可分动词', 'können', 'möchten'], rows: [['', 'Ich stehe um sieben auf.'], ['', 'Ich kann um sieben aufstehen.'], ['', 'Ich möchte ins Kino gehen.']] },
+    ],
+    // 先教再考：wir / ihr / Sie 的 können（Lena 要学习，Krause 顺势问 Tom 能不能小声洗碗）
+    intro: {
+      lines: [
+        line('Lena', 'Könnt ihr bitte leise sein? Ich lerne.', '你们能小声点吗？我在学习。'),
+        line('Tom', 'Klar! Wir können leise kochen.', '没问题！我们可以小声做饭。'),
+        line('Krause', 'Herr Becker, können Sie auch leise spülen?', 'Becker 先生，您也能小声洗碗吗？'),
+        line('Tom', 'Äh, ich spüle nicht gern.', '呃，我不喜欢洗碗。'),
+      ],
+      card: { kind: 'grammar', title: 'wir · ihr · Sie', all: true, table: { head: ['', 'können'], rows: PERS.map((p, i) => [p, KANN[i]]) },
+        drill: [
+          { line: 0, de: 'Könnt ihr bitte leise sein?', zh: '你们能小声点吗？', v: 'Könnt', no: 'Können', sj: 'ihr', row: 4 },
+          { line: 1, de: 'Wir können leise kochen.', zh: '我们可以小声做饭。', v: 'können', no: 'könnt', sj: 'Wir', row: 3 },
+          { line: 2, de: 'können Sie auch leise spülen?', zh: '您也能小声洗碗吗？', v: 'können', no: 'kann', sj: 'Sie', row: 5 },
+        ] },
+    },
+    newRows: [
+      { de: 'Möchtet ihr mitkommen?', zh: '你们想一起来吗？' },
+      { de: 'Wir möchten ins Kino gehen.', zh: '我们想去看电影。' },
+      { de: 'Tom und Lena können heute nicht.', zh: 'Tom 和 Lena 今天不行。' },
+    ],
+    exercises: [
+      choice('z1', '___ ihr leise sein?', ['Könnt', 'Können', 'Kann']),
+      choice('z2', 'Wir ___ am Sonntag mitkommen.', ['können', 'könnt', 'kann']),
+      choice('z3', 'Herr Krause, ___ Sie gut kochen?', ['können', 'kann', 'könnt']),
+      choice('z4', '___ ihr ins Kino gehen?', ['Möchtet', 'Möchten', 'Möchtest'], { hint: '主语是 ihr，用 möchtet' }),
+      choice('z5', 'Ich lese gern, aber ich spüle ___ gern.', ['nicht', 'kein', 'keine'], { hint: '否定 gern，用 nicht' }),
+      choice('z6', 'Tom ___ gern fern.', ['sieht', 'seht', 'sehe'], { hint: 'fernsehen：er sieht … fern' }),
+      assemble('z7', '你们能一起来吗？', 'Könnt ihr mitkommen?', ['kommt', 'können'], 'könnt 放最前面，mitkommen 放最后。'),
+      assemble('z8', '我更愿意听音乐。', 'Ich höre lieber Musik.', ['gern', 'hört'], 'lieber 放在动词后面、Musik 前面。'),
+    ],
+    // 小测：Tom 在群里约人踢球，Lena 说不行，一听有饭吃又来了
+    quiz: {
+      listen: {
+        lines: [
+          line('Tom', 'Hallo, ihr zwei! Am Sonntag spiele ich Fußball. Möchtet ihr mitkommen?', '你们两个好！星期天我去踢球。想一起来吗？'),
+          line('Lin', 'Ich spiele nicht gern Fußball. Aber ich kann Fotos machen. Wann?', '我不喜欢踢球。不过我可以拍照。几点？'),
+          line('Tom', 'Um Viertel nach drei. Treffpunkt: Haltestelle.', '三点一刻。车站碰头。'),
+          line('Lena', 'Ich kann leider nicht. Ich habe am Montag Prüfung.', '可惜我不行。我星期一有考试。'),
+          line('Tom', 'Um sieben koche ich für alle. Kannst du dann?', '七点我给大家做饭。那时候你行吗？'),
+          line('Lena', 'Essen? Ja, gern!', '吃饭？好啊！'),
+        ],
+      },
+      questions: [
+        { ...choice('q1', 'Tom 星期天做什么？', ['Fußball spielen', 'schwimmen', 'joggen']), type: 'heardChoice', can: 0, from: [0] },
+        { ...choice('q2', '几点碰头？', ['3:15', '2:45', '3:30']), type: 'heardChoice', can: 3, from: [2] },
+        { ...choice('q3', '踢球的时候 Lin 做什么？', ['Fotos machen', 'Musik hören', 'kochen']), type: 'heardChoice', can: 0, from: [1] },
+        { ...choice('q4', 'Lena 什么时候来？', ['um sieben', 'um Viertel nach drei', 'am Montag']), type: 'heardChoice', can: 3, from: [3, 4, 5] },
+      ],
+      speak: [
+        { ...reply('k1', '说你喜欢看书。', ['Ich lese gern.'], ['Lena', 'Was machst du gern?']), can: 0 },
+        { ...reply('k2', '说你不喜欢洗碗。', ['Nein, ich spüle nicht gern.', 'Ich spüle nicht gern.', 'Nein, nicht gern.'], ['Lena', 'Spülst du gern?']), can: 0 },
+        { ...reply('k3', '约 Lena 去看电影。', ['Möchtest du ins Kino gehen?', 'Lena, möchtest du ins Kino gehen?']), can: 1 },
+        { ...reply('k4', '说可惜星期五不行。', ['Am Freitag kann ich leider nicht.', 'Leider nicht.', 'Ich kann leider nicht.'], ['Tom', 'Kannst du am Freitag?']), can: 2 },
+        { ...reply('k5', '说行，星期六你能去。', ['Ja, am Samstag kann ich.', 'Ja, am Samstag kann ich mitkommen.', 'Ja, gern!'], ['Tom', 'Kannst du am Samstag?']), can: 2 },
       ],
     },
   },

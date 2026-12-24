@@ -139,10 +139,10 @@ const pick = (list, n, seed) => list.map((x, i) => [x, Math.imul(seed + i * 7919
 const hash = t => [...t].reduce((h, c) => Math.imul(h, 31) + c.charCodeAt(0) | 0, 7) >>> 0;
 const parts = zh => zh.replace(/（.*?）/g, '').split(/[；，、\s]+/).filter(Boolean);
 export const LEVELS = [['mean'], ['hear', 'pic'], ['gap', 'art'], ['type']];
-/** 单看图容易猜成别的（fertig 像烤面包，die Minute 像钟）：贴纸只配预习和词卡，不拿来考。 */
-const NO_PIC_ASK = new Set(['fertig', 'die Minute']);
-/** 两张图都是在告别，选哪个都说得通：不互相当错误选项。 */
-const ALIKE = [['Tschüss!', 'Auf Wiedersehen!']];
+/** 单看图容易猜成别的（fertig 像烤面包，die Minute 像钟，pünktlich 像八点，gern 像爱）：贴纸只配预习和词卡，不拿来考。 */
+const NO_PIC_ASK = new Set(['fertig', 'die Minute', 'pünktlich', 'gern']);
+/** 看一张图，选哪个都说得通的两个词（都在告别；都在往前走）：不互相当错误选项。 */
+const ALIKE = [['Tschüss!', 'Auf Wiedersehen!'], ['gehen', 'kommen']];
 const alike = (a, b) => ALIKE.some(x => x.includes(a) && x.includes(b));
 /** 这个词这一级考哪一种：能看图的一半看图，名词一半考冠词，其余考默认那种。seed 让同一个词每次不一样。 */
 export function kindOf(lesson, word, stage, seed = 0) {

@@ -1,0 +1,45 @@
+/* 群聊（设计第 39 轮）。底色还是手帐的点阵纸，气泡是贴纸；颜色、圆角、阴影都用 tokens.css。做进应用时接在 heft.css 末尾。 */
+.hf-chat{margin:0 -24px;flex:1 0 auto}
+.hf-chat header{position:sticky;top:calc(var(--pad,0px)*-1);z-index:3;display:flex;align-items:center;gap:12px;padding:8px 24px;background:var(--card);box-shadow:var(--shadow-paper)}
+.hf-chat header::before{content:"";position:absolute;inset:0;border:solid var(--line-strong);border-width:1.3px 0;filter:url(#rough-box);pointer-events:none}
+.hf-chat .pts{display:flex}.hf-chat .pts .md-pt{width:34px;height:34px;border-radius:10px;box-shadow:0 0 0 2.5px var(--card)}.hf-chat .pts .md-pt{isolation:isolate}.hf-chat .pts .md-pt+.md-pt{margin-left:-8px}
+.hf-chat header b{display:block;font:650 18px/22px var(--font-sans)}.hf-chat header small{display:block;font:400 13px/17px var(--font-sans);color:var(--muted)}
+.hf-chat .log{display:flex;flex-direction:column;gap:12px;padding:12px 20px 10px}
+.hf-chat .day{align-self:center;padding:2px 12px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--line) 55%,transparent);font:500 13px/20px var(--font-sans);color:var(--ink-2)}
+.msg{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:12px;align-items:start}
+.msg.more{margin-top:-6px}.msg .md-pt{width:38px;height:38px;border-radius:11px;margin-top:2px}
+.msg .md-name{margin-bottom:3px}
+.msg.own{grid-template-columns:minmax(0,1fr)}
+.brow{display:flex;align-items:center;gap:2px}.msg.own .brow{flex-direction:row-reverse}
+.brow .md-key.s{flex:none;justify-content:center;min-width:44px;min-height:44px}.brow .md-key.s svg{width:30px;height:30px}.msg.on .brow .md-key.s svg{animation:hf-talk .5s ease-in-out infinite alternate}
+@keyframes hf-talk{to{scale:1.16}}
+.bub{position:relative;min-width:0;padding:7px 12px 8px;border:4px solid var(--sticker-edge);border-radius:var(--radius-lg);background:var(--card);box-shadow:var(--shadow-sticker);cursor:pointer}
+.msg.own .bub{background:var(--wash)}
+/* 气泡的小尾巴：接在白边的外上角 */
+.msg:not(.more) .bub::before{content:"";position:absolute;top:-4px;left:-14px;width:14px;height:16px;background:var(--sticker-edge);clip-path:path("M0 0H14V16H10C10 9 7 3 0 0Z")}
+.msg:not(.more) .bub{border-top-left-radius:6px}
+.msg.own:not(.more) .bub{border-top-left-radius:var(--radius-lg);border-top-right-radius:6px}
+.msg.own:not(.more) .bub::before{left:auto;right:-14px;transform:scaleX(-1)}
+.bub>*{position:relative;z-index:1}
+.bub .de{font:500 19px/28px var(--font-sans);color:var(--ink)}
+.bub .md-zh{color:var(--ink-2)}
+/* 时间靠右下角：最后一行放得下就在同一行，放不下只多占一小截。有中文时跟在中文后面 */
+.bub p{display:flow-root}.bub time{float:right;margin:10px 0 0 10px;font:500 12px/16px var(--font-sans);color:var(--muted)}.bub .md-zh time{margin-top:5px}
+.hf-body:not(.nozh) .hf-chat .bub .de time{display:none}
+.nozh .bub .md-zh,.hf-quote .bub .md-zh{display:none}
+.bub .hf-w.on{box-shadow:none}.bub .md-new.md-hl{background-size:104% 52%;background-repeat:no-repeat;background-position:-2px 92%;padding-bottom:0}
+/* 正在打字 */
+.msg.wt .brow,.msg.wt .bub{display:flex;gap:6px;width:max-content;padding:12px 14px;cursor:default}
+.msg.wt .bub i{width:8px;height:8px;border-radius:50%;background:var(--unlit);animation:hf-dot .9s ease-in-out infinite}.msg.wt .bub i:nth-child(2){animation-delay:.15s}.msg.wt .bub i:nth-child(3){animation-delay:.3s}
+@keyframes hf-dot{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
+/* 释义纸条 */
+.msg .md-gloss{scroll-margin:70px 0 40px;margin:9px 0 2px;transform:rotate(.8deg)}.msg.own .md-gloss{margin-left:auto;width:min(100%,280px)}.msg .md-gloss.old{grid-template-columns:1fr}
+.msg .md-gloss.old>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+/* 答题那一屏 */
+/* 引用的气泡占满题面那一格（104，矮屏 84），题目就落在作答线上（240 / 204）；气泡太高才往下让，中间至少留 --g2 */
+.hf-run .mat .hf-quote:has(.msg){min-height:var(--mat);margin:0 -4px var(--g2)}.hf-run.p34.qz .mat .hf-quote:has(.msg)+*{margin-top:0}
+@media (prefers-reduced-motion:reduce){.msg *,.hf-gloss{animation:none!important}}
+/* 窄屏：句子填上词以后还在一行，下面的选项不会往下掉 */
+@container phone (max-width:380px){.hf-run .mat .hf-quote:has(.msg)+.cz.big1{font-size:24px}.hf-run .mat .hf-quote:has(.msg)+.cz.big1 .gap{min-width:60px}}
+/* 批改条升上来以后，最后一个选项也露全（正文底部有一段淡出） */
+.hf-run .mat:has(.msg)+.ops{scroll-margin-bottom:24px}

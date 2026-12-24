@@ -47,7 +47,7 @@ test('换手机：拒绝无效口令和进度格式', () => {
 });
 
 test('课程顺序：第 1–4 课 → 第 1 单元总表与小测 → 第 5–7 课 → 第 2 单元 → 第 8–10 课 → 第 3 单元总表与小测', () => {
-  assert.deepEqual(course().map(i => i.id), ['sl-01', 'sl-02', 'sl-03', 'sl-04', 'unit-1', 'sl-05', 'sl-06', 'sl-07', 'unit-2', 'sl-08', 'sl-09', 'sl-10', 'unit-3', 'sl-11a', 'sl-11', 'sl-12', 'sl-12a', 'sl-13', 'unit-4']);
+  assert.deepEqual(course().map(i => i.id), ['sl-01', 'sl-02', 'sl-03', 'sl-04', 'unit-1', 'sl-05', 'sl-06', 'sl-07', 'unit-2', 'sl-08', 'sl-09', 'sl-10', 'unit-3', 'sl-11a', 'sl-11', 'sl-12', 'sl-12a', 'sl-13', 'unit-4', 'sl-14', 'sl-15', 'unit-5']);
 });
 
 test('一天学一天的量：学完第 1 天就休息，第二天接着第 2 天，再下一天才是下一课', () => {
@@ -178,7 +178,7 @@ test('语法卡的小题都出自已经读过的课文原句，答案对得上�
       assert.ok(d.line <= c.after, `${l.id} ${d.de} 出在这张卡之前`);
       assert.ok(l.lines[d.line].de.includes(d.de), `${l.id} ${d.de} 是课文原句`);
       assert.ok(d.de.includes(d.v) && l.lines[d.line].de.split(/[^A-Za-zÄÖÜäöüß]+/).includes(d.sj), `${l.id} ${d.de} 标得出动词和主语`);
-      assert.equal(c.table.rows[d.row][d.col || 1], c.table.labels ? d.say : d.v.toLowerCase(), `${l.id} ${d.de} 的答案就是表里那一格`); // 冠词表一格是“冠词 + 名词”
+      assert.equal(c.table.rows[d.row][d.col || 1].replace('⁠', ''), c.table.labels ? d.say : d.v.toLowerCase(), `${l.id} ${d.de} 的答案就是表里那一格`); // 冠词表一格是“冠词 + 名词”
       [].concat(d.no).forEach(n => assert.notEqual(n, d.v));
     }
   }

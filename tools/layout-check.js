@@ -183,7 +183,7 @@ export async function checkBook({ pause = 60 } = {}) {
   const { UNITS, nodesOf, PLAN, lessonOf } = await import('../heft/js/graph.js'), undo = still(), play = HTMLMediaElement.prototype.play, out = [], stopErr = errors(out); let n = 0;
   HTMLMediaElement.prototype.play = () => Promise.reject(new Error('排版检查时不放声音'));
   const ls = Object.keys(PLAN).map(Number), e = encodeURIComponent;
-  const pages = ['', ...UNITS.map(u => `u/${u.n}`), ...['gm', 'wd', 'pr', 'tp'].map(k => `i/${k}`), 'c/0', 'c/1', 'c/2', 't/1', 't/2', 't/3', 't/4', ...ls.map(k => `l/${k}`), ...ls.flatMap(k => nodesOf(k).map(x => `p/${e(x.id)}`)), ...ls.flatMap(k => (lessonOf(k)?.words || []).map((_, i) => `w/${k}/${i}`)), 's/9/listen', 's/9/cards/', 's/12/dict', 's/12/shadow'];
+  const pages = ['', ...UNITS.map(u => `u/${u.n}`), ...['gm', 'wd', 'pr', 'tp'].map(k => `i/${k}`), 'c/0', 'c/1', 'c/2', 't/1', 't/2', 't/3', 't/4', 't/5', ...ls.map(k => `l/${k}`), ...ls.flatMap(k => nodesOf(k).map(x => `p/${e(x.id)}`)), ...ls.flatMap(k => (lessonOf(k)?.words || []).map((_, i) => `w/${k}/${i}`)), 's/9/listen', 's/9/cards/', 's/12/dict', 's/12/shadow'];
   try {
     for (const h of pages) {
       const want = `#/heft${h ? `/${h}` : ''}`; let page = null;

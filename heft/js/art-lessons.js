@@ -542,17 +542,15 @@ const sl11 = svg('0 0 300 220', `
   ${ink(1.7, '<path d="M4 206C90 205 210 206.5 296 206"/>')}
   ${lead('M64 30C74 36 82 42 90 46', 'M205 28V36')}`);
 
-// sl-12 Tom 的一天：Tom 靠着左边门框，竖着一根手指一本正经地讲；墙上的钟指十点；
+// sl-12 Tom 的一天：Tom 靠着左边门框，指着作息表一本正经地讲；墙上的钟指十点；
 // 右边贴着他的作息表，22:00 那一行用马克笔涂了（“一整个小时”）
 const PLAN12 = 'M186 50H278V180H186Z';
 const sl12 = svg('0 0 300 220', `
   ${off(`<path d="M12 24H30V206H12Z" style="fill:${BREAD}"/>`, 1.4, 1.2)}
   ${ink(1.7, '<path d="M12 206V24H30V206"/><path d="M30 24H70"/>')}
   ${bust('tom', 8, 74, 2.75, 1.7, -6)}
-  ${arm('M108 200C116 180 126 160 134 140', [96, 128, 50, 84], K.sky, 13)}
-  <path d="M127 126V100C127 95.5 135 95.5 135 100V126Z" style="fill:${K.card}"/>
-  <path d="M123 128C123 121 145 121 145 128V136C145 143 123 143 123 136Z" style="fill:${K.card}"/>
-  ${ink(1.7, '<path d="M127 122V100C127 95.5 135 95.5 135 100V122"/><path d="M123 128C123 121 145 121 145 128V136C145 143 123 143 123 136Z"/><path d="M135 124V130M140 124V130"/>')}
+  ${arm('M106 200C114 176 122 156 138 146', [94, 134, 56, 78], K.sky, 13)}
+  <g transform="translate(196 104) scale(-.72 .72)"><path d="M84 44H66C62 44 60 46 58 47H34C30 47 30 55 34 55H56C53 57 53 62 56 63C53 65 53 70 57 71C55 73 57 77 61 77L84 76Z" style="fill:${K.card}"/>${ink(1.7 / .72, '<path d="M84 44H66C62 44 60 46 58 47H34C30 47 30 55 34 55H56C53 57 53 62 56 63C53 65 53 70 57 71C55 73 57 77 61 77L84 76Z"/><path d="M56 55H66M56 63H66M57 71H66"/>')}</g>
   ${clock(166, 54, 20, 1.6, 10, 0)}
   ${off(`<path d="${PLAN12}" style="fill:${K.wash}"/>`, 2.2, 1.8)}
   <path d="${PLAN12}" style="fill:${K.card}"/>
@@ -1629,4 +1627,186 @@ const sl12a = svg('0 0 300 220', `
 Object.assign(SCENES, {
   'sl-11a': { svg: sl11a, labels: [{ de: 'der Montag', art: 'der', x: 0.02, y: 0.02 }, { de: 'die Prüfung', art: 'die', x: 0.58, y: 0.02 }] },
   'sl-12a': { svg: sl12a, labels: [{ de: 'der Milchkaffee', art: 'der', x: 0.02, y: 0.02 }, { de: 'die Kaffeemilch', art: 'die', x: 0.49, y: 0.13 }] },
+});
+
+// ===== 第 40 轮 · 第 5 单元：贴纸 12 张 + 封面 2 张（只用前面已有的常量，不引新颜色） =====
+
+// gern：Lin 眯着眼笑，抱着一颗大大的心
+FOLK.linGern = { ...FOLK.linSh, extra: '<path d="M19.6 24.6C20.4 23.4 21.6 23.4 22.4 24.6M25.6 24.6C26.4 23.4 27.6 23.4 28.4 24.6"/><path d="M21.4 27.6C23 29.4 25 29.4 26.6 27.6"/>' };
+const HEART40 = 'M48 87C37 80 30 74 30 66.6A9 9 0 0 1 48 63A9 9 0 0 1 66 66.6C66 74 59 80 48 87Z';
+const gern = pic(`${bust('linGern', 5.8, -4, 1.76, W)}
+  <path d="M19 78H77V88H19Z" style="fill:${K.ochre}"/>${ink(W, '<path d="M19 80C18.6 83 18.6 86 18.8 88M77 80C77.4 83 77.4 86 77.2 88"/>')}
+  ${off(`<path d="${HEART40}" style="fill:${K.ink2};opacity:.25"/>`, 1.6, 1.3)}<path d="${HEART40}" style="fill:${K.coral}"/>${dots('M66 66.6C66 74 59 80 48 87C54 79 59 72 60 58.6C64 60 66 63 66 66.6Z', .18)}
+  ${ink(W, `<path d="${HEART40}"/>`)}${hi('M34.6 65.6C35 63 37 61.6 39 61.6')}
+  <path d="M27 77C27 72.6 34 71 37 74L40 78C41 82 36 84 33 83L27 82ZM69 77C69 72.6 62 71 59 74L56 78C55 82 60 84 63 83L69 82Z" style="fill:${K.card}"/>
+  ${ink(1.9, '<path d="M27 77C27 72.6 34 71 37 74L40 78C41 82 36 84 33 83L27 82M69 77C69 72.6 62 71 59 74L56 78C55 82 60 84 63 83L69 82"/><path d="M27 73.6V85.6M69 73.6V85.6"/>', 'rough-s')}`);
+
+// 值日表的一行图标（中心 x,y）：锅、扫帚、盘子。贴纸 plan 和 sl-14 封面共用
+const duty40 = [
+  (x, y, w) => `<path d="M${x - 8} ${y - 3}H${x + 8}V${y + 4}C${x + 8} ${y + 7} ${x + 6} ${y + 8} ${x + 4} ${y + 8}H${x - 4}C${x - 6} ${y + 8} ${x - 8} ${y + 7} ${x - 8} ${y + 4}Z" style="fill:${K.sky}"/>${ink(w, `<path d="M${x - 8} ${y - 3}H${x + 8}V${y + 4}C${x + 8} ${y + 7} ${x + 6} ${y + 8} ${x + 4} ${y + 8}H${x - 4}C${x - 6} ${y + 8} ${x - 8} ${y + 7} ${x - 8} ${y + 4}Z"/><path d="M${x - 11.4} ${y}H${x - 8}M${x + 8} ${y}H${x + 11.4}M${x - 3} ${y - 6.4}V${y - 10}M${x + 3} ${y - 6.4}V${y - 10}"/>`, 'rough-s')}`,
+  (x, y, w) => `<path d="M${x - 4} ${y + 1}H${x + 4}L${x + 8} ${y + 10}H${x - 8}Z" style="fill:${K.ochre}"/>${ink(w, `<path d="M${x - 4} ${y + 1}H${x + 4}L${x + 8} ${y + 10}H${x - 8}Z"/><path d="M${x} ${y + 1}L${x + .6} ${y - 11}M${x - 2} ${y + 5}L${x - 3} ${y + 9.6}M${x + 2} ${y + 5}L${x + 3} ${y + 9.6}"/>`, 'rough-s')}`,
+  (x, y, w) => `<circle cx="${x - 1}" cy="${y + 1}" r="8.6" style="fill:${K.mint}"/>${ink(w, `<circle cx="${x - 1}" cy="${y + 1}" r="8.6"/><circle cx="${x - 1}" cy="${y + 1}" r="4.6"/><circle cx="${x + 9}" cy="${y - 7}" r="2.4"/><circle cx="${x + 10.4}" cy="${y + 1}" r="1.4"/>`, 'rough-s')}`,
+];
+// der Plan：值日表，谁做什么——Tom 做饭、Lena 收拾、Lin 洗碗
+const plan = pic(`<g transform="rotate(-3 48 48)">
+  ${off(`<path d="M14 11H82V88H14Z" style="fill:${K.sky}"/>`)}<path d="M14 11H82V88H14Z" style="fill:${K.card}"/>
+  <path d="M14 11H47V88H14Z" style="fill:${K.wash}"/>
+  ${['tom', 'lena', 'lin'].map((n, i) => bust(n, 18.6, 12.4 + i * 25, .5, 1.25)).join('')}
+  ${duty40.map((d, i) => d(64, 24 + i * 25.4, 1.5)).join('')}
+  ${ink(1.4, '<path d="M14 36.6C36 36.2 60 37 82 36.6M14 62.4C36 62 60 62.8 82 62.4M47 11C46.6 36 47.4 62 47 88"/>', 'rough-s')}
+  ${ink(W, '<path d="M14 11H82V88H14Z"/>')}
+  <path d="M36 5.6H60V15H36Z" style="fill:${K.ochre};opacity:.9"/></g>`);
+
+// die Schere：张开的剪刀，珊瑚色手柄
+const BL40 = 'M42.6 53L57.4 9C64.6 20 64.4 34 53.4 57Z', BR40 = 'M53.4 53L38.6 9C31.4 20 31.6 34 42.6 57Z';
+const grip40 = 'M46 52L38 62.6A13 13 0 1 0 45.6 73.4L51.6 57Z', gripR40 = 'M50 52L58 62.6A13 13 0 1 1 50.4 73.4L44.4 57Z';
+const schere = pic(`
+  ${off(`<path d="${BL40}" style="fill:${K.sky}"/><path d="${BR40}" style="fill:${K.sky}"/>`, 1.6, 1.3)}
+  <path d="${BL40}" style="fill:${K.wash}"/>${ink(W, `<path d="${BL40}"/>`)}
+  ${off(`<path d="${grip40}" style="fill:${K.coral}"/>`, 1.4, 1.2)}<path d="${grip40}" style="fill:${K.coral}"/><circle cx="33" cy="74.4" r="6.6" style="fill:${K.white}"/>${ink(W, `<path d="${grip40}"/><circle cx="33" cy="74.4" r="6.6"/>`)}
+  <path d="${BR40}" style="fill:${K.wash}"/>${ink(W, `<path d="${BR40}"/>`)}
+  ${off(`<path d="${gripR40}" style="fill:${K.coral}"/>`, 1.4, 1.2)}<path d="${gripR40}" style="fill:${K.coral}"/><circle cx="63" cy="74.4" r="6.6" style="fill:${K.white}"/>${ink(W, `<path d="${gripR40}"/><circle cx="63" cy="74.4" r="6.6"/>`)}
+  <circle cx="48" cy="52" r="2.6" style="fill:${K.ink}"/>`);
+
+// der Stein：一块有棱有角的灰石头，旁边一颗小的
+const ST40 = 'M10 70L15 47L33 26L56 20L78 38L86 64L79 80H20Z';
+const stein = pic(`
+  ${off(`<path d="${ST40}" style="fill:${K.sky}"/>`)}<path d="${ST40}" style="fill:${K_HAIR}"/>
+  <path d="M33 26L56 20L78 38L55 45L38 41Z" style="fill:${K.card};opacity:.75"/><path d="M55 45L78 38L86 64L79 80H52Z" style="fill:${K_MOUS}"/>${dots('M55 45L78 38L86 64L79 80H52Z', .22)}
+  ${ink(W, `<path d="${ST40}"/>`)}${ink(1.7, '<path d="M33 26L38 41L55 45L78 38M38 41L15 47M38 41L29 62L20 80M55 45L52 80"/><path d="M64 56L69 61L67 68M42 56L45 61"/>', 'rough-s')}
+  <path d="M4 82L8 74L18 73L24 82L20 87H8Z" style="fill:${K_HAIR}"/>${ink(1.9, '<path d="M4 82L8 74L18 73L24 82L20 87H8Z"/>')}`);
+
+// das Papier：一沓白纸，最上面一张翘着角；旁边一个纸团
+const papier = pic(`
+  <g transform="rotate(9 50 44)">${off(`<path d="M24 12H76V78H24Z" style="fill:${K.sky}"/>`, 1.6, 1.4)}<path d="M24 12H76V78H24Z" style="fill:${K.wash}"/>${ink(W, '<path d="M24 12H76V78H24Z"/>')}</g>
+  <g transform="rotate(-4 48 44)"><path d="M22 10H74V62L60 77H22Z" style="fill:${K.card}"/>
+    <path d="M74 62C68 60 63 60 59 61C61 66 61 72 60 77Z" style="fill:${K.sky}"/>
+    ${ink(W, '<path d="M22 10H74V62L60 77H22Z"/>')}${ink(1.9, '<path d="M74 62C68 60 63 60 59 61C61 66 61 72 60 77"/>')}</g>
+  ${off('<path d="M7 75L11 68L10 62L18 61L23 56L29 60L36 61L36 68L41 74L36 80L35 86L27 85L20 89L16 84L9 83Z" style="fill:' + K.sky + '"/>', 1.4, 1.2)}<path d="M7 75L11 68L10 62L18 61L23 56L29 60L36 61L36 68L41 74L36 80L35 86L27 85L20 89L16 84L9 83Z" style="fill:${K.card}"/>
+  ${ink(2, '<path d="M7 75L11 68L10 62L18 61L23 56L29 60L36 61L36 68L41 74L36 80L35 86L27 85L20 89L16 84L9 83Z"/>')}${ink(1.4, '<path d="M18 61L21 69L15 73M23 56L27 65L36 68M21 69L28 73L25 79M28 73L35 76M16 84L19 78L12 77M27 85L29 80"/>', 'rough-s')}`);
+
+// hören：一只大耳朵，声波传进来
+const EAR40 = 'M42 45C39 24 50 10 64 11C82 12 89 30 83 46C79 57 72 59 70 70C68 82 58 88 50 84C43 80 42 73 44 66C46 60 43 54 42 45Z';
+const hoeren = pic(`
+  ${off(`<path d="${EAR40}" style="fill:${K.coral}"/>`)}<path d="${EAR40}" style="fill:${K.card}"/>
+  <path d="M53 42C52 48 57 50 56 57C55 63 60 65 63 60C65 54 71 50 73 43C70 36 58 34 53 42Z" style="fill:${K.coral};opacity:.55"/>
+  ${ink(W, `<path d="${EAR40}"/>`)}${ink(2, '<path d="M51 36C51 26 57 20 64 21C73 22 77 32 73 43C71 50 65 54 63 60C61 66 55 64 56 57C57 50 52 49 53 42C57 35 65 36 67 41"/>')}
+  ${off('<path d="M31 34C27 41 27 51 31 58M21 28C14 39 14 53 21 64M11 22C2 37 2 55 11 70" style="fill:none;stroke:' + K.sky + ';stroke-width:3.4;stroke-linecap:round"/>', 1.2, 1)}
+  ${ink(W, '<path d="M31 34C27 41 27 51 31 58M21 28C14 39 14 53 21 64M11 22C2 37 2 55 11 70"/>')}`);
+
+// die Musik：音符从五线谱上跳起来
+const musik = pic(`
+  <g style="fill:none;stroke:${K.sky};stroke-width:2.4;stroke-linecap:round">${[0, 1, 2, 3].map(i => `<path d="M6 ${46 + i * 10}C24 ${36 + i * 10} 44 ${58 + i * 10} 64 ${46 + i * 10}S84 ${42 + i * 10} 91 ${44 + i * 10}"/>`).join('')}</g>
+  ${off(`<path d="M30 22L70 12V25L30 35Z" style="fill:${K.coral}"/>`, 1.6, 1.3)}<path d="M30 22L70 12V25L30 35Z" style="fill:${K.coral}"/>
+  <g style="fill:${K.ink2}"><ellipse cx="22.6" cy="73" rx="10" ry="7.6" transform="rotate(-20 22.6 73)"/><ellipse cx="62.6" cy="63" rx="10" ry="7.6" transform="rotate(-20 62.6 63)"/></g>
+  ${ink(3, '<path d="M31.4 71V22L71.4 12V61"/>')}${ink(W, '<path d="M30 22L70 12V25L30 35Z"/><ellipse cx="22.6" cy="73" rx="10" ry="7.6" transform="rotate(-20 22.6 73)"/><ellipse cx="62.6" cy="63" rx="10" ry="7.6" transform="rotate(-20 62.6 63)"/>')}
+  <ellipse cx="75" cy="82" rx="5.4" ry="4.2" transform="rotate(-20 75 82)" style="fill:${K.ochre}"/>${ink(2, '<ellipse cx="75" cy="82" rx="5.4" ry="4.2" transform="rotate(-20 75 82)"/><path d="M80 80V63C82 67 86 67 85.4 72"/>')}`);
+
+// 银幕（左上角 x,y，宽 w 高 h）：夜空里一枚火箭。贴纸 kino 和 sl-15 封面共用
+const screen40 = (x, y, w, h, lw) => { const k = h / 50; return `<path d="M${x} ${y}H${x + w}V${y + h}H${x}Z" style="fill:${K.sky}"/>
+  <g transform="translate(${x + w / 2} ${y + h * .46}) scale(${k})"><g style="fill:${K.card}"><circle cx="-19" cy="-12" r="1.6"/><circle cx="-14" cy="8" r="1.3"/><circle cx="19" cy="10" r="1.5"/><circle cx="5" cy="-17" r="1.2"/></g>
+    <circle cx="19" cy="-10" r="5.6" style="fill:${K.ochre}"/>
+    <g transform="rotate(32)"><path d="M-4 11L0 21L4 11Z" style="fill:${K.ochre}"/><path d="M-6 3L-11.6 12H-5ZM6 3L11.6 12H5Z" style="fill:${K.coral}"/><path d="M0 -17C7.6 -10 7.6 3 5 11H-5C-7.6 3 -7.6 -10 0 -17Z" style="fill:${K.card}"/>
+      ${ink(lw / k, '<path d="M-6 3L-11.6 12H-5M6 3L11.6 12H5M0 -17C7.6 -10 7.6 3 5 11H-5C-7.6 3 -7.6 -10 0 -17Z"/><circle cx="0" cy="-4" r="2.6"/>', 'rough-s')}</g></g>`; };
+// 坐在椅子上的后脑勺（椅背顶边中点 x,y）：0 Tom、1 Lena、2 Lin
+const back40 = (who, x, y, k, lw) => { const h = [`<path d="M-9 4C-11 -8 -6 -14 0 -14S11 -8 9 4Z"/>`, `<circle cx="0" cy="-17" r="4.6"/><path d="M-9 4C-11 -8 -6 -14 0 -14S11 -8 9 4Z"/>`, `<path d="M-10.6 5C-12 -8 -7 -14 0 -14S12 -8 10.6 5Z"/>`][who], s = '<path d="M-14 22V6C-14 2 -12 0 -8 0H8C12 0 14 2 14 6V22Z"/>'; return `<g transform="translate(${x} ${y}) scale(${k})"><g style="fill:${[K.coral, K.ochre, K.ink2][who]}">${h}</g>${ink(lw / k, h)}<g style="fill:${RED}">${s}</g>${ink(lw / k, s)}</g>`; };
+// das Kino：放映厅——幕布、银幕、一排观众的后脑勺
+const kino = pic(`
+  ${off(`<path d="M8 10H88V86H8Z" style="fill:${K.ochre}"/>`)}<path d="M8 10H88V86H8Z" style="fill:${K.ink2}"/>
+  ${screen40(18, 15, 60, 44, 1.6)}${ink(1.8, '<path d="M18 15H78V59H18Z"/>')}
+  <path d="M8 10H21C22 30 19 48 14 62H8ZM88 10H75C74 30 77 48 82 62H88Z" style="fill:${K.coral}"/>
+  ${ink(1.8, '<path d="M21 10C22 30 19 48 14 62H8M75 10C74 30 77 48 82 62H88"/><path d="M14.6 11C15 28 13 44 11 58M81.4 11C81 28 83 44 85 58"/>')}
+  ${back40(1, 24, 72, .84, 1.8)}${back40(0, 48, 72, .84, 1.8)}${back40(2, 72, 72, .84, 1.8)}
+  ${ink(W, '<path d="M8 10H88V86H8Z"/>')}`);
+
+// gehen：Lena 迈开步子往前走
+const gehen = pic(`
+  ${arm('M39 60C38 68 34 73 29 79', [10, 50, 44, 42], K.ink2, 10.5)}
+  ${arm('M45 60C48 68 51 74 53 81', [30, 50, 40, 42], K.ink2, 10.5)}
+  <path d="M51 80C58 79 65 83 66 88H47C46 85 48 81 51 80Z" style="fill:${K.coral}"/><path d="M32 78L26 89L19 86C18 82 21 77 25 74Z" style="fill:${K.coral}"/>
+  ${ink(2, '<path d="M51 80C58 79 65 83 66 88H47C46 85 48 81 51 80Z"/><path d="M32 78L26 89L19 86C18 82 21 77 25 74Z"/>')}
+  ${arm('M28 46C24 52 21 56 19 61', [6, 34, 34, 38], K.mint, 9)}<circle cx="18.4" cy="63" r="3.8" style="fill:${K.card}"/>${ink(1.8, '<circle cx="18.4" cy="63" r="3.8"/>', 'rough-s')}
+  ${bust('lena', 17, 0, .96, 2)}
+  <path d="M25 45C26 52 26 58 25 64H56C55 58 55 52 55.6 45Z" style="fill:${K.mint}"/>${ink(2, '<path d="M24.6 45C26 52 26 58 25 64H56C55 58 55 52 55.8 45"/>')}
+  ${arm('M50 45C52 52 55 56 60 60', [38, 32, 36, 40], K.mint, 9)}<circle cx="62" cy="61.4" r="3.8" style="fill:${K.card}"/>${ink(1.8, '<circle cx="62" cy="61.4" r="3.8"/>', 'rough-s')}
+  <path d="M66 32H85M77.6 24L86 32L77.6 40" style="fill:none;stroke:${K.coral};stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round"/>`);
+
+// 电影票（中心 x,y）：小放映机、20:00、座位号。贴纸 karte 和 sl-15 封面共用
+const TICK40 = 'M-40 -21H40V-6A6 6 0 0 0 40 6V21H-40V6A6 6 0 0 0 -40 -6Z';
+const ticket40 = (x, y, k, rot, lw, seat = 7, c = K.ochre) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})">
+  ${off(`<path d="${TICK40}" style="fill:${K.sky}"/>`, 2 / k, 1.6 / k)}<path d="${TICK40}" style="fill:${c}"/>
+  <path d="M-32 -15H14V15H-32Z" style="fill:${K.card}"/>
+  <path d="M-27 -2H-10V10H-27ZM-10 2L-4 -1V9L-10 6Z" style="fill:${K.ink2}"/><circle cx="-23.4" cy="-6.4" r="4" style="fill:${K.ink2}"/><circle cx="-14.4" cy="-7" r="4.6" style="fill:${K.ink2}"/><circle cx="-23.4" cy="-6.4" r="1.3" style="fill:${K.card}"/><circle cx="-14.4" cy="-7" r="1.6" style="fill:${K.card}"/>
+  <path d="M0 -6H9M0 0H9M0 6H9" style="fill:none;stroke:${K.ink2};stroke-width:2;stroke-linecap:round"/>
+  ${txt(26.4, 5.4, seat, 15, K.ink, 700)}
+  ${ink(lw / k * .8, '<path d="M-32 -15H14V15H-32Z"/>', 'rough-s')}<path d="M18.4 -18V18" style="fill:none;stroke:${K.ink};stroke-width:${lw / k * .8};stroke-dasharray:2.4 3.4;stroke-linecap:round"/>
+  ${ink(lw / k, `<path d="${TICK40}"/>`)}</g>`;
+// die Karte（电影票）
+const karte = pic(ticket40(48, 48, 1, -14, W));
+
+// der Film：场记板 + 一条胶片
+const STRIP40 = 'M58 6H86V90H58Z';
+const film = pic(`
+  <g transform="rotate(7 72 48)">${off(`<path d="${STRIP40}" style="fill:${K.sky}"/>`, 1.6, 1.3)}<path d="${STRIP40}" style="fill:${K.ink2}"/>
+    ${[12, 36, 60].map((y, i) => `<rect x="64" y="${y}" width="16" height="19" rx="1.5" style="fill:${[K.sky, K.mint, K.ochre][i]}"/>`).join('')}
+    <g style="fill:${K.card}">${[...Array(9)].map((_, i) => `<rect x="59.8" y="${9.6 + i * 8.9}" width="2.6" height="4" rx=".6"/><rect x="81.6" y="${9.6 + i * 8.9}" width="2.6" height="4" rx=".6"/>`).join('')}</g>${ink(W, `<path d="${STRIP40}"/>`)}</g>
+  ${off(`<path d="M8 42H68V84H8Z" style="fill:${K.coral}"/>`)}<path d="M8 42H68V84H8Z" style="fill:${K.ink2}"/>
+  <path d="M31 53L48 63.4L31 74Z" style="fill:${K.card}"/>
+  <g transform="rotate(-15 10 40)"><path d="M8 28H68V40H8Z" style="fill:${K.card}"/><path d="M16 28H26L20 40H10ZM36 28H46L40 40H30ZM56 28H66L60 40H50Z" style="fill:${K.ink2}"/>${ink(W, '<path d="M8 28H68V40H8Z"/>')}</g>
+  ${ink(W, '<path d="M8 42H68V84H8Z"/>')}`);
+
+// pünktlich：说好 8:00，钟正好八点，Lena 已经站在这儿了
+const puenktlich = pic(`
+  ${clock(29, 34, 22, 2.1, 8, 0)}
+  ${bust('lena', 32, 33, 1.13, 2)}
+  <path d="M58 9H92V29H58Z" style="fill:${K.card}"/>${off('<path d="M58 9H92V29H58Z" style="fill:none"/>')}
+  ${txt(75, 24, '8:00', 14, K.ink, 700)}${ink(2, '<path d="M58 9H92V29H58Z"/>')}
+  <path d="M78 42L83 48L92 34" style="fill:none;stroke:${RED};stroke-width:4;stroke-linecap:round;stroke-linejoin:round" filter="url(#rough-s)"/>`);
+
+Object.assign(PICS, { gern, plan, schere, stein, papier, hoeren, musik, kino, gehen, karte, film, puenktlich });
+
+// 一摞碟子（最下面一只的底边中点 x,y，n 只，半宽 r）/ 一只碗 / 一只杯子
+const plates40 = (x, y, n, r = 26, cs = [K.card, K.sky, K.card, K.mint]) => [...Array(n)].map((_, i) => { const X = x + [0, 2.4, -1.6, 1.2][i % 4], Y = y - i * 6.4, d = `M${X - r} ${Y - 5.6}H${X + r}L${X + r - 7} ${Y}H${X - r + 7}Z`; return `<path d="${d}" style="fill:${cs[i % 4]}"/>${ink(1.5, `<path d="${d}"/>`)}`; }).join('');
+const bowl40 = (x, y, r, c, rot = 0) => { const d = `M${-r} ${-r * .8}H${r}C${r * .9} ${-r * .1} ${r * .5} 0 ${r * .4} 0H${-r * .4}C${-r * .5} 0 ${-r * .9} ${-r * .1} ${-r} ${-r * .8}Z`; return `<g transform="translate(${x} ${y}) rotate(${rot})">${off(`<path d="${d}" style="fill:${c}"/>`, 1.2, 1)}<path d="${d}" style="fill:${c}"/>${ink(1.6, `<path d="${d}"/>`)}</g>`; };
+const cup40 = (x, y, c, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M-9 -18H9L8 0H-8Z" style="fill:${c}"/>${ink(1.6, '<path d="M-9 -18H9L8 0H-8Z"/><path d="M9 -14C16 -14 16 -4 8.4 -4"/>')}</g>`;
+// sl-14 谁洗碗：水池里的碗堆成山，最上面一只杯子歪着；墙上贴着值日表
+const POT40 = 'M-23 -28H23V-4C23 -1 21 0 18 0H-18C-21 0 -23 -1 -23 -4Z', SINK40 = 'M104 150H254V180C254 186 250 188 246 188H112C107 188 104 185 104 180Z';
+const sl14 = svg('0 0 300 220', `
+  <g transform="rotate(-2 52 96)">${off(`<path d="M22 58H82V130H22Z" style="fill:${K.sky}"/>`)}<path d="M22 58H82V130H22Z" style="fill:${K.card}"/><path d="M22 58H51V130H22Z" style="fill:${K.wash}"/>
+    ${['tom', 'lena', 'lin'].map((n, i) => bust(n, 25.4, 59.6 + i * 23.6, .46, 1.1)).join('')}${duty40.map((d, i) => d(66, 70 + i * 24, 1.2)).join('')}
+    ${ink(1.1, '<path d="M22 82C42 81.6 62 82.4 82 82M22 106C42 105.6 62 106.4 82 106M51 58C50.6 82 51.4 106 51 130"/>', 'rough-s')}${ink(1.7, '<path d="M22 58H82V130H22Z"/>')}
+    <path d="M40 53H64V62H40Z" style="fill:${K.ochre};opacity:.9"/></g>
+  ${ink(8, '<path d="M270 148V92C270 76 246 76 246 92V98"/>')}<path d="M270 148V92C270 76 246 76 246 92V97" style="fill:none;stroke:${K.wash};stroke-width:4.8"/>
+  ${ink(1.7, '<path d="M262 134H278M278 126V140"/>')}
+  ${ink(1.6, '<path d="M196 104L212 64M208 104L229 80M225.4 76.4L232.6 83.4M225.4 76.4L230 71M229 80L234.4 74.6M232.6 83.4L238 78"/>')}<ellipse cx="214" cy="60" rx="5" ry="7.6" transform="rotate(24 214 60)" style="fill:${K.wash}"/>${ink(1.6, '<ellipse cx="214" cy="60" rx="5" ry="7.6" transform="rotate(24 214 60)"/>')}
+  ${plates40(138, 152, 6, 27)}
+  <g transform="translate(192 132)">${off(`<path d="${POT40}" style="fill:${K.coral}"/>`)}<path d="${POT40}" style="fill:${K.coral}"/>${dots('M8 -28H23V-4C23 -1 21 0 18 0H8Z', .18)}${ink(1.7, `<path d="${POT40}"/><path d="M-23 -20H-30M23 -20H30"/>`)}</g>
+  ${bowl40(182, 154, 25, K.sky)}${bowl40(228, 154, 22, K.ochre)}${bowl40(229, 142, 20, K.card, 6)}
+  ${bowl40(136, 114, 23, K.mint, -5)}${plates40(168, 100, 3, 25, [K.card, K.ochre, K.card, K.sky])}
+  ${cup40(130, 96, K.coral, -9)}${bowl40(166, 81, 17, K.sky, 4)}${cup40(168, 68, K.ochre, 13)}
+  ${off(`<path d="M92 146H292V153H92Z" style="fill:${K.ochre}"/>`)}<path d="M10 146H292V153H10Z" style="fill:${K.ochre}"/>
+  ${off(`<path d="${SINK40}" style="fill:${K.sky}"/>`)}<path d="${SINK40}" style="fill:${K.card}"/>${dots('M220 150H254V180C254 186 250 188 246 188H220Z', .14)}
+  <g style="fill:${K.card}"><circle cx="118" cy="148" r="6"/><circle cx="129" cy="151" r="4.4"/><circle cx="240" cy="148" r="5.6"/><circle cx="110" cy="154" r="3.6"/></g>
+  ${ink(1.7, `<path d="M104 146H10V153H104M254 146H292V153H254"/><path d="${SINK40}"/><path d="M14 153V206M288 153V206M58 153V206"/><path d="M48 176V184M68 176V184M270 172V180"/><path d="M6 206C90 205 210 206.5 296 206"/>`)}
+  ${ink(1.3, '<circle cx="118" cy="148" r="6"/><circle cx="129" cy="151" r="4.4"/><circle cx="240" cy="148" r="5.6"/><circle cx="110" cy="154" r="3.6"/>', 'rough-s')}
+  ${lead('M34 32C36 38 38 44 42 50', 'M286 34C294 66 292 110 284 142')}`);
+
+// sl-15 去看电影：后面是拉开幕布的银幕，前面两张票和一桶爆米花
+const corn40 = (x, y, r, c) => { const d = `M${x - r} ${y}C${x - r * 1.3} ${y - r} ${x - r * .3} ${y - r * 1.4} ${x} ${y - r * .8}C${x + r * .4} ${y - r * 1.5} ${x + r * 1.4} ${y - r * .8} ${x + r} ${y}C${x + r * 1.2} ${y + r} ${x - r * .9} ${y + r * 1.1} ${x - r} ${y}Z`; return `<path d="${d}" style="fill:${c}"/>${ink(1.4, `<path d="${d}"/>`, 'rough-s')}`; };
+const PAIL40 = 'M26 128H94L86 202C85.6 205 34.4 205 34 202Z';
+const sl15 = svg('0 0 300 220', `
+  ${off(`<path d="M80 42H260V148H80Z" style="fill:${K.wash}"/>`)}${screen40(102, 48, 136, 90, 1.6)}
+  <path d="M80 42H108C110 76 104 112 92 148H80ZM260 42H232C230 76 236 112 248 148H260Z" style="fill:${K.coral}"/>${dots('M80 42H92C94 76 92 112 86 148H80ZM248 42H260V148H254C248 112 246 76 248 42Z', .18)}
+  ${ink(1.7, '<path d="M80 42H260V148H80Z"/><path d="M108 42C110 76 104 112 92 148M232 42C230 76 236 112 248 148"/><path d="M104 138H236"/>')}${ink(1.2, '<path d="M94 43C95 76 92 110 86 146M246 43C245 76 248 110 254 146"/>', 'rough-s')}
+  ${ticket40(222, 148, 1.12, 9, 1.7, 8, K.mint)}${ticket40(188, 172, 1.12, -9, 1.7, 7)}
+  ${[[36, 122, 8], [52, 120, 9], [69, 121, 8], [84, 122, 8], [44, 108, 8], [61, 106, 9], [77, 110, 8], [55, 95, 7.6], [68, 94, 7]].map(([x, y, r], i) => corn40(x, y, r, i % 3 === 1 ? K.ochre : K.card)).join('')}
+  ${off(`<path d="${PAIL40}" style="fill:${K.sky}"/>`)}<path d="${PAIL40}" style="fill:${K.card}"/>
+  <path d="M26 128H38L43 204H35ZM51 128H64L64 204.4H54ZM78 128H94L86 203L75 204Z" style="fill:${RED}"/>
+  ${ink(1.7, `<path d="${PAIL40}"/>`)}${corn40(16, 200, 7, K.card)}${corn40(107, 199, 7, K.ochre)}
+  ${ink(1.7, '<path d="M8 206C90 205 210 206.5 292 206"/>')}
+  ${lead('M84 32C92 40 102 50 112 58', 'M280 34C290 66 288 106 268 132')}`);
+
+Object.assign(SCENES, {
+  'sl-14': { svg: sl14, labels: [{ de: 'der Plan', art: 'der', x: 0.02, y: 0.02 }, { de: 'die Küche', art: 'die', x: 0.62, y: 0.02 }] },
+  'sl-15': { svg: sl15, labels: [{ de: 'das Kino', art: 'das', x: 0.02, y: 0.02 }, { de: 'die Karte', art: 'die', x: 0.62, y: 0.02 }] },
 });

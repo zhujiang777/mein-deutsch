@@ -4,6 +4,7 @@ import { STORY_LESSONS, rowSay, plainWord } from '../../data/story-lessons.js';
 import { RENDER, EX, esc, lower, row, acts, listenUI, hlClass, TL_COLOR, mark, setToggle, replayLines, artDe, lemmaHtml, picFor, nounOnce } from './screens.js';
 import { Mouth, hasMouth } from './mouth.js';
 import { choiceUI, matchUI, keysRow, red, INPUT } from './play.js';
+import { chatRead } from './chat.js';
 import { feel, fx, wait, ring, under, strike, bigTick, burst, flyFrom, hop, shake, fit, calm, EASE, T } from './feel.js';
 import { player, timelineHtml, controlsHtml } from './player.js';
 import { key, q, tick, seal, hydrate, picOf, avatar, NAME } from './art.js';
@@ -131,8 +132,9 @@ RENDER.rvPack = ctx => {
 };
 
 /* ---------- 课后小材料：读一读，点词看意思 ---------- */
-RENDER.rvRead = ({ step, body, foot, next }) => {
-  const { lesson } = step, rd = lesson.reading;
+RENDER.rvRead = ctx => {
+  const { step, body, foot, next } = ctx, { lesson } = step, rd = lesson.reading;
+  if (rd.chat) return chatRead(ctx); // 群聊样子在 chat.js
   const newOf = t => rd.newWords.find(w => w.forms.includes(lower(t)));
   // 同一个人连着写的几行算一张便利贴（宿舍群里的消息会有两张）
   const notes = [];

@@ -119,37 +119,17 @@
 
 ## 第 5 单元 · 兴趣与邀约（第 16–17 课）
 
-### 第 16 课 周末干嘛 · Wer spült?
+> 2026-12-24 写成，作者审过，**以 `data/story-lessons.js` 和草稿 `lab/drafts/unit-5.md` 为准**，这里只留梗概。
 
-- **形式 / 出场**：对话。Tom、Lena、Lin。
-- **小事**：厨房水池堆满了。三个人排周末值日表：Tom 爱做饭不爱洗碗，Lena “宁可学习”，最后猜拳——Lin 输了。
-- **语法**：gern / nicht gern / lieber。表三行：gern（喜欢）、nicht gern（不喜欢）、lieber（更愿意），位置都在动词后面：`Ich koche gern.` 小空：填 gern 还是 lieber。
-- **样句**：Ich koche gern, aber ich spüle nicht gern. · Was machst du gern? · Ich lerne lieber. · Spielst du gern Fußball? – Nein, ich schwimme lieber.
-- **词**：gern · lieber · machen · spülen（第 3 课小材料里见过）· putzen · das Wochenende · der Plan · zusammen · allein · immer / nie 复用；短语 Schere, Stein, Papier! · Na gut.
-- **词包**：爱好，分两组——动起来的（Fußball spielen、schwimmen、tanzen、joggen、wandern、Sport machen）；坐下来的（Musik hören、lesen、Filme sehen、Gitarre spielen、kochen、reisen）。
-- **发音**：ü。舌头摆在 i 的位置，嘴唇收圆：spülen、Müll、Küche、fünf。
-- **还不能用**：mögen 的变位（`Ich mag …` 留到第 24 课）；情态动词；am liebsten。
-- **小材料**：贴在冰箱上的值日表（Putzplan），生活小贴士讲合租的值日。
-- **学完能做到**：说喜欢和不喜欢做什么。
+| 课 | id | 发生什么 | 语法 | 词包 | 发音 |
+|---|---|---|---|---|---|
+| 16 谁洗碗 · Wer spült? | `sl-14` | 三个人各说喜欢做什么，石头剪刀布，Lin 输了去洗碗 | gern、nicht gern、lieber 放在动词后面 | 爱好 | ü 的长和短 |
+| 17 去看电影 · Kannst du am Samstag? | `sl-15` | Lin 约 Lena 看电影，Tom 也想去，结果被派去洗碗 | können + 句末的动词原形（句框） | 回应邀请 | 句子的语调 |
 
-### 第 17 课 一起去吗 · Hast du Zeit?
-
-- **形式 / 出场**：对话。Lin、Lena；Tom 最后出场。
-- **小事**：Lin 想约 Lena 看电影。星期五她有考试，星期六可以——约好了。Tom 探头：“我随时都有空！”没人理他。
-- **语法**：情态动词和句框：können、möchten。情态动词在第二位，另一个动词用不定式放句末：`Ich kann am Freitag nicht kommen.` 表：können 的六个人称 + 一行句框示意。小空：句末填哪个不定式 / 第二位填 kann 还是 kannst。
-- **样句**：Möchtest du am Samstag ins Kino gehen? · Am Freitag kann ich nicht. · Kannst du am Samstag? – Ja, gern! · Wann und wo? – Um sieben, hier.
-- **词**：können · gehen · das Kino · der Film · die Zeit（Hast du Zeit?）· leider · vielleicht · frei · treffen 只用不定式；`ins Kino` 按整体短语（去哪儿的规则不讲）
-- **词包**：无。
-- **发音**：句子的语调。是非问句句末上扬，W 问句和陈述句句末下降：`Kommst du? ↗`、`Wann kommst du? ↘`
-- **还不能用**：müssen / wollen（“我得学习”说成 `Ich habe Prüfung.`）；第三格（mit dir 不出现）。
-- **小材料**：三个人的群聊——改时间、改地点，最后定下来。
-- **学完能做到**：邀请、接受、婉拒。
-
-### 第 5 单元总表和小测
-
-- **总表**：können 和 möchten 的六个人称；句框示意；gern 三级。
-- **小测听力**：Tom 的语音邀请（地点、星期、钟点各一个要听准）。
-- **开口**：说喜欢做什么；约人；说哪天不行、哪天可以。
+- **总表**：können、möchten 六个人称；句框和可分动词并排。möchten 在课里只当贴士。
+- **小测听力**：Tom 约人踢球，Lena 说不行，一听有饭吃又来了。
+- **后面要用到**：能和可分动词一样把句子框住，第 23 课 müssen / wollen、第 26 课 sollen / dürfen 直接接着讲；ins / im Kino 只整句记过，去哪儿和在哪儿的规则第 21 课讲。
+- 第 17 课的小材料画成手机群聊（`reading.chat`），以后别的群聊照用。
 
 ---
 

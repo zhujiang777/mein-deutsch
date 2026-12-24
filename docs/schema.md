@@ -102,6 +102,7 @@
 | `wordPack` | ? 词包：`{ title, items: [{ n, de }], refs, inText, exercises }`。`refs` 是词库里对应的词条，`inText` 是课文里真的出现的成员 |
 | `wordPack.groups` | ? 有规律的成套词（数字 13–100）拆成几组，一组一屏：`{ title, rule }`，`rule` 是一两句讲解。这时 `items[]` 每条带 `g`（第几组）和 `mark`（方括号标出这一组共同的那一段，如 `drei[zehn]`）；小题带 `g` 的紧跟在那一组后面，不带的放最后 |
 | `reading.newWords` | 小材料里的新词 3–5 个：`{ de, zh, forms }`，`forms` 是文中出现的小写词形 |
+| `reading.chat` | ? 填了就画成手机群聊（`heft/js/chat.js`），不填是便利贴：`{ name 群名, day 日期条, times 每条的发送时间 }`，`times` 和 `lines` 一样多；时间别和题目里的钟点撞上。Lin 发的自动在右边 |
 | `reading.kind` | `'read'`（泛读）或 `'listen'`（泛听） |
 
 选择题的正确项都写在第一个（`answer: 0`），页面负责打乱。
