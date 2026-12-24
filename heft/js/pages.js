@@ -1,15 +1,14 @@
 // 不是题目的那几屏（设计第 34 轮）：课的封面卡（过渡屏、发音小节结束）、第 1 天完成页、整课完成页、可分动词拆开、钟点小钟。
 import { STORY_LESSONS } from '../../data/story-lessons.js';
 import { esc, artDe, acts, picFor, mark } from './screens.js';
-import { sceneOf, key, q, ico, hydrate } from './art.js';
+import { sceneOf, key, q, hydrate } from './art.js';
 import { playLine, playWord } from './audio.js';
 import { calm, wait, feel, fx, buzz, bigTick, flyFrom } from './feel.js';
 
 /** 首页那幅画，放进别的屏用。 */
 export const sceneHtml = (id, cls = '') => { const s = sceneOf(id); return s ? `<div class="scn ${cls}">${s.svg}${(s.labels || []).map(l => `<span style="left:${l.x * 100}%;top:${l.y * 100}%">${l.art ? `<b class="md-art ${l.art}">${l.art}</b> ` : ''}${esc(l.de.replace(/^(der|die|das) /, ''))}</span>`).join('')}</div>` : ''; };
-export const planHtml = list => `<p class="plan">${list.map(x => `<span>${x}</span>`).join(ico('arrow'))}</p>`;
-/** 课的封面卡：画 + 第几课 + 课名 + 今天学哪几样。leaf：上面盖着的那张纸翻过去才露出来。 */
-export const coverCard = ({ id, no, title, plan, leaf = false }) => `<div class="turn"><article class="lesson"><i class="md-tape"></i>${sceneHtml(id)}<div class="ti"><p class="nn">${esc(no)}</p><h1>${esc(title)}</h1>${plan?.length ? planHtml(plan) : ''}</div></article>${leaf ? '<i class="leaf"></i>' : ''}</div>`;
+/** 课的封面卡：画 + 第几课 + 课名。leaf：上面盖着的那张纸翻过去才露出来。 */
+export const coverCard = ({ id, no, title, leaf = false }) => `<div class="turn"><article class="lesson"><i class="md-tape"></i>${sceneHtml(id)}<div class="ti"><p class="nn">${esc(no)}</p><h1>${esc(title)}</h1></div></article>${leaf ? '<i class="leaf"></i>' : ''}</div>`;
 const stamp = n => `<svg class="seal" viewBox="0 0 66 66"><use href="#stampsym"/><text class="n" x="33" y="42" text-anchor="middle" filter="url(#rough-s)">${n}</text></svg>`;
 
 /* ---------- 完成页 ---------- */

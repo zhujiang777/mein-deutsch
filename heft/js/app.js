@@ -1,5 +1,5 @@
 // 试学课入口：首页手帐本 → 一课一屏一屏走 → 完成页。产品规则见 docs/product.md，界面规范见设计系统 README。
-import { migrate, addWrong, noteMissed, noteGrammar, notePoint, ratePack, rateWrong, load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=31';
+import { migrate, addWrong, noteMissed, noteGrammar, notePoint, ratePack, rateWrong, load, save, needsIntro, exportCode, importCode, clock, today, course, findItem, reviewQueue, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, savePlace, placeOf, blank, dayKey, KEY } from './store.js?v=32';
 import { buildLesson, buildQuiz, buildReview, rulerOf, askAgain, mistake, isGrammar } from './flow.js';
 import { hydrate, lessonRuler, artReady, sceneOf, seal, ico, avatar } from './art.js';
 import { bigTick, fx } from './feel.js';
@@ -28,15 +28,10 @@ const coverOf = item => item.kind === 'quiz' ? '单元小测' : (item.lesson.cov
 const numOf = item => item.kind === 'quiz' ? item.unit.unit : item.lesson.n;
 const unitOf = item => item.kind === 'quiz' ? item.unit.unit : item.lesson.unit;
 const shortOf = item => item.kind === 'quiz' ? '小测' : `第 ${item.lesson.n} 课`;
-function planSteps(item) {
+/** 首页按钮上面写的时长。每天的流程都一样，不写出来（见 docs/design.md）。 */
+function minsOf(item) {
   const part = item.kind === 'lesson' ? partOf(state, item.lesson) : 0;
-  const steps = item.kind === 'quiz' ? ['总表', '小测'] : part === 1 ? [...(item.lesson.sounds ? ['发音'] : []), '预习', '听', '精读'] : part === 2 ? [...(item.lesson.packDay === 2 ? ['数字'] : []), '练习', '听写', '跟读'] : ['预习', '听', '精读', '听写', '跟读'];
-  return steps;
-}
-function planOf(item, hasReview) {
-  const part = item.kind === 'lesson' ? partOf(state, item.lesson) : 0, steps = planSteps(item);
-  const mins = item.kind === 'quiz' ? 10 : part === 1 && item.lesson.sounds ? 20 : part ? 15 : 20;
-  return [...(hasReview ? ['复习'] : []), ...steps].join('<i>→</i>') + `<i>·</i>约 ${mins} 分钟`;
+  return item.kind === 'quiz' ? 10 : part === 1 && item.lesson.sounds ? 20 : part ? 15 : 20;
 }
 
 // 底栏只画一次、固定在屏幕底部：三页切换时它不动，只有选中的那团蓝色滑过去（2026-11-17 改，原来首页的底栏画在会缩放的画布里，和另两页对不上）
@@ -99,7 +94,6 @@ function home() {
     : '<svg viewBox="0 0 300 158" style="height:174px"><use href="#scene" width="300" height="190"/></svg>';
   const resume = item.kind === 'lesson' && placeOf(state, item.id) > 0;
   const label = reviewOnly ? (t.cards ? `复习 ${t.cards} 题` : '复习') : t.reviews ? (t.cards ? `先复习 ${t.cards} 题` : '先复习') : resume ? '接着学' : '开始今天的课';
-  const plan = reviewOnly ? '复习<i>·</i>约 5 分钟' : planOf(item, t.reviews > 0);
   const stamped = t.kind === 'rest' && t.item; // 今天真的学完了一课，才盖日期章
   const lp = item.kind === 'lesson' && item.lesson.days > 1 ? state.lessons[item.id] || {} : null; // 两天课：名签上写第几天
   const days = lp ? `<p class="s">第 ${lp.done != null || (lp.d1 != null && !(t.kind === 'rest' && t.item === item)) ? 2 : 1} 天</p>` : '';
@@ -125,7 +119,7 @@ function home() {
           : seal(numOf(item), 'stamp')}</div>
       ${resting
         ? `<p class="donel">${t.item ? '今天学完了' : '都学完了'}${t.next ? `<small>明天 · ${shortOf(t.next)}</small>` : ''}</p>`
-        : `<div class="foot"><p class="plan ${t.reviews > 0 && !reviewOnly ? 'tight' : ''}">${plan}</p><button type="button" class="md-btn wide go">${label} ${ico('arrow')}</button></div>`}
+        : `<div class="foot"><p class="mins">约 ${reviewOnly ? 5 : minsOf(item)} 分钟</p><button type="button" class="md-btn wide go">${label} ${ico('arrow')}</button></div>`}
       </div></div></div>`;
   hydrate(app); fitStage();
   // 课名按名签宽度收小；收到 22px 还放不下就换成两行（设计稿按 4 个字的课名画的，实际课名最长 9 个字）
@@ -354,10 +348,10 @@ function reviewPage() {
 
 /* ================= 复习完 → 今天的课：翻过一页，露出这一课的封面 ================= */
 function nextUp(item, again) {
-  const plan = planSteps(item), part = item.kind === 'lesson' ? partOf(state, item.lesson) : 0;
+  const part = item.kind === 'lesson' ? partOf(state, item.lesson) : 0;
   app.innerHTML = `<div class="md-page hf-page hf-run p34 bt"><div class="md-top"></div><div class="hf-body">
     <div class="rdone"><p class="hd">${bigTick('big')}<b>复习完了</b></p>${again.length ? `<p class="again"><span>明天再考</span>${again.slice(0, 6).map(w => `<button type="button" class="wd" data-w="${esc(w)}">${artDe(w)}</button>`).join('')}</p>` : ''}</div>
-    ${coverCard({ id: item.id, no: item.kind === 'quiz' ? '小测' : `${shortOf(item)}${part ? ` · 第 ${part} 天` : ''}`, title: titleOf(item), plan, leaf: true })}</div>
+    ${coverCard({ id: item.id, no: item.kind === 'quiz' ? '小测' : `${shortOf(item)}${part ? ` · 第 ${part} 天` : ''}`, title: titleOf(item), leaf: true })}</div>
     <div class="hf-foot"><div class="fi col"><button type="button" class="md-btn wide main">开始今天的课</button><button type="button" class="md-btn sec wide">今天先到这</button></div></div></div>`;
   hydrate(app); setTimeout(() => app.querySelector('.leaf') && fx('flip'), 420);
   app.querySelectorAll('[data-w]').forEach(b => { b.onclick = () => playWord(b.dataset.w); });

@@ -4,6 +4,7 @@ import { STORY_LESSONS, STORY_UNIT_SUMMARIES, SOUNDS, NOTES, NOTE_LINKS, TESTS }
 import { DAILY, migrate, addWrong, rateWrong, ratePack, noteMissed, noteGrammar, notePoint, clearPoint, clearWords, blank, needsIntro, exportCode, importCode, course, today, reviewQueue, findItem, completeLesson, completeDay1, partOf, completeQuiz, rateCard, submitCheck, markRead, dayNum, CARD_GAPS } from '../heft/js/store.js';
 import { execFileSync } from 'node:child_process';
 import { UNITS, TOTAL, nodesOf, nodeOf, got, learnt, linked, pointOf, weakPoint, weakPoints, weakWords, drillOf, cribs } from '../heft/js/graph.js';
+import { PICS } from '../heft/js/art-lessons.js';
 import { packGroups, findExercise, reviewOptions, kindOf, mistake, askAgain, spotAt, keyLine, keyGaps, buildLesson, buildQuiz, buildReview, rulerOf, correct, closest, pieces, entry, sameText, clozeAt, quizOutcome, tableGroups } from '../heft/js/flow.js';
 
 const DAY = 86400000, T0 = new Date(2026, 10, 12, 9).getTime();
@@ -455,6 +456,26 @@ test('四级题型：每个重点词每一级都出得了题，选项不重复�
     assert.ok(answer >= 0, `${word.de} ${kind} 没有正确项`);
   }
   assert.equal(kindOf(L1, L1.words[0], 3), 'type'); assert.equal(kindOf(L1, L1.words[0], 0), 'mean');
+});
+
+test('看图选词：会出看图题的词，贴纸真的画了；手帐里点名要用的贴纸也都在', () => {
+  let n = 0;
+  for (const lesson of STORY_LESSONS) for (const word of lesson.words || []) for (const stage of [0, 1, 2, 3]) for (const seed of [0, 1]) {
+    if (kindOf(lesson, word, stage, seed) !== 'pic') continue;
+    n++; const name = lesson.preview.find(p => p.de === word.de)?.pic;
+    assert.match(PICS[name] || '', /<(path|circle|rect|ellipse|text)\b/, `${lesson.id} ${word.de}：贴纸 ${name} 还没画，不能出看图题`);
+  }
+  assert.ok(n > 40, `看图题只剩 ${n} 道`);
+  for (const [id, x] of Object.entries(NOTES)) if (x.stamp) assert.ok(PICS[x.stamp], `${id} 的邮票 ${x.stamp} 没有画`);
+});
+
+test('哪一页都不写整天的流程（预习 → 听 → 精读……）：每天都一样', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs'), dir = new URL('../heft/js/', import.meta.url);
+  // flow.js 里是进度尺用的环节名，一次只显示一个，不算
+  for (const f of readdirSync(dir).filter(x => x.endsWith('.js') && x !== 'flow.js')) {
+    const code = readFileSync(new URL(f, dir), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    assert.doesNotMatch(code, /预习.{0,12}听.{0,12}精读|练习.{0,12}听写.{0,12}跟读/, `${f} 里又写了整天的流程`);
+  }
 });
 
 test('没做对的那题，这一轮最后再来一次，只来一次', () => {

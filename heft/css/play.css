@@ -324,10 +324,6 @@
 .p34 .scn b{font-weight:600}
 .p34 .scn.mini span{display:none}
 .p34 .wd{padding:5px 11px;background:var(--card);box-shadow:var(--shadow-sticker);border-radius:4px;font:600 16px/24px var(--font-sans);white-space:nowrap}
-.p34 .plan{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:500 16px/24px var(--font-sans);color:var(--ink-2)}
-.p34 .plan b{margin-right:6px;font-weight:600;color:var(--muted)}
-.p34.dn .plan{margin-top:18px}
-.p34 .plan .ico{width:18px;height:11px;color:var(--quiet)}
 .p34.bt .md-top{height:52px}
 .p34.bt .hf-body{justify-content:space-between;padding-top:0}
 .p34 .rdone .hd{display:flex;align-items:center;gap:8px;font:680 28px/40px var(--font-sans);font-stretch:85%}
@@ -341,7 +337,7 @@
 .p34 .lesson .scn{width:min(100%,46cqh);margin:0 auto}
 .p34 .ti{margin-top:14px}
 .p34 .nn{font:500 16px/22px var(--font-sans);color:var(--sky-ink)}
-.p34 .ti h1{margin:2px 0 8px;font:680 32px/38px var(--font-sans);font-stretch:85%}
+.p34 .ti h1{margin:2px 0 0;font:680 32px/38px var(--font-sans);font-stretch:85%}
 .p34 .leaf{position:absolute;inset:0;background:var(--card) repeating-linear-gradient(transparent 0 33px,var(--wash) 33px 34.2px);box-shadow:var(--shadow-paper);transform-origin:0 50%;backface-visibility:hidden;animation:p-leaf .52s .34s cubic-bezier(.5,.1,.3,1) both;pointer-events:none}
 @keyframes p-leaf{to{transform:rotateY(-104deg);opacity:.4;visibility:hidden}}
 .p34 .fin{font:680 28px/34px var(--font-sans);font-stretch:85%}

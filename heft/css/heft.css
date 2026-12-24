@@ -294,9 +294,7 @@ em{font-style:normal}
 .nbart .note{position:absolute;font:500 21px/27px var(--font-sans);white-space:nowrap}.nbart .note b{font-weight:600}
 .thick{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .12s ease-out}
 .nb .foot{position:absolute;left:0;right:0;top:612px;padding:0 20px;display:flex;flex-direction:column;gap:12px}
-.nb .plan{display:flex;justify-content:center;align-items:center;gap:5px;margin:0;font:500 14px/20px var(--font-sans);color:var(--muted);white-space:nowrap}
-.nb .plan.tight{gap:3px;font-size:13px}
-.nb .plan i{font-style:normal;color:#b4b3ac}
+.nb .mins{margin:0;text-align:center;font:500 14px/20px var(--font-sans);color:var(--muted)}
 .nb .donel{position:absolute;left:0;right:0;top:645px;margin:0;text-align:center;font:600 20px/26px var(--font-sans)}
 .nb .donel small{display:block;font:400 15px/22px var(--font-sans);color:var(--muted);margin-top:4px}
 .nb.open .cover{transform:scale(var(--zoom,4))}

@@ -1,7 +1,8 @@
 // 排版检查：把每一课、每次小测的每一屏都打开一遍，找出横向溢出、字压字、中文竖排、被底部按钮挡住的内容。
 // 在本机预览里跑（见 docs/engineering.md）：打开 /heft/，把窗口调到要查的宽度，在页面里执行
 //   const { check } = await import('/tools/layout-check.js'); await check()
-// 复习题和词卡另跑：const { checkWords } = await import('/tools/layout-check.js'); await checkWords()
+// 复习题和词卡另跑：const { checkWords } = await import('/tools/layout-check.js'); await checkWords()（先打开任意一课，首页上跑不了）
+// 首页封面另跑：const { checkHome } = await import('/tools/layout-check.js'); await checkHome()
 // 会临时改学习进度（全部学完才看得到每一屏），查完还原。check({ only: ['sl-06'] }) 只查几课。
 import { course, blank, save, load, completeLesson, completeQuiz, partOf } from '../heft/js/store.js';
 import { buildLesson, buildQuiz } from '../heft/js/flow.js';
@@ -21,6 +22,22 @@ function textBoxes(root) {
   }
   return out;
 }
+/** 整天的流程连成一串（每天都一样，哪一页都不写）。 */
+const DAYPLAN = /预习.{0,8}精读|练习.{0,8}听写.{0,8}跟读/s;
+/** 这张画是不是真的有东西：至少有一笔有大小、有颜色。 */
+const drawn = svg => svg.getBoundingClientRect().width > 8 && [...svg.querySelectorAll('path,circle,ellipse,rect,line,polyline,polygon,text')].some(x => { if (x.closest('defs,clipPath,mask')) return false; const b = x.getBBox(), c = getComputedStyle(x); return Math.max(b.width, b.height) > 4 && (c.fill !== 'none' || c.stroke !== 'none'); });
+/** 该有画却是空的：看图题、词卡、完成页、手帐里放贴纸的地方。 */
+const emptyPics = page => [...page.querySelectorAll('.pc,.s-pic>span,.sta .s-in,.un .im')].filter(el => el.getClientRects().length && !([...el.querySelectorAll('svg')].some(drawn))).map(el => `贴纸是空的：${(el.closest('.kk,.s-pic,.sta,.un,button') || el).textContent.trim().replace(/\s+/g, ' ').slice(0, 24) || (page.querySelector('.task')?.textContent ?? '')}`);
+/** 场景画上的词签：完整落在画里，而且就在画师定的位置上（left / top）。win 是看得见的那一块。 */
+function badLabels(art, labels, win) {
+  const a = art.getBoundingClientRect(), kx = a.width / art.offsetWidth, ky = a.height / art.offsetHeight, out = [];
+  for (const el of labels) {
+    const b = el.getBoundingClientRect(), t = el.textContent.trim(), dx = b.left - a.left - parseFloat(el.style.left) / 100 * art.offsetWidth * kx, dy = b.top - a.top - parseFloat(el.style.top) / 100 * art.offsetHeight * ky;
+    if (b.left < win.left - 1 || b.right > win.right + 1 || b.top < win.top - 1 || b.bottom > win.bottom + 1) out.push(`词签出了画：${t}`);
+    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) out.push(`词签离开了原位：${t}（偏 ${Math.round(dx)}, ${Math.round(dy)}）`);
+  }
+  return out;
+}
 export function inspect(page, stay = false) {
   const bad = [], W = document.documentElement.clientWidth, view = page.querySelector('.hf-body')?.getBoundingClientRect();
   // 滚出去、被裁掉的字不算
@@ -36,6 +53,9 @@ export function inspect(page, stay = false) {
     if (a.el.contains(b.el) && a.el !== b.el || b.el.contains(a.el)) continue;
     if (a.rects.some(p => b.rects.some(q => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 2 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > Math.min(p.height, q.height) * 0.45))) bad.push(`字压字：${a.text.slice(0, 16)} / ${b.text.slice(0, 16)}`);
   }
+  bad.push(...emptyPics(page));
+  if (!stay && DAYPLAN.test(page.textContent)) bad.push('写了整天的流程');
+  for (const art of page.querySelectorAll('.scn:not(.mini)')) if (art.offsetWidth) bad.push(...badLabels(art, art.querySelectorAll(':scope>span'), art.getBoundingClientRect()));
   // 滚到底，最后一样内容还被底部按钮压着
   const foot = page.querySelector('.hf-foot'), body = page.querySelector('.hf-body');
   if (foot?.offsetHeight && body && !stay) {
@@ -90,13 +110,45 @@ export function seed({ upTo = Infinity } = {}) {
   save(s); localStorage.setItem('md.heft.intro', '1'); location.reload();
 }
 
+/**
+ * 首页封面：每一课、每次小测各看一次。词签要完整落在封面的窗口里、就在画师定的位置上、互不相压。
+ * 在一个同样大小的小窗里逐课打开首页，所以从哪一页开始跑都行；要查别的宽度：checkHome({ width: 360 })。
+ */
+export async function checkHome({ width = innerWidth, height = innerHeight } = {}) {
+  const was = localStorage.getItem('md.heft.v1'), intro = localStorage.getItem('md.heft.intro'), out = [], items = course(), D = 86400000, f = document.createElement('iframe'); let n = 0, labels = 0;
+  f.style.cssText = `position:fixed;left:0;top:0;z-index:99;border:0;background:#fff;width:${width}px;height:${height}px`; document.body.append(f);
+  try {
+    localStorage.setItem('md.heft.intro', '1');
+    for (let k = 0; k < items.length; k++) {
+      const s = blank(); let t = Date.now() - 90 * D, page = null;
+      for (const it of items.slice(0, k)) { t += D; it.kind === 'quiz' ? completeQuiz(s, it.unit, [], t) : completeLesson(s, it.lesson, t); }
+      save(s); f.src = `${new URL('../heft/', import.meta.url)}?check=${k}#/`; await new Promise(r => { f.onload = r; });
+      for (let i = 0; i < 100 && !(page = f.contentDocument.querySelector('.hf-stage')); i++) await wait(50);
+      if (!page) { out.push(`${items[k].id} 封面没画出来`); continue; }
+      await wait(60); n++;
+      const art = page.querySelector('.nbart'), notes = [...art.querySelectorAll('.note')], path = page.querySelector('.thick>path'), b = path.getBBox(), m = path.ownerSVGElement.getScreenCTM();
+      const win = { left: b.x * m.a + m.e, right: (b.x + b.width) * m.a + m.e, top: b.y * m.d + m.f, bottom: (b.y + b.height) * m.d + m.f };
+      const bad = badLabels(art, notes, win); labels += notes.length;
+      if (!art.querySelector('svg')) bad.push('封面没有画');
+      if (DAYPLAN.test(page.textContent)) bad.push('写了整天的流程');
+      if (items[k].kind === 'lesson' && !notes.length) bad.push('封面没有词签');
+      const box = notes.map(x => x.getBoundingClientRect());
+      for (let i = 0; i < box.length; i++) for (let j = i + 1; j < box.length; j++) if (Math.min(box[i].right, box[j].right) - Math.max(box[i].left, box[j].left) > 2 && Math.min(box[i].bottom, box[j].bottom) - Math.max(box[i].top, box[j].top) > 4) bad.push(`词签相压：${notes[i].textContent} / ${notes[j].textContent}`);
+      if (box.some(r => r.left < 0 || r.right > width)) bad.push('词签出屏');
+      for (const x of bad) out.push(`${items[k].id} 封面  ${x}`);
+    }
+  } finally { f.remove(); was ? localStorage.setItem('md.heft.v1', was) : localStorage.removeItem('md.heft.v1'); if (!intro) localStorage.removeItem('md.heft.intro'); }
+  return { width, screens: n, labels, bad: out };
+}
+
 /** 每个重点词的每一种复习题、答完翻到的词卡、每一组词包，都画一遍查一次。 */
 export async function checkWords({ pause = 12 } = {}) {
   const { STORY_LESSONS } = await import('../data/story-lessons.js');
-  const { packGroups, picOfWord, entry } = await import('../heft/js/flow.js');
+  const { packGroups, kindOf, entry } = await import('../heft/js/flow.js');
   const { RENDER } = await import('../heft/js/screens.js'); await import('../heft/js/screens2.js');
   const { hydrate } = await import('../heft/js/art.js');
-  const play = HTMLMediaElement.prototype.play, app = document.querySelector('.hf-page').parentNode, was = app.innerHTML, out = []; let n = 0;
+  if (!document.querySelector('.hf-page')) throw new Error('先打开任意一课（如 #/lesson/sl-05/0）再跑 checkWords');
+  const play = HTMLMediaElement.prototype.play, app = document.querySelector('.hf-page').parentNode, was = app.innerHTML, out = []; let n = 0, pics = 0;
   HTMLMediaElement.prototype.play = () => Promise.reject(new Error('排版检查时不放声音'));
   const pool = STORY_LESSONS.flatMap(l => (l.words || []).map(word => ({ lesson: l, word })));
   const { showSlip } = await import('../heft/js/play.js'), undo = still();
@@ -111,12 +163,12 @@ export async function checkWords({ pause = 12 } = {}) {
   };
   try {
     for (const { lesson, word } of pool) for (const kind of ['mean', 'hear', 'pic', 'gap', 'art', 'type']) {
-      if ((kind === 'pic' && !picOfWord(lesson, word)) || (kind === 'art' && !entry(word.de).art)) continue;
-      await draw('rvCard', { lesson, word, kind, pool, seed: 0 }, `${lesson.id} ${word.de} ${kind}`);
+      if ((kind === 'pic' && ![0, 1].some(seed => kindOf(lesson, word, 1, seed) === 'pic')) || (kind === 'art' && !entry(word.de).art)) continue;
+      await draw('rvCard', { lesson, word, kind, pool, seed: 0 }, `${lesson.id} ${word.de} ${kind}`); if (kind === 'pic') pics++;
     }
     for (const l of STORY_LESSONS) for (const g of packGroups(l)) for (const kind of ['match', 'hear']) await draw('rvPack', { lesson: l, group: g, kind }, `${g.key} ${kind}`);
   } finally { undo(); HTMLMediaElement.prototype.play = play; app.innerHTML = was; }
-  return { width: innerWidth, screens: n, bad: out };
+  return { width: innerWidth, screens: n, pics, bad: out };
 }
 
 /** 手帐：第一屏、每个单元、每一条、每一课、四个目录、每个词，各画一遍查一次。先跑 seed()。 */

@@ -175,7 +175,7 @@ RENDER.stop = ({ step, body, foot, next }) => {
 /* ---------- 发音小节学完：接着学课文，或者先停在这儿 ---------- */
 RENDER.pause = ({ lesson, body, footHtml, next, exit, skin }) => {
   skin('bt');
-  body.innerHTML = `<div class="rdone"><p class="hd">${bigTick('big')}<b>发音学完了</b></p></div>${coverCard({ id: lesson.id, no: `第 ${lesson.n} 课 · 第 1 天`, title: lesson.title, plan: ['预习', '听', '精读'], leaf: true })}`;
+  body.innerHTML = `<div class="rdone"><p class="hd">${bigTick('big')}<b>发音学完了</b></p></div>${coverCard({ id: lesson.id, no: `第 ${lesson.n} 课 · 第 1 天`, title: lesson.title, leaf: true })}`;
   hydrate(body); setTimeout(() => body.isConnected && fx('flip'), 420);
   const el = footHtml('<div class="col"><button type="button" class="md-btn wide main">开始这一课</button><button type="button" class="md-btn sec wide">今天先到这</button></div>');
   el.querySelector('.main').onclick = next; el.querySelector('.sec').onclick = exit;

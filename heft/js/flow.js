@@ -2,6 +2,7 @@
 // 一天课做全套（2026-11-11 定，2026-11-14 改听的顺序）：预习 → 带字幕听（不考）→ 精读 → 词包 → 练习 → 不看字幕再听并答题 → 听写 → 跟读 → 复述 → 开口回应 → 完成页。
 // 每一步带 seg（属于哪一环节）：顶部是整课一条进度尺，刻度是各环节的分界，尺下写当前环节的名字。
 import { STORY_LESSONS, STORY_UNIT_SUMMARIES } from '../../data/story-lessons.js';
+import { PICS } from './art-lessons.js';
 
 export const SEGMENTS = { sound: '发音', preview: '预习', listen: '听', read: '精读', pack: '词包', practice: '练习', relisten: '再听', dictation: '听写', shadow: '跟读', retell: '复述', speak: '开口', finish: '', 'nb-listen': '听课文', 'nb-cards': '看讲解', 'nb-drill': '练一条', 'nb-words': '常错的词' };
 
@@ -143,8 +144,8 @@ export function kindOf(lesson, word, stage, seed = 0) {
   const [a, b] = LEVELS[Math.min(stage, 3)], can = b === 'pic' ? !!picOfWord(lesson, word) : b === 'art' ? !!entry(word.de).art : false;
   return can && (hash(word.de) + seed) % 2 ? b : a;
 }
-/** 这个词有没有手绘贴纸（预习时画过的）。 */
-export const picOfWord = (lesson, word) => lesson.preview?.find(p => p.de === word.de)?.pic || null;
+/** 这个词有没有手绘贴纸（预习时画过的）。课里可以先写上贴纸名、画还没画，所以要看画是不是真的在。 */
+export const picOfWord = (lesson, word) => { const name = lesson.preview?.find(p => p.de === word.de)?.pic; return name && PICS[name] ? name : null; };
 /**
  * 一道复习选择题：{ options, answer }。干扰项从学过的词里挑，词性一样的优先，意思沾边的不要。
  * pool：[{ lesson, word }]；posOf(word) 给词性。
